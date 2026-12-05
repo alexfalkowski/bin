@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2155
+# shellcheck disable=SC1091,SC2155
 # Push a versioned Docker image for a service and platform.
 
 set -eo pipefail
+
+source "$(dirname "$0")/../../lib/release.sh"
 
 readonly version_file="${APP_VERSION_FILE:-/tmp/workspace/release-version.txt}"
 readonly image_type="${3:-production}"
@@ -19,7 +21,6 @@ validate() {
   if [[ "$name" =~ ^(test|latest)$ ]]; then
     die "reserved image name: $name"
   fi
-  [[ "$platform" =~ ^(amd64|arm64)$ ]] || die "invalid platform: $platform"
   [[ "$image_type" == "production" ]] || die "push only supports production images: $image_type"
   [[ "$latest_tag" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]] || die "invalid image tag: $latest_tag"
   if [[ "$latest_tag" =~ ^(test|latest)$ ]]; then
@@ -27,13 +28,29 @@ validate() {
   fi
 }
 
-if [[ -f "$version_file" ]]; then
-  readonly name="$1"
-  readonly platform="$2"
-  readonly latest_tag="$(cat "$version_file")"
-  readonly image="alexfalkowski/$name:$latest_tag.$platform"
+if [[ "${CIRCLE_BRANCH:-}" != "master" && ! -f "$version_file" ]]; then
+  exit 0
+fi
 
-  # Push docker.
-  validate
-  docker push "$image"
+readonly platform="$2"
+[[ "$platform" =~ ^(amd64|arm64)$ ]] || die "invalid platform: $platform"
+readonly pushed_version_file="$version_file.$platform-pushed"
+
+if [[ "${CIRCLE_BRANCH:-}" == "master" ]]; then
+  mkdir -p "$(dirname "$version_file")"
+  : > "$pushed_version_file"
+fi
+
+[[ -f "$version_file" ]] || exit 0
+
+readonly name="$1"
+readonly latest_tag="$(cat "$version_file")"
+readonly image="alexfalkowski/$name:$latest_tag.$platform"
+
+validate
+require_fresh_release
+docker push "$image"
+
+if [[ "${CIRCLE_BRANCH:-}" == "master" ]]; then
+  cp "$version_file" "$pushed_version_file"
 fi

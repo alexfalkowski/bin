@@ -362,14 +362,56 @@ runtime libraries. The build wrapper supplies the CGO setting, linker flags,
 and runtime image together; direct Docker builds use static defaults.
 
 `make manifest-docker` requires Docker Buildx and `jq`. It reads the release
-version from `APP_VERSION_FILE` (default `/tmp/workspace/release-version.txt`)
-and does nothing when that file is absent. An existing version must contain
-exactly the intended `linux/amd64` and `linux/arm64` child digests and platforms;
-matching versions are left in place and `latest` is still published. Conflicts
+version from `APP_VERSION_FILE` (default `/tmp/workspace/release-version.txt`).
+Outside CircleCI master releases, it skips when that file is absent. An
+existing version must contain exactly the intended `linux/amd64` and
+`linux/arm64` child digests and platforms. Matching versions are left in
+place and `latest` is still published. Conflicts
 and inspection failures stop publication. Recognized transient registry failures
 use at most three attempts with exponential backoff and jitter; permission and
 content errors are not retried. Both tags use the verified child digests, and a
 version push that fails transiently is inspected again before another push.
+
+### 🐳 CircleCI master releases
+
+The push and manifest helpers verify that the app checkout matches
+`CIRCLE_SHA1` and fetch `origin/master` before publishing. A superseded commit
+logs both SHAs and skips publication. Fetch failures, unverifiable checkouts,
+and commits outside the fetched master history fail the job. The serialized
+manifest job checks again before writing the version tag or `latest`, including
+retries.
+
+Update the app's CircleCI workflow alongside the `bin` submodule. Keep
+`release-version.txt` as the version job's output and keep the app checkout at
+the pipeline commit. The default workspace is `/tmp/workspace`.
+
+- After `make release-docker`, persist only `release-version.txt.amd64-pushed`
+  from the amd64 job and only `release-version.txt.arm64-pushed` from the arm64
+  job. Each contains the version after a successful push and is empty after a
+  skip.
+- Attach the workspace in the serialized manifest job after both push jobs.
+  `make manifest-docker` requires both push result files. If the version file
+  is absent, the job skips only when both results are empty. If a version was
+  assigned, each nonempty result must match it, and an empty result skips
+  publication. A missing result fails the job. Persist only
+  `release-version.txt.published` from the manifest job when there is a
+  downstream deploy job. It contains the version once both manifest tags are
+  published and is empty after a skip.
+- Keep deploy dependent on the manifest job and gate the existing `deploy`
+  command on a nonempty publication result.
+
+  ```bash
+  published_version_file="${APP_VERSION_FILE:-/tmp/workspace/release-version.txt}.published"
+  if [[ ! -f "$published_version_file" ]]; then
+    printf 'Missing manifest publication result: %s\n' "$published_version_file" >&2
+    exit 1
+  fi
+  if [[ -s "$published_version_file" ]]; then
+    APP_VERSION_FILE="$published_version_file" deploy
+  fi
+  ```
+
+For a custom `APP_VERSION_FILE`, persist the same suffixes alongside that file.
 
 ## 🔗 References
 
