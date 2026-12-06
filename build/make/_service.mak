@@ -206,7 +206,7 @@ build-docker:
 # Build and scan the test docker image.
 test-docker: build-docker trivy-image
 
-# Push production image for platform=amd64|arm64; no-ops without a release version file.
+# Push production image for platform=amd64|arm64. Skips stale CircleCI master releases.
 push-docker: override image_type := production
 push-docker:
 	@$(BIN_ROOT)/build/docker/push "$${NAME}" "$${platform}" "$(or $(image_type),production)"
@@ -215,7 +215,7 @@ push-docker:
 release-docker: override image_type := production
 release-docker: build-docker trivy-image push-docker
 
-# Create and push multi-arch manifests; no-ops without a release version file.
+# Create and push multi-arch manifests. Requires both image pushes on CircleCI master.
 manifest-docker:
 	@$(BIN_ROOT)/build/docker/manifest "$${NAME}"
 

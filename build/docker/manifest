@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2155
+# shellcheck disable=SC1091,SC2155
 # Create and push versioned and latest multi-architecture Docker manifests.
 
 set -eo pipefail
 
+source "$(dirname "$0")/../../lib/release.sh"
+
 readonly version_file="${APP_VERSION_FILE:-/tmp/workspace/release-version.txt}"
+readonly published_version_file="$version_file.published"
 
 # Print an error and stop the script.
 die() {
@@ -42,8 +45,15 @@ retry_registry() {
 }
 
 registry() {
+  local action="$1"
   local attempt=1
-  while ! registry_output="$("$@" 2>&1)"; do
+  while true; do
+    if [[ "$action" == "create" ]]; then
+      require_fresh_release
+    fi
+    if registry_output="$(docker buildx imagetools "$@" 2>&1)"; then
+      return 0
+    fi
     retry_registry "$attempt" || return 1
     ((attempt += 1))
   done
@@ -52,7 +62,7 @@ registry() {
 architecture_manifest() {
   local reference="$1"
   local architecture="$2"
-  registry docker buildx imagetools inspect "$reference" --format '{"manifest":{{json .Manifest}},"image":{{json .Image}}}' ||
+  registry inspect "$reference" --format '{"manifest":{{json .Manifest}},"image":{{json .Image}}}' ||
     die "could not inspect $reference: $registry_output"
 
   jq -ces --arg architecture "$architecture" '
@@ -70,7 +80,7 @@ architecture_manifest() {
 # Buildx reads the registry directly, avoiding docker manifest's local list cache.
 # Only an exact missing-reference error permits publication of a new version.
 verify_version() {
-  if registry docker buildx imagetools inspect "$image" --raw; then
+  if registry inspect "$image" --raw; then
     jq -es --argjson expected "$expected_manifests" '
       length == 1 and .[0].schemaVersion == 2 and
       (.[0].mediaType == "application/vnd.docker.distribution.manifest.list.v2+json" or
@@ -86,6 +96,23 @@ verify_version() {
   esac
 }
 
+skipped_platform=""
+if [[ "${CIRCLE_BRANCH:-}" == "master" ]]; then
+  mkdir -p "$(dirname "$version_file")"
+  : > "$published_version_file"
+
+  for platform in amd64 arm64; do
+    pushed_version_file="$version_file.$platform-pushed"
+    [[ -f "$pushed_version_file" ]] || die "missing $pushed_version_file in the workspace after the $platform push job"
+    if [[ ! -s "$pushed_version_file" ]]; then
+      skipped_platform="$platform"
+    else
+      [[ -f "$version_file" ]] || die "missing $version_file in the workspace after the $platform push recorded a version"
+      cmp -s "$version_file" "$pushed_version_file" || die "$pushed_version_file differs from $version_file"
+    fi
+  done
+fi
+
 if [[ -f "$version_file" ]]; then
   readonly name="$1"
   readonly latest_tag="$(cat "$version_file")"
@@ -95,6 +122,11 @@ if [[ -f "$version_file" ]]; then
   readonly latest_image="alexfalkowski/$name"
 
   validate
+  if [[ -n "$skipped_platform" ]]; then
+    printf 'Skipping Docker manifest for %s. The %s push was skipped.\n' "$image" "$skipped_platform"
+    exit 0
+  fi
+  require_fresh_release
   amd64_manifest="$(architecture_manifest "$amd64_image" amd64)"
   arm64_manifest="$(architecture_manifest "$arm64_image" arm64)"
   expected_manifests="$(jq -cn --argjson amd64 "$amd64_manifest" --argjson arm64 "$arm64_manifest" '[$amd64, $arm64] | sort_by(.platform.architecture)')"
@@ -108,6 +140,7 @@ if [[ -f "$version_file" ]]; then
       break
     fi
 
+    require_fresh_release
     if registry_output="$(docker buildx imagetools create --tag "$image" "$amd64_reference" "$arm64_reference" 2>&1)"; then
       printf '%s\n' "$registry_output"
       break
@@ -116,7 +149,11 @@ if [[ -f "$version_file" ]]; then
     retry_registry "$attempt" || die "could not publish $image: $registry_output"
   done
 
-  registry docker buildx imagetools create --tag "$latest_image" "$amd64_reference" "$arm64_reference" ||
+  registry create --tag "$latest_image" "$amd64_reference" "$arm64_reference" ||
     die "could not publish $latest_image: $registry_output"
   printf '%s\n' "$registry_output"
+
+  if [[ "${CIRCLE_BRANCH:-}" == "master" ]]; then
+    cp "$version_file" "$published_version_file"
+  fi
 fi
