@@ -21,6 +21,10 @@ Use this reference when adding, updating, importing, or auditing skills.
   assembly, memory, tool dispatch, and the eventual filesystem, network, or
   privileged API action. Identify who can supply the content and whose
   authority the action uses.
+- For automated review tools, pin source reads to the reviewed revisions.
+  Treat fetched source, PR text, and tool results as evidence under the tool's
+  instruction and authority policy. Report actual inspections and material
+  omissions independently of generated review prose.
 - Check whether retrieved content or model summaries become durable policy or
   memory for another task, user, or tenant. Verify provenance and access checks
   on both storage and retrieval, including shared caches.

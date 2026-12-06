@@ -39,6 +39,12 @@ Use this reference after you have identified which shared `bin/build/make/*.mak`
 - `clean` may assume a `master` branch exists when refreshing dependencies.
 - `dep`, `get`, `get-all`, `update-dep`, `update-all-dep`, `sec`, `start`, and `stop` may require network access or external credentials depending on the consuming repo.
 
+- `go.mak` and the Go service fragments provide `cov-stage` and `cov-restore`.
+  Both commands require `COVERAGE_WORKSPACE`. Consumers own the workspace
+  path, job partition names, merge prerequisites, and upload. See the
+  [coverage workspace usage](../../../README.md#-stage-partitioned-go-coverage-in-ci)
+  for the raw profile and retry contract.
+
 ### `buf.mak`
 
 - Especially relevant targets: `lint`, `fix-lint`, `format`, `generate`, `stale`, `breaking`, `push`, `update-all-dep`.

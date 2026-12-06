@@ -53,6 +53,16 @@ Confidence limit:
 - `Confidence limit`: the strongest unresolved counterexample, missing
   evidence, unavailable validation, or blocked delegation that caps confidence.
 
+## Existing Durable Feature Queues
+
+When the consuming repository already owns a durable feature queue, keep the
+next step, unresolved decisions, dependencies, and acceptance evidence needed
+for resumption in its established plan. Record exact commands and observed
+results when they affect pending work, and mark unavailable evidence. Keep
+required context out of disposable test reports. Use Git for completed history
+and trim finished rows once their evidence is no longer needed by pending work.
+Follow the consuming repository's continuation and review rules.
+
 ## Research Before Planning
 
 Before planning substantial work, inspect the repository-owned surfaces that can

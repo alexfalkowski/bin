@@ -35,6 +35,24 @@ Use this reference when working in Go repositories.
   tool boundary. Pass typed arguments to internal operations instead of routing
   ordinary internal calls through serialized tool inputs. Preserve protocol
   handling when it is itself the operation's supported contract.
+- For cross-package changes, trace the call path, imports, and ownership of
+  state, configuration, and cleanup. Let the consuming feature define the
+  operations and domain values it needs. Compose concrete adapters in the
+  enclosing module. Storage returns domain records, aggregates, and query
+  metadata. Presentation owns labels, links, formatting, and view models.
+- In established go-signal composition, the owning package provides its
+  constructor and registration. Feature modules compose those entry points.
+  Reuse them for supported direct callers and DI so both paths get the same
+  behavior. Preserve lifecycle and registration order.
+- Make behavior choices visible in arguments and option fields. Use a named
+  operation for a distinct action, a typed mode for exclusive policies, and
+  typed flags for independent choices. Keep booleans for clear inputs,
+  predicates, observed state, and required interface signatures.
+- For resource APIs, state what stays borrowed or changes ownership, who
+  cleans up on error, and what zero, closed, and concurrent use mean. Expose
+  standard interfaces when their behavior fits the resource's record and I/O
+  contracts. Preserve meaningful error identity and document how callers can
+  interrupt a wait.
 
 ## Abstractions And Helpers
 
@@ -62,9 +80,9 @@ Use this reference when working in Go repositories.
 - Go doc comments should directly precede the declaration they document with no intervening blank line.
 - Go doc comments for exported identifiers should start with the documented identifier where appropriate so generated documentation and summaries read clearly.
 - Every exported struct field MUST have its own GoDoc comment directly above
-  its declaration, including embedded fields and fields of exported structs in
-  internal packages. Explain the field's meaning and relevant defaults (including
-  zero or nil behavior), valid values, units, or ownership constraints. A type
+  its declaration, including embedded fields and exported fields on unexported
+  structs or in internal packages. Explain the field's meaning and relevant
+  defaults, valid values, units, or ownership constraints. A type
   comment does not replace individual field comments; do not group exported
   fields under a shared comment.
 - GoDoc must still follow `$doc-standards`: do not write comments that only restate the declaration, obvious type shape, or implementation. Prefer contract, behavior, error semantics, compatibility, side effects, constraints, or examples that generated docs cannot infer from the signature.
@@ -79,6 +97,10 @@ Use this reference when working in Go repositories.
   style. Do not accept README-only examples as sufficient when a non-trivial
   reusable API should be documented by an executable Go example and the
   repository's harness supports it.
+- Show a meaningful caller-observable result. Use `// Output:` or
+  `// Unordered output:` when ordinary `go test` can check it. For examples
+  requiring privileges, isolation, or a host-specific fixture, document the
+  expected result and assert it in a named test that sets up the prerequisites.
 - When package documentation needs to change, update `doc.go` rather than scattering package comments across implementation files.
 - Preserve `Deprecated:` paragraphs in doc comments when documenting compatibility guidance for identifiers that remain available but should not be used.
 
@@ -147,6 +169,12 @@ Use this reference when working in Go repositories.
 
 ## Method Layout
 
+- Handle errors near the fallible operation, including cleanup and propagation.
+  Give nontrivial intermediate results or predicates domain names when they
+  make the decision clearer. Preserve evaluation order and short-circuit
+  guards. Declare a variable with `var` and assign it in the branches when no
+  initial value is used. Give a package-level error a caller-visible matching
+  contract or a genuine shared use.
 - Group related steps into visual paragraphs. Keep an operation beside its
   error/result checks, related assertions together, and short cleanup sequences
   together. Do not insert a blank line after every call or assertion. Use
@@ -170,6 +198,8 @@ Use this reference when working in Go repositories.
 
 ## Imports And Naming
 
+- Where the project already uses `go-service/v3/strings`, use `strings.Empty`
+  for explicit empty values and `strings.IsEmpty` for empty-string checks.
 - Use `$naming-standards` for concept clarity, vocabulary consistency, abstraction level, public terminology, and rename safety. Use this section for Go-specific package, import, alias, wrapper, and identifier idioms.
 - Use lowercase production package names without underscores or other separators:
   `codereview`, never `code_review`. Keep package directory and import paths,

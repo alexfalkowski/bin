@@ -27,6 +27,14 @@ Route documentation to the surface that owns the reader's next action:
   field, wire, and generated reference material. Link to these owners instead of
   duplicating them in README prose.
 
+For an existing accepted-design index, keep the index focused on finding the
+owning area. Record the decision, alternatives, rationale, consequences, scope,
+and any material condition for revisiting it in the area file. Link to usage,
+GoDoc, requirements, or verification that supports the decision. Keep runner
+instructions and environment limits in contributor or verification docs, and
+detailed run results in established reports. Review evidence owns cross-repo
+comparisons and the revisions inspected.
+
 ## Quality Bar
 
 - **Correctness**: Describe current repository-owned behavior accurately. If
@@ -65,3 +73,8 @@ Route documentation to the surface that owns the reader's next action:
 - **Audience**: Keep startup docs concise, current, and structured with headings
   and links to deeper docs. Do not bury critical setup, security, migration, or
   operational instructions in unrelated comments or long prose.
+- **Source of truth**. Link to manifests, lockfiles, and CI configuration for
+  dependency, toolchain, and image versions. Include a version in prose when it
+  affects the reader's action or supported compatibility. When moving a
+  contract, carry over usage, recovery, and data-loss information and update
+  incoming links. Distinguish supported behavior from planned work.

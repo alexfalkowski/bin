@@ -77,6 +77,16 @@ more of these forms:
 - **Release**: The change has a rollback or disablement path and a post-deploy
   verification signal.
 
+## Background Work And Recovery
+
+- Give long-running work a lifetime that survives startup. Cancel and await
+  it during shutdown before closing the clients or storage it uses. Document
+  which deadline bounds the operation and which only bounds waiting for it.
+- Where a remote mutation has an ambiguous outcome, reconcile current state
+  before another attempt. Use revision or conditional-write guards where the
+  supported API provides them. Preserve any remaining race as a limitation of
+  the owning workflow.
+
 ## Cross-Cutting Controls
 
 Reliability controls often span many code paths: logging, tracing, metrics,
@@ -90,7 +100,9 @@ When implementing a cross-cutting reliability control:
   a feature; where logging already wraps an operation, extend that boundary
   instead of moving logs into domain decisions. Preserve the meaning of
   acceptance versus completion, log fields and levels, and timeout and error
-  reporting.
+  reporting. Where a Go package uses `logging.go` decorators, compose them at
+  the owning operation boundary. Preserve context, inputs, results, errors,
+  and lifecycle. Emit successful outcomes after the operation succeeds.
 - Centralize policy where consistency matters and the repository has a natural
   integration point, such as middleware, client wrappers, shared command helpers,
   framework hooks, libraries, or Make/script helpers.

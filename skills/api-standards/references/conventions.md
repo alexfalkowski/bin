@@ -24,6 +24,13 @@ body, not just the repository.
   partial view for the same resource path. Not an API; out of this skill's
   contract scope.
 
+## Protobuf Field Documentation
+
+For fields in maintained service schemas, put a comment directly above each
+field declaration. Explain the caller-visible meaning and any relevant unit,
+default, presence rule, or constraint. Regenerate affected bindings from the
+schema through the repository's generation workflow.
+
 ## `net/http/rpc` Contract
 
 - Every route is `POST <full gRPC method name>`; there is no resource-oriented

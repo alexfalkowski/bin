@@ -1,0 +1,99 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'fileutils'
+require 'tmpdir'
+
+REPORTS = 'test/reports'
+PARTITION = /\A[[:alnum:]][[:alnum:]_-]*\z/
+PROFILE = %r{\A[^/\\\r\n]+\.cov\z}
+
+def raw_profiles(directory)
+  Dir.glob('*.cov', File::FNM_DOTMATCH, base: directory).filter_map do |name|
+    path = File.join(directory, name)
+    path if name != 'final.cov' && PROFILE.match?(name) &&
+            !File.symlink?(path) && File.file?(path) && File.size?(path)
+  end
+end
+
+def stage(workspace, partition, profile)
+  raise ArgumentError, 'invalid coverage partition' unless PARTITION.match?(partition.to_s)
+  raise ArgumentError, 'expected a raw profile filename' unless profile.to_s.empty? || PROFILE.match?(profile)
+
+  profiles = raw_profiles(REPORTS)
+  profiles.select! { |path| File.basename(path) == profile } unless profile.to_s.empty?
+  raise ArgumentError, "no raw coverage profiles to stage for #{partition}" if profiles.empty?
+
+  FileUtils.mkdir_p(workspace)
+  destination = File.join(workspace, partition)
+  Dir.mktmpdir('.coverage-', workspace) do |directory|
+    staged = File.join(directory, partition)
+    Dir.mkdir(staged)
+    FileUtils.cp(profiles, staged)
+
+    begin
+      File.rename(staged, destination)
+    rescue Errno::EEXIST, Errno::ENOTEMPTY
+      names = Dir.children(staged).sort
+      same_profiles = !File.symlink?(destination) && Dir.children(destination).sort == names &&
+                      names.all? do |name|
+                        other = File.join(destination, name)
+                        !File.symlink?(other) && File.file?(other) &&
+                          FileUtils.compare_file(File.join(staged, name), other)
+                      end
+      raise ArgumentError, "coverage partition already contains different profiles: #{partition}" unless same_profiles
+    end
+  end
+end
+
+def copy_partition_profiles(profiles, directory)
+  profiles.each do |path|
+    partition = File.basename(File.dirname(path))
+    name = "#{partition}.#{File.basename(path)}"
+    destination = File.join(directory, name)
+    raise ArgumentError, "duplicate restored coverage profile: #{name}" if File.exist?(destination)
+
+    FileUtils.cp(path, destination)
+  end
+end
+
+def restore(workspace, merge:)
+  profiles = Dir.children(workspace).sort.flat_map do |partition|
+    directory = File.join(workspace, partition)
+    next [] unless PARTITION.match?(partition) && !File.symlink?(directory) && File.directory?(directory)
+
+    raw_profiles(directory)
+  end
+  raise ArgumentError, 'no raw coverage profiles to restore' if profiles.empty?
+
+  FileUtils.mkdir_p(REPORTS)
+  Dir.mktmpdir('.coverage-', REPORTS) do |directory|
+    if merge
+      output = File.join(directory, 'profile.cov')
+      abort 'gocovmerge failed while restoring coverage' unless system('gocovmerge', '-o', output, '--', *profiles)
+    else
+      copy_partition_profiles(profiles, directory)
+    end
+    Dir.children(directory).each { |name| File.rename(File.join(directory, name), File.join(REPORTS, name)) }
+  end
+end
+
+begin
+  action, workspace, partition, profile = ARGV
+  raise ArgumentError, 'set COVERAGE_WORKSPACE to the coverage workspace directory' if workspace.to_s.empty?
+
+  case action
+  when 'stage'
+    raise ArgumentError, 'expected a partition and optional raw profile filename' unless (3..4).cover?(ARGV.length)
+
+    stage(workspace, partition, profile)
+  when 'restore', 'merge'
+    raise ArgumentError, "#{action} expects only the coverage workspace directory" unless ARGV.length == 2
+
+    restore(workspace, merge: action == 'merge')
+  else
+    raise ArgumentError, 'expected stage, restore, or merge'
+  end
+rescue ArgumentError, SystemCallError => e
+  abort e.message
+end
