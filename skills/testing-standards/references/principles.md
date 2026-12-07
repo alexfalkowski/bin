@@ -93,6 +93,14 @@
   fixture mechanics in established steps and harness lifecycle helpers.
   Preserve failure, recovery, and safety assertions when simplifying the
   story, and use tables for repeated domain examples when they improve clarity.
+- For asynchronous behavior, wait for the history the contract requires.
+  Capture a baseline when an event must occur after a particular point.
+  Preserve separate outage, recovery, overlap, cancellation, and side-effect
+  assertions when they protect different outcomes.
+- Use ordinary public operations for caller scenarios. Keep real-platform
+  checks for contracts that depend on native behavior, with shared fixture
+  mechanics behind the existing test helpers and assertions in the scenario.
+  Distinguish skipped optional prerequisites from required verification.
 - Name tests, subtests, and scenarios after expected behavior, following
   `$naming-standards`. Check the names displayed by the established harness;
   failures should identify the behavior and case. For repeated low-information

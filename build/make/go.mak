@@ -1,4 +1,10 @@
-.PHONY: vendor sync
+.PHONY: vendor sync cov-stage cov-restore
+
+ifeq ($(origin COVERAGE_WORKSPACE),command line)
+override COVERAGE_WORKSPACE := $(value COVERAGE_WORKSPACE)
+endif
+override export partition := $(value partition)
+override export coverage_profile := $(value coverage_profile)
 
 BIN_ROOT ?= $(abspath $(dir $(lastword $(MAKEFILE_LIST)))../..)
 
@@ -8,7 +14,7 @@ SOURCE:=$(shell find . -name '*.go' -not -path './bin/*' -not -path './test/*' -
 PACKAGES=$(shell go list $(sort $(dir $(SOURCE))))
 COVER_PACKAGES=$(shell echo $(PACKAGES) | tr ' ' ',')
 
-export MODULE NAME
+export MODULE NAME COVERAGE_WORKSPACE
 override export kind := $(value kind)
 override export module := $(value module)
 override export package := $(value package)
@@ -116,6 +122,14 @@ func-coverage: remove-generated-coverage
 
 # Generate both HTML and function coverage reports.
 coverage: html-coverage func-coverage
+
+# Stage raw Go coverage profiles for a CI partition.
+cov-stage:
+	@"$(BIN_ROOT)/quality/go/covws" stage "$$COVERAGE_WORKSPACE" "$$partition" "$$coverage_profile"
+
+# Merge staged Go coverage profiles into test/reports/profile.cov.
+cov-restore:
+	@"$(BIN_ROOT)/quality/go/covws" merge "$$COVERAGE_WORKSPACE"
 
 # Upload test/reports/final.cov to Codecov (upload failures are ignored).
 codecov-upload:

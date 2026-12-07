@@ -43,6 +43,12 @@ When safety notes are the final response, use exactly this Markdown structure an
 - When downstream users are affected, prefer compatibility-preserving transitions over abrupt removal.
 - Document replacement guidance and cleanup expectations for temporary compatibility paths.
 
+- Before treating a schema or format as pre-release, verify whether any
+  supported consumer already uses its wire or persisted data. Keep applied
+  migrations intact when released consumers rely on them. Update source schemas,
+  generated bindings, and affected callers together. When renaming or deleting
+  schemas, check each output tree for orphaned generated files.
+
 ## Security Defaults
 
 - Do not commit secrets or sample credentials that look real.

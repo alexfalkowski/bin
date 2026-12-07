@@ -245,6 +245,13 @@ shared Make behavior from the consumer root.
 
 ## Downstream repository defaults
 
+When the consuming repository has `docs/agents/accepted-design.md` or points
+to another decision index, read the index and relevant decisions before
+proposing a change or recording a finding or audit entry. Apply each decision
+within its recorded scope. Revisit it when the owner requests it or material
+evidence changes the documented tradeoff or contract. Record new owner-accepted
+choices in the owning area file using the documentation standards.
+
 When working from a repository that vendors this project as `./bin`, first
 inspect its local `AGENTS.md`, `README.md`, root `Makefile`, and CI
 configuration. After confirming the shared wiring, read

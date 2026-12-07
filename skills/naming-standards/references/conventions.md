@@ -41,11 +41,21 @@ cleverness.
 
 ## Boolean Names
 
+- For Go validity checks, use a predicate such as `IsValid` for a `bool`
+  result and `Validate` for a method that returns an `error`.
 - Prefer names that read naturally in conditionals.
 - Avoid negative booleans when possible, especially double negatives.
 - Use positive capability or state names when they make call sites clearer.
 - Let language standards decide exact idioms, such as Ruby `?` methods or Go
   exported boolean names.
+
+## SQL Names
+
+- For application-owned schemas, use descriptive `lower_snake_case` names
+  that normally need no quoting. Name timestamps for the event, such as
+  `created_at`, and put units on integer time values, such as `duration_ns`.
+  Use positive predicates for boolean columns. Follow the domain vocabulary
+  when selecting prefixes such as `is_` or `has_`.
 
 ## Public Names
 

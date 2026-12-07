@@ -195,6 +195,11 @@ Target-specific rules:
 
 ### Containerized Go-service defaults
 
+- For changes that depend on a reusable framework pattern, inspect the closest
+  supported consumer and the relevant implementation at the version the project
+  uses. Check manifests, replacements, vendor state, or an image pin before
+  relying on a sibling checkout. Record paths and consumed revisions in review
+  evidence.
 - For containerized `go-service` applications, standalone `validate-config`,
   `check-config`, `server --check-config`, Make, or CI configuration validators
   are not desired by default. Runtime configuration is validated during normal

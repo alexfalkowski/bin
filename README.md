@@ -169,6 +169,53 @@ Consuming repositories choose which fragments to include and remain responsible
 for project-specific configuration such as service code, image names, release
 version files, and environment-specific settings.
 
+### 🧪 Stage partitioned Go coverage in CI
+
+The Go and service Make fragments provide `cov-stage` and `cov-restore`.
+Set `COVERAGE_WORKSPACE` to the directory shared by the CI jobs when using
+these commands. Staging and restoring require Ruby. The merge job also needs
+`gocovmerge` on its path.
+
+```make
+COVERAGE_WORKSPACE ?= $(CURDIR)/staged
+include bin/build/make/go.mak
+```
+
+This default stores partitions under `staged/` in the checkout. To use a
+literal path from the command line or environment, quote it in the shell,
+such as `make cov-restore COVERAGE_WORKSPACE='/tmp/coverage reports'`.
+If the consumer Makefile or an earlier include runs shell commands before the
+Go fragment is loaded, pass CI-supplied paths and names in the environment,
+for example `coverage_profile="$profile" partition="$job" make cov-stage`.
+
+Run `make cov-stage partition=http` from the consumer root
+with raw profiles in `test/reports/`. To select one file, pass
+`coverage_profile=profile.cov`. The target stages nonempty regular `.cov`
+files, including hidden profiles and excluding `final.cov` and symlinks,
+under the selected partition.
+The same partition can be staged again with identical contents. Different
+contents require a fresh workspace.
+
+Persist each partition directory and attach the workspace in the CI merge job.
+Run `make cov-restore`, then `make coverage`. With `go.mak`, restore merges
+the staged profiles into `test/reports/profile.cov`. The HTTP, gRPC, and client
+fragments restore `profile.cov` from partition `http` as
+`test/reports/http.profile.cov`. Service restore keeps existing reports, and
+service coverage also merges any other raw profiles in that directory.
+For a staged-only service report in a reused checkout, keep the workspace
+outside `test/reports/`, save any report artifacts you need, and run the
+following commands in order.
+
+```sh
+make clean-reports
+make cov-restore
+make coverage
+```
+
+If your merge requires a complete matrix or a particular profile mode, validate
+those requirements before merging staged inputs. Stage only profiles from the
+same source revision.
+
 ## 🤖 Agent Skills
 
 This repository also ships shared agent guidance in `skills/`. Each skill is a
@@ -397,19 +444,13 @@ the pipeline commit. The default workspace is `/tmp/workspace`.
   `release-version.txt.published` from the manifest job when there is a
   downstream deploy job. It contains the version once both manifest tags are
   published and is empty after a skip.
-- Keep deploy dependent on the manifest job and gate the existing `deploy`
-  command on a nonempty publication result.
-
-  ```bash
-  published_version_file="${APP_VERSION_FILE:-/tmp/workspace/release-version.txt}.published"
-  if [[ ! -f "$published_version_file" ]]; then
-    printf 'Missing manifest publication result: %s\n' "$published_version_file" >&2
-    exit 1
-  fi
-  if [[ -s "$published_version_file" ]]; then
-    APP_VERSION_FILE="$published_version_file" deploy
-  fi
-  ```
+- Keep deploy dependent on the manifest job and attach the workspace before
+  running `deploy`. With the shared `alexfalkowski/release` image at 8.59 or
+  later, `deploy` checks `.cd`, skips an empty publication result, and fails
+  if an opted-in app has no publication result. It accepts `APP_VERSION_FILE`
+  with or without the `.published` suffix. An older image still needs a caller
+  check that skips an empty result, fails on a missing result, and passes the
+  published version file to `deploy`.
 
 For a custom `APP_VERSION_FILE`, persist the same suffixes alongside that file.
 

@@ -1,4 +1,10 @@
-.PHONY: vendor
+.PHONY: vendor cov-stage cov-restore
+
+ifeq ($(origin COVERAGE_WORKSPACE),command line)
+override COVERAGE_WORKSPACE := $(value COVERAGE_WORKSPACE)
+endif
+override export partition := $(value partition)
+override export coverage_profile := $(value coverage_profile)
 
 BIN_ROOT ?= $(abspath $(dir $(lastword $(MAKEFILE_LIST)))../..)
 
@@ -8,7 +14,7 @@ SOURCE:=$(shell find . -name '*.go' -not -path './bin/*' -not -path './test/*' -
 PACKAGES=$(shell go list $(sort $(dir $(SOURCE))))
 COVER_PACKAGES=$(shell echo $(PACKAGES) | tr ' ' ',')
 
-export MODULE NAME
+export MODULE NAME COVERAGE_WORKSPACE
 override export gem := $(value gem)
 override export package := $(value package)
 override export platform := $(value platform)
@@ -94,6 +100,14 @@ func-coverage: sanitize-coverage
 
 # Generate both HTML and function coverage reports.
 coverage: html-coverage func-coverage
+
+# Stage raw Go coverage profiles for a CI partition.
+cov-stage:
+	@"$(BIN_ROOT)/quality/go/covws" stage "$$COVERAGE_WORKSPACE" "$$partition" "$$coverage_profile"
+
+# Restore partition-prefixed Go coverage profiles to test/reports/.
+cov-restore:
+	@"$(BIN_ROOT)/quality/go/covws" restore "$$COVERAGE_WORKSPACE"
 
 # Remove non-coverage artifacts under test/reports/.
 leave-coverage:
