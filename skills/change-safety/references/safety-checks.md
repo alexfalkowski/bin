@@ -4,9 +4,17 @@ Use this reference when deciding how to handle compatibility, documentation, sec
 
 ## Backward Compatibility
 
-- Avoid silently breaking user-facing or documented APIs, exported symbols, commands, flags, env vars, config keys, file formats, and Make targets.
-- Preserve existing behavior for downstream consumers when feasible.
-- If a breaking change is necessary, call it out explicitly and document the migration impact.
+- Establish the supported contract for the affected API, exported symbol,
+  command, flag, environment variable, config key, file format, or Make target.
+  Check relevant releases, supported deployments or callers, retained data,
+  and prior commitments in docs or accepted design decisions. Resolve material
+  uncertainty about existing use before treating the change as draft-only.
+- When the prior shape of an in-progress feature has no supported contract,
+  update the implementation, callers, tests, and docs together. Use the new
+  shape directly.
+- Preserve supported behavior unless the user explicitly requests a break or
+  the fix requires one. Call out the affected consumers or data and the impact
+  of any break.
 
 ## Output Format
 
@@ -39,15 +47,14 @@ When safety notes are the final response, use exactly this Markdown structure an
 
 ## Migration And Deprecation
 
-- If a change needs consumer action, document the migration path as part of the work.
+- Document a migration path when an affected consumer or operator needs to act.
 - When downstream users are affected, prefer compatibility-preserving transitions over abrupt removal.
 - Document replacement guidance and cleanup expectations for temporary compatibility paths.
 
-- Before treating a schema or format as pre-release, verify whether any
-  supported consumer already uses its wire or persisted data. Keep applied
-  migrations intact when released consumers rely on them. Update source schemas,
-  generated bindings, and affected callers together. When renaming or deleting
-  schemas, check each output tree for orphaned generated files.
+- Keep applied migrations intact when supported deployments rely on them.
+  Update source schemas, generated bindings, and affected callers together.
+  When renaming or deleting schemas, check each output tree for orphaned
+  generated files.
 
 ## Security Defaults
 

@@ -253,22 +253,22 @@ Treat validation as valid only for the file state it tested
 configured command environment
 PATTERNS
 
-# Changed-package local-test policy.
+# Focused local-test policy.
 require_patterns skills/change-validation/SKILL.md <<'PATTERNS'
-Identify the changed packages, commands, scenarios, or features and run only
-repository provides a reliable dependency graph or mapping that proves the
-impact; CI owns complete-suite coverage.
+Identify the changed behavior and run the smallest supported set of checks
+a reliable dependency graph or mapping that proves the impact
+complete-suite coverage.
 PATTERNS
 
 require_patterns skills/change-validation/references/check-selection.md <<'PATTERNS'
+start with the smallest set of named tests,
 Do not run a complete local suite solely because a change is shared,
-cross-package, release-sensitive, or handed to another agent/session; CI owns
+cross-package, release-sensitive, or handed to another agent/session. CI owns
 graph-proven direct dependents.
 Run broader lint or non-test checks only when the change touches shared
 tests scoped to changed packages and graph-proven direct dependents; CI runs
 For Go, use repository-provided package metadata or a dependency graph to
-without a reliable dependency mapping, run the established selector for the
-do not guess from filenames or require a complete local suite.
+without a reliable dependency mapping, keep the established selector focused
 PATTERNS
 
 require_patterns skills/references/gap-workflow/find-audit.md <<'PATTERNS'
@@ -310,8 +310,8 @@ dynamic_config
 PATTERNS
 
 require_patterns skills/review-pr/references/plan.md <<'PATTERNS'
-A different agent/session does not justify a
-complete local test suite; CI owns that coverage unless the user explicitly
+Use `$change-validation` to select and run the smallest supported set of
+and adding direct dependents. CI owns the remaining suite coverage.
 PATTERNS
 
 require_patterns skills/testing-standards/references/principles.md <<'PATTERNS'

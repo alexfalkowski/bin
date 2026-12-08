@@ -5,11 +5,6 @@ Use this reference when choosing which checks to run.
 ## Validation Principles
 
 - Before wrapping up code changes, run the applicable lint checks.
-- Identify the changed packages, commands, scenarios, or features and run only
-  their narrowest established selectors. Add direct dependents only when the
-  repository provides a reliable dependency graph or mapping that proves the
-  impact. Report that CI owns complete-suite coverage. If the repository
-  exposes no narrower selector, use its supported target and report that limit.
 - Prefer repository-defined commands because they encode project conventions.
 - Use direct commands only when they are an established repository or harness
   selector that is clearly narrower or better aligned with the task than a
@@ -18,13 +13,18 @@ Use this reference when choosing which checks to run.
 - Before selecting tests, identify the dominant relevant test harness and repository-defined entry point for the affected behavior.
 - Do not add or select an ad hoc language-native test command when the repository's established harness owns the behavior, unless the user explicitly asked for that layer or the behavior cannot be covered through the established harness.
 - If bypassing the dominant harness is necessary, stop before editing or validating and state why the established harness cannot cover the behavior.
-- For code or test changes, prefer fast feedback from supported package, file,
-  scenario, example, focus, or test-name selectors in the dominant harness.
-  Do not run a complete local suite solely because a change is shared,
-  cross-package, release-sensitive, or handed to another agent/session; CI owns
-  that coverage unless the user explicitly requests it or no narrower
-  repository-defined selector exists. Do not use a selector that changes the
-  test layer or skips required setup.
+- For code or test changes, start with the smallest set of named tests,
+  scenarios, examples, or focused tags that exercise the changed behavior.
+  Use supported selectors in the dominant harness with its required setup.
+  Use a broader file, package, or feature-group selector when the narrower
+  selectors cannot cover a specific affected behavior or shared path, or the
+  user requests the broader run. State what each broader selector covers or
+  which narrower selector the harness lacks. Add direct dependents only when
+  a reliable dependency graph or mapping proves the impact.
+- Do not run a complete local suite solely because a change is shared,
+  cross-package, release-sensitive, or handed to another agent/session. CI owns
+  complete-suite coverage unless the user explicitly requests it or no narrower
+  repository-defined selector exists.
 - Use CI configuration as a strong signal for which checks matter most.
 - Run the repository's setup target, such as `make dep`, when checks depend on installed dependencies, generated files, or vendored state.
 - Identify checks that require SSH credentials, GitHub auth, registry auth,
@@ -54,13 +54,11 @@ Use this reference when choosing which checks to run.
 ## Typical Validation Order
 
 1. Run setup or dependency installation when the required tools or generated/vendor state may be missing.
-2. Run the fastest supported selector that exercises the changed area, such as a
-   package, file, scenario, example, focus tag, or test name exposed by the
-   repository's dominant harness.
-3. Run the nearest repository entry point, often a `make` target, when that is the project's standard workflow.
-4. Run applicable lint for changed code, tests, scripts, docs, skills, or policy.
-5. Run any additional repo-defined checks that are clearly relevant to the risk of the change.
-6. Run broader lint or non-test checks only when the change touches shared
+2. Run the smallest supported set of checks that exercises the changed behavior
+   using the selector rules above.
+3. Run applicable lint for changed code, tests, scripts, docs, skills, or policy.
+4. Run any additional repo-defined checks that are clearly relevant to the risk of the change.
+5. Run broader lint or non-test checks only when the change touches shared
    infrastructure, multiple packages, or release-sensitive behavior. Keep local
    tests scoped to changed packages and graph-proven direct dependents; CI runs
    the complete suite.
@@ -99,15 +97,11 @@ For standalone validation reports, use exactly this Markdown structure and do no
   executable test harness owns the behavior.
 - For shell scripts, Dockerfiles, and Makefile glue, prefer the repo's lint targets when available.
 - For changes in any implementation language, first identify the majority relevant repository-defined test harness for the affected behavior; prefer the matching test entry point before inventing ad hoc commands.
-- For changes isolated to one package, file, command, scenario, or documented
-  example, prefer the matching supported selector first. If the repository only
-  exposes a broad `make` target, use that target and report the lack of a
-  narrower supported selector as validation scope, not as a failure.
 - For Go, use repository-provided package metadata or a dependency graph to
   identify direct dependents when available. For Ruby and other repositories
-  without a reliable dependency mapping, run the established selector for the
-  changed package or feature and report that reverse-dependency expansion is
-  unavailable; do not guess from filenames or require a complete local suite.
+  without a reliable dependency mapping, keep the established selector focused
+  on the changed behavior and report that reverse-dependency expansion is
+  unavailable.
 - If a service behavior is primarily covered by Cucumber, Gherkin, RSpec-style features, acceptance tests, or another cross-language harness, validate through that harness unless the user explicitly asks for lower-level tests.
 - Run language-specific lint or formatting commands for changed code when the repository exposes them, regardless of which harness owns the behavior tests.
 - For Go changes whose majority relevant tests are Go-based, prefer the repo's Go test entry points.
