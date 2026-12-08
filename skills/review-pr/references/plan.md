@@ -49,11 +49,9 @@ repository root and keep `bin/` as shared guidance.
 4. Run `$project-workflow` discovery for entrypoints, CI, and `./bin` wiring.
 5. Make the remote-write behavior explicit: the review target commits,
    force-pushes, and opens a draft PR.
-6. Select and run current credible validation for the changed packages,
-   commands, scenarios, or features with `$change-validation`. Add only
-   graph-proven direct dependents. A different agent/session does not justify a
-   complete local test suite; CI owns that coverage unless the user explicitly
-   requests it or no narrower repository-defined selector exists.
+6. Use `$change-validation` to select and run the smallest supported set of
+   checks for the changed behavior. Apply its rules for widening test scope
+   and adding direct dependents. CI owns the remaining suite coverage.
 7. Apply relevant language, test, and documentation standards for the changed
    paths.
 8. Run `$code-review` on the current change.
@@ -64,14 +62,16 @@ repository root and keep `bin/` as shared guidance.
    review.
 10. Run `$style-review` only when the human explicitly asked for non-blocking
    polish.
-11. Investigate review findings. For an apparent breaking change,
-    establish intent from the request and PR context, changed contract,
-    documentation, tests, and supported usage before treating it as blocking or
-    modifying the reviewed work. Do not undo, revert, discard, or replace
-    changes merely to clear the finding. If intent is unclear, stop and ask the
-    human with the impact and practical remedies. If intentional, preserve the
-    change and document compatibility and migration implications; if
-    unintended, present the proposed fix and get approval before editing.
+11. Investigate review findings. Use `$change-safety` to establish whether an
+    apparent breaking change affects an existing supported contract. Review
+    draft-only changes against the intended feature behavior. For a supported
+    contract, verify intent from the request, PR context, and accepted design
+    decisions before treating the break as blocking. Keep the reviewed work in
+    place while establishing intent and obtaining any required approval. If
+    intent is unclear, stop and ask the human with the impact and practical
+    remedies. Preserve intentional breaks and document the impact and any
+    migration steps consumers need. For unintended breaks, present the proposed
+    fix and get approval before editing.
 12. Resolve confirmed blocking review findings or get explicit approval to open
     the draft PR with unresolved findings documented.
 13. Read `references/summary-format.md`.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Change Validation"
   short_description: "Verify changes with trusted checks"
-  default_prompt: "Use $change-validation to verify this change with narrow repository-defined checks for changed packages, commands, scenarios, or features; add only graph-proven direct dependents, keep complete-suite coverage in CI, and rerun checks when file changes make prior validation stale in the configured command environment."
+  default_prompt: "Use $change-validation to verify the changed behavior with the smallest supported set of named tests, scenarios, or examples. Explain any broader local test scope, leave complete-suite coverage to CI, and rerun checks when file changes make prior validation stale in the configured command environment."
