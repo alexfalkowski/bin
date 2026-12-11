@@ -61,6 +61,14 @@ nested anonymous struct fields and struct literals. Generated layouts remain
 under the generator's control. This intentionally narrows the previous
 `fieldalignment` check coverage; skipped layouts are neither reported nor fixed.
 
+HTTP and gRPC service fragments include Oxlint in `make lint` and `make fix-lint`.
+Use `make js-lint` to check `.js`, `.mjs`, `.cjs`, and `.jsx` files or
+`make js-fix-lint` to apply safe fixes to those files.
+Oxlint uses the consuming project's configuration and skips `bin/`,
+`vendor/`, and `node_modules/` directories. When a service has no matching
+JavaScript files, the JavaScript step of `make lint` and `make fix-lint` succeeds.
+Both JavaScript targets report a skip when Oxlint is missing from `PATH`.
+
 Ruby projects typically include the Ruby fragment instead:
 
 ```make

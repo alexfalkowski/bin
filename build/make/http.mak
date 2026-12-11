@@ -1,10 +1,10 @@
 include $(dir $(lastword $(MAKEFILE_LIST)))_service.mak
 
-# Lint Go and Ruby test harness.
-lint: go-lint ruby-lint
+# Lint Go, Ruby test harness, and JavaScript.
+lint: go-lint ruby-lint js-lint
 
-# Auto-fix lint issues in Go and Ruby test harness (best effort).
-fix-lint: go-fix-lint ruby-fix-lint
+# Auto-fix lint issues in Go, Ruby, and JavaScript (best effort).
+fix-lint: go-fix-lint ruby-fix-lint js-fix-lint
 
 # Format Go and Ruby.
 format: go-format ruby-format

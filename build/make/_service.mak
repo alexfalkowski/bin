@@ -67,6 +67,14 @@ ruby-lint:
 ruby-fix-lint:
 	@$(MAKE) -C test fix-lint
 
+# Lint JavaScript with Oxlint when installed.
+js-lint:
+	@"$(BIN_ROOT)/build/js/lint"
+
+# Apply safe Oxlint fixes to JavaScript when installed.
+js-fix-lint:
+	@"$(BIN_ROOT)/build/js/lint" --fix
+
 # Format Go packages (go fmt ./...).
 go-format:
 	@go fmt ./...
