@@ -8,11 +8,11 @@ proto-lint:
 proto-fix-lint:
 	@$(MAKE) -C api fix-lint
 
-# Lint Go, Ruby test harness, and protobuf API.
-lint: go-lint ruby-lint proto-lint
+# Lint Go, Ruby test harness, protobuf API, and JavaScript.
+lint: go-lint ruby-lint proto-lint js-lint
 
-# Auto-fix lint issues in Go/Ruby/proto (best effort).
-fix-lint: go-fix-lint ruby-fix-lint proto-fix-lint
+# Auto-fix lint issues in Go, Ruby, protobuf, and JavaScript (best effort).
+fix-lint: go-fix-lint ruby-fix-lint proto-fix-lint js-fix-lint
 
 # Format protobuf files in api/ (buf format -w).
 proto-format:

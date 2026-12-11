@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Run Oxlint from the service root when it is available.
+
+set -eo pipefail
+
+if ! command -v oxlint >/dev/null 2>&1; then
+  echo "Skipping JavaScript lint because Oxlint is unavailable."
+  exit 0
+fi
+
+# Keep Oxlint's project-aware discovery, excluding its TypeScript and component inputs.
+exec oxlint --no-error-on-unmatched-pattern \
+  --ignore-pattern '*.{ts,tsx,mts,cts,vue,svelte,astro}' \
+  --ignore-pattern '/bin/' \
+  --ignore-pattern 'vendor/' \
+  --ignore-pattern 'node_modules/' \
+  "$@" .
