@@ -187,9 +187,10 @@ main cross-cutting concerns:
   `naming-standards` when their scopes apply.
 - `code-review`, `security-audit`, and `style-review` for their named review
   scopes.
-- `evaluate-skill` for read-only skill-text inspection and cost-tiered
-  current-versus-lean comparisons; comparison modes require explicit
-  current-request sub-agent authorization.
+- `evaluate-skill` for read-only skill inspection, explicitly requested
+  retrospectives on sanitized examples, and cost-tiered comparisons of skill
+  revisions. Comparison modes require explicit current-request sub-agent
+  authorization.
 - `testing-standards` before adding, reviewing, refactoring, or planning tests.
 - Use API, reliability, Go, Ruby, and shell standards when those scopes apply.
 
@@ -267,6 +268,7 @@ names and use their facts in the selected skill's format. The common routing is:
 - Gap workflows pair with `project-workflow` and their domain standards.
 - `review-pr` pairs with workflow, validation, documentation, and review
   skills.
+- `code-review` uses `reliability-standards` for changes with operational risk.
 - Security-sensitive work uses `security-audit`; reliability work uses
   `reliability-standards`.
 - API, language, naming, documentation, testing, and validation skills apply

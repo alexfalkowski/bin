@@ -53,6 +53,11 @@ behavior.
    the scoped review without inventing acceptance criteria.
 4. Inspect behavior, tests, compatibility, security, docs, and maintenance risk before style preferences.
 5. First identify high-risk review leads, especially deletions, cross-boundary drift, silent behavior changes, changed contracts, unhandled sibling cases, and error-path changes. Then verify concrete findings instead of reviewing every line uniformly.
+   When a change affects production operations, persisted state, deployments,
+   migrations or shared infrastructure, use `$reliability-standards`. Trace a
+   credible failure through the affected workflow. How would operators detect
+   it? What state remains after partial completion? Can they safely retry,
+   recover or roll back? Apply the usual evidence threshold to any finding.
 6. Prefer precision over recall. Do not report plausible concerns unless they survive attempts to disprove them and are grounded in changed code, concrete evidence, supported usage, correct ownership, and credible user, compatibility, security, maintenance, or test risk.
 7. When a candidate depends on historical prose contradicting code, first disprove the implementation with non-prose evidence. If the code, tests, helper names, commit history, or runtime behavior support the implementation, do not report a code finding; use `$doc-standards`, `$doc-gaps-audit`, or `$doc-gaps-fix` for the stale prose.
 8. If any changed path from step 1 is a README, user-facing doc, example, or command/config doc, you MUST apply `$doc-standards` to that file as part of this review; this is not optional based on scope size. Also use `$doc-standards` for public API comments, docstrings, or changed behavior that may make nearby existing documentation stale. Keep review scope to the current change and directly affected nearby docs unless the user explicitly asks for `$doc-gaps-fix` or a broader documentation audit.
@@ -79,6 +84,7 @@ behavior.
 ## References
 
 - Read `references/findings-format.md` for review priorities, output format, and what to say when no issues are found.
+- Use `$reliability-standards` for operational failure and recovery risks.
 - Use `$doc-standards` for documentation quality, stale-doc, public API comment, README, example, command, and configuration documentation judgment.
 - Use relevant language standards for idiomatic code, API, docs, test, and tooling conventions.
 - Use `$style-review` for non-blocking style, readability, consistency, idiom, or cleanup suggestions that do not rise to code-review findings.

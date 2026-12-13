@@ -239,6 +239,15 @@ requests run its review, validation, commit, force-push, and draft-PR workflow;
 asking only for a code review authorizes the review. See
 [the review-pr skill](skills/review-pr/SKILL.md) for its authorization gates.
 
+To investigate recurring skill failures, attach sanitized conversation excerpts
+and name the target skill. For example, in this repository use
+`$evaluate-skill retrospective in skills/code-review` in Codex or
+`/evaluate-skill retrospective in skills/code-review` in Claude Code.
+Use `bin/skills/code-review` in projects that vendor this repository at `./bin`.
+[Retrospective mode](skills/evaluate-skill/SKILL.md#retrospective-mode) uses only
+the examples you select. It never searches your conversation history or edits
+the skill. Ordinary evaluation defaults to inspecting the skill text.
+
 Skill maintainers must keep invocation settings consistent across assistants:
 
 | Selection mode | Claude Code `disable-model-invocation` | Codex `policy.allow_implicit_invocation` |
