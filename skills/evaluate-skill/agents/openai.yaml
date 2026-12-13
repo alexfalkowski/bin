@@ -1,4 +1,4 @@
 interface:
   display_name: "Evaluate Skill"
-  short_description: "Inspect and compare skill revisions"
-  default_prompt: "Use $evaluate-skill to inspect a target skill for unnecessary text and compare a lean candidate only when agents are explicitly authorized. In standard or thorough comparisons, include a supported case not used to develop the candidate within the selected run budget, or report that all cases informed the revision."
+  short_description: "Inspect skills, diagnose failures and compare revisions"
+  default_prompt: "Use $evaluate-skill to inspect the target skill by default. Only on explicit retrospective requests, examine user-selected sanitized examples for recurring instruction gaps or a serious missing contract. Compare revisions only with explicit current-request sub-agent authorization. In standard or thorough comparisons, include a supported case not used to develop the candidate within the selected run budget, or report that all cases informed the revision."

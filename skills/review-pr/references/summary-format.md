@@ -20,11 +20,13 @@ Use this reference when drafting the `msg` value and PR summary content for `mak
 
 - Describe what changed in terms of behavior, documentation, commands, configuration, or public/reviewer-visible outcomes. When context is needed, explain the behavior before and after the change.
 - Mention the context the code cannot fully tell the reviewer, such as scope, intentional boundaries, compatibility notes, non-goals, or user-facing effect.
+- If a decision or assumption needs scrutiny, point to the specific file or symbol and explain what to check. When one component depends on another for context, suggest a short reading order and explain why.
 - Avoid implementation mechanics unless they are the observable change.
 
 ## Why
 
 - Explain why the PR matters: the original problem, risk, workflow gap, maintenance benefit, or user value it addresses.
+- For a consequential trade-off, name the credible alternative and explain why the chosen approach fits the constraints. Omit this when the evidence shows no meaningful choice.
 - Make this the selling point of the PR.
 - Do not repeat the What section or rely on the diff to imply motivation.
 
