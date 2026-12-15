@@ -1,25 +1,9 @@
 # Candidate And Ledger Format
 
-Each review candidate and each unresolved or audit-only ledger entry is a
-self-contained, debatable mini-RFC. A reviewer must be able to understand the
-reader problem, the evidence, and the proposed direction without opening
-another file. Organize the entry as `What -> Why -> How`. Keep the
-**required core** on every entry, and add the **expandable sections** only when
-they help a real decision.
-
-Write short, direct sentences. Use the table for classification, the summary
-for the main point, and the body for supporting detail. Do not repeat the
-same prose across those layers.
-
-Source locations support verification; they do not carry the explanation.
-Prefer a stable command, API, heading, example, public symbol, or documented
-surface over a bare line number. Add a line number only when it makes the source
-faster to find. Include the relevant short excerpt or observed output when the
-reviewer would otherwise need to reconstruct the claim from source.
-
-## Required Core
-
-Use this structure for every entry:
+Use this format for review candidates and unresolved or audit-only entries.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
+Use all four sections. Replace the sample rows with concrete scenarios for
+this entry. Omit optional details that add no information.
 
 ````markdown
 # Docs
@@ -31,97 +15,53 @@ Use this structure for every entry:
 | Status | Confirmed \| In progress \| Rejected |
 | Type | Doc Gap |
 | Severity | Critical \| High \| Medium \| Low |
-| Confidence | 93% — one-line reason; active threshold is the explicit request, otherwise 90% (or 95% for high-risk acceptance). |
+| Confidence | Evidence-backed percentage and one-line reason. |
 | Scope | path/to/file-or-folder |
 | Public surface | Command \| API \| package \| service \| configuration \| example \| file format \| operator behavior. |
 | Audience | Service author \| Operator \| Package consumer \| Maintainer |
 | User action at risk | Concrete action or decision the reader cannot safely complete from current docs. |
-| Impact | Risk created by the missing, weak, stale, misleading, or wrong-location documentation. |
 
-**Summary.** In one or two plain sentences, state the action a reader cannot
-safely complete, why that matters, and the proposed documentation direction.
+**Summary.** State what the reader should be able to do.
 
-### What
+### Problem
 
-**Current.** State the reader action, the current documentation surface (or
-`missing`), and what the reader can determine today.
+Explain what the reader can determine today, what is missing, misleading or
+misplaced and the concrete risk of acting on that information.
 
-**Expected.** State the behavior or contract the reader should be able to
-understand and the action they should be able to complete.
+**Evidence**
 
-### Why
+- **Observed.** Quote the relevant guidance or identify what a lookup misses
+  and how that differs from supported behavior.
+- **Reproduction.** Smallest reader action, command or API lookup, example
+  attempt or comparison that reveals the gap.
+- **Source.** `path/to/file` and the heading, example or public symbol, plus
+  the authoritative source for the actual behavior.
 
-**Impact.** Explain the concrete misuse, failed action, maintenance risk,
-security risk, or unsafe decision caused by the gap.
+### Expected Behavior
 
-#### Evidence
+| Given | When | Then |
+| --- | --- | --- |
+| Reader's starting knowledge and prerequisites | Reader follows the guidance | Reader completes the action and recognizes success |
+| Relevant limitation | Reader encounters it | Reader understands the constraint or recovery step |
 
-- **Claim:** The plain-language documentation fact this evidence establishes.
-- **Observed:** The missing, stale, misleading, or misplaced information, with
-  enough detail to understand it here.
-- **Reproduction:** Smallest reader action, command/API lookup, example attempt,
-  documentation search, or authoritative surface comparison that reproduces the
-  documentation gap.
-- **Source:** `path/to/file` — stable command, API, heading, example, or public
-  symbol; line number optional.
+**Invariants.** Identify facts that must stay consistent across surfaces.
 
-### How
+### Design
 
-#### Proposal
+Name the authoritative documentation location and explain how the audience
+reaches it.
 
-Name the target surface (README / docs / example / command help / package docs /
-API comment / code comment / docstring), the smallest successful usage path it
-should support, and the established documentation style to follow.
+**Technical changes.** Specify which heading, example, help text or public
+comment to change and the smallest successful usage path to document.
+Follow the existing documentation style.
 
-**Keep.** Name the audiences, surfaces, examples, or contracts this change must
-not duplicate or alter.
+**Constraints.** Preserve supported behavior and avoid duplicating guidance
+owned elsewhere.
 
-#### Alternatives Considered
+### Verification
 
-- Chosen: the target surface above — why it is where the reader looks.
-- Other surface: a different documentation location — why not.
-- Do nothing: the risk of leaving the reader without the contract.
-
-#### Definition of Success
-
-- The reader can complete the action from the documented surface (any example
-  or command runs as written).
-- **Validation:** The repository command(s), example(s), or reader check(s) that
-  prove the result.
-````
-
-## Add When Warranted
-
-Add these sections only when the entry needs them; omit them otherwise.
-
-````markdown
-#### Situation Map
-
-Place this directly after `**Expected.**` under `### What`.
-
-Use only when a small visual explains a multi-step reader path, ownership
-boundary, documentation location, or current-versus-expected outcome better than
-the prose. Do not turn the entry into an architecture document.
-
-```text
-[Reader]
-    |
-    v
-[Documented surface]
-    |-- today --> [Current outcome]
-    +-- target -> [Expected outcome]
-```
-
-### Goals / Non-goals
-- Goal: which reader action the documentation must support.
-- Non-goal: surfaces or audiences this deliberately does not document.
-
-### Open Questions
-- A documentation-location or scope decision that needs the human.
-
-### Decision
-- Record the agreed direction and its rationale when the entry needs one.
-
+Trace the reader action from the revised surface. Name applicable repository
+checks and how to verify that commands or examples work as written.
 ````
 
 ## Status And Lifecycle
