@@ -1,24 +1,8 @@
 # Ledger Format
 
-Each entry is a self-contained, debatable mini-RFC. A reviewer must be able to
-understand the workflow gap, the evidence, and the proposed direction without
-opening another file. Organize the entry as `What -> Why -> How`. Keep the
-**required core** on every entry, and add the **expandable sections** only when
-they help a real decision.
-
-Write short, direct sentences. Use the table for classification, the summary
-for the main point, and the body for supporting detail. Do not repeat the
-same prose across those layers.
-
-Source locations support verification; they do not carry the explanation.
-Prefer a stable Make target, CI job, script, command, workflow, or heading over a
-bare line number. Add a line number only when it makes the source faster to
-find. Include the relevant short excerpt or observed output when the reviewer
-would otherwise need to reconstruct the claim from source.
-
-## Required Core
-
-Use this structure for every entry:
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
+Use all four sections. Replace the sample rows with concrete scenarios for
+this entry. Omit optional details that add no information.
 
 ````markdown
 # Projects
@@ -30,99 +14,54 @@ Use this structure for every entry:
 | Status | Confirmed \| In progress \| Rejected |
 | Type | Project Gap |
 | Priority | High \| Medium \| Low |
-| Confidence | 93% — one-line reason; active threshold is the explicit request, otherwise 90% (or 95% for high-risk acceptance). |
+| Confidence | Evidence-backed percentage and one-line reason. |
 | Scope | path/to/file-or-folder |
 | Audience | Developer \| Maintainer \| Operator \| Package consumer \| Service author |
 | Implementation home | current repo \| shared bin \| external repo \| mixed |
 | Project surface | Make target \| CI job \| script \| setup flow \| validation flow \| release flow \| command discovery \| shared ./bin wiring. |
 
-**Summary.** In one or two plain sentences, state the project workflow friction,
-why it matters, and the proposed improvement direction.
+**Summary.** Name the workflow improvement and who benefits.
 
-### What
+### Problem
 
-**Current.** State the supported project workflow, its current friction or
-missing capability, and who encounters it.
+Describe where the current setup, build, validation or release workflow
+falls short and the recurring cost to developers, maintainers or CI.
 
-**Expected.** State the workflow outcome that should become possible and the
-project surface that should provide it.
+**Evidence**
 
-### Why
+- **Observed.** Give the actual command behavior, CI result, missing surface
+  or workflow friction.
+- **Reproduction.** Smallest supported maintainer, developer or CI workflow
+  that demonstrates the limitation.
+- **Source.** `path/to/file` and the Make target, CI job, script or heading
+  that establishes the current workflow.
 
-**Impact.** Explain the concrete developer, maintainer, operator, consumer, CI,
-release, or delivery cost and why the named implementation home owns the change.
+### Expected Behavior
 
-#### Evidence
+| Given | When | Then |
+| --- | --- | --- |
+| Supported checkout and prerequisites | Developer or CI runs the workflow | Observable result or artifact |
+| Relevant unmet prerequisite | Workflow starts | Actionable failure or documented skip |
 
-- **Claim:** The plain-language workflow fact this evidence establishes.
-- **Observed:** The actual command behavior, CI result, setup friction, missing
-  surface, or workflow trace, with enough detail to understand it here.
-- **Reproduction:** Smallest supported maintainer, developer, CI, Make, setup,
-  validation, release, or command-discovery workflow trace that demonstrates
-  the current friction or missing project capability.
-- **Source:** `path/to/file` — stable Make target, CI job, script, command,
-  workflow, or heading; line number optional.
+**Invariants.** Identify guarantees across supported environments, including
+downstream usage where applicable.
 
-### How
+### Design
 
-#### Proposal
+Trace the entrypoint through the affected targets, scripts or jobs. Explain
+why the named implementation home owns the change.
 
-Describe the smallest useful project workflow improvement, its implementation
-home, and any public-target, dependency, migration, CI-runtime, or maintenance
-cost.
+**Technical changes.** Identify what changes at each affected step and why
+it fits the existing workflow.
 
-**Keep.** Name the existing targets, CI behavior, setup paths, release behavior,
-or ownership boundaries that must remain unchanged.
+**Constraints.** Preserve unrelated targets, setup paths and release behavior.
+Identify public interface, dependency, migration, CI runtime or maintenance
+costs.
 
-#### Alternatives Considered
+### Verification
 
-- Chosen: the proposal above — why this home and surface fit.
-- Other option: a different implementation home (shared bin / repo-local /
-  external) or project surface — why not.
-- Do nothing: the friction of leaving the workflow as is.
-
-#### Definition of Success
-
-- Describe success using concrete scenarios and expected outcomes that prove
-  the workflow improves (the target runs, CI passes, or the command is
-  discoverable). Include relevant failure or boundary cases. Keep the detail
-  proportionate to the change.
-- **Validation:** The repository command(s), CI path(s), or workflow check(s)
-  that prove the result.
-````
-
-## Add When Warranted
-
-Add these sections only when the entry needs them; omit them otherwise.
-
-````markdown
-#### Situation Map
-
-Place this directly after `**Expected.**` under `### What`.
-
-Use only when a small visual explains a multi-step workflow, boundary, ownership
-relationship, or current-versus-expected outcome better than the prose. Do not
-turn the entry into an architecture document.
-
-```text
-[Audience]
-    |
-    v
-[Project surface]
-    |-- today --> [Current outcome]
-    +-- target -> [Expected outcome]
-```
-
-### Goals / Non-goals
-- Goal: the workflow outcome the change must deliver.
-- Non-goal: workflows or surfaces this deliberately does not change.
-
-### Open Questions
-- A workflow-ownership, compatibility, or CI-runtime decision that needs the human.
-
-### Decision
-- Record the agreed direction and its rationale when the entry needs one.
-
+Name the repository command, CI path or discovery check and its expected
+signal. Include affected downstream workflows when applicable.
 ````
 
 ## Status And Lifecycle

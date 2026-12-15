@@ -1,24 +1,8 @@
 # Ledger Format
 
-Each entry is a self-contained, debatable mini-RFC. A reviewer must be able to
-understand the problem, the evidence, and the proposed direction without opening
-another file. Organize the entry as `What -> Why -> How`. Keep the
-**required core** on every entry, and add the **expandable sections** only when
-they help a real decision.
-
-Write short, direct sentences. Use the table for classification, the summary
-for the main point, and the body for supporting detail. Do not repeat the
-same prose across those layers.
-
-Source locations support verification; they do not carry the explanation.
-Prefer a stable function, type, command, target, scenario, or heading over a
-bare line number. Add a line number only when it makes the source faster to
-find. Include the relevant short excerpt or observed output when the reviewer
-would otherwise need to reconstruct the claim from source.
-
-## Required Core
-
-Use this structure for every entry:
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
+Use all four sections. Replace the sample rows with concrete scenarios for
+this entry. Omit optional details that add no information.
 
 ````markdown
 # Issues
@@ -30,92 +14,48 @@ Use this structure for every entry:
 | Status | Confirmed \| In progress \| Rejected |
 | Type | Code Issue |
 | Severity | Critical \| High \| Medium \| Low |
-| Confidence | 93% — one-line reason; active threshold is the explicit request, otherwise 90% (or 95% for high-risk acceptance). |
+| Confidence | Evidence-backed percentage and one-line reason. |
 | Scope | path/to/file-or-folder |
-| Impact | One-line user-visible impact or violated contract. |
 
-**Summary.** In one or two plain sentences, state what breaks, why it matters,
-and the proposed direction.
+**Summary.** Name the caller and the outcome the fix restores.
 
-### What
+### Problem
 
-**Current.** State the observable behavior, where it occurs, and who encounters
-it.
+Describe the supported operation, the contract it violates and the consequence
+for the caller.
 
-**Expected.** State the contract or user-visible result that should hold.
+**Evidence**
 
-### Why
+- **Observed.** Give the specific wrong result, error or side effect.
+- **Reproduction.** Smallest supported command, test, API call or code path
+  that exposes the defect.
+- **Source.** `path/to/file` and the symbol or target responsible. Identify
+  the evidence for the intended contract.
 
-**Impact.** Explain the concrete user, consumer, maintainer, security, or
-compatibility consequence.
+### Expected Behavior
 
-#### Evidence
+| Given | When | Then |
+| --- | --- | --- |
+| Caller state and input | Supported operation | Observable result and resulting state |
+| Relevant boundary or failure | Same operation | Error and permitted side effects |
 
-- **Claim:** The plain-language fact this evidence establishes.
-- **Observed:** The actual behavior, output, or trace, with enough detail to
-  understand it here.
-- **Reproduction:** Smallest supported command, test, API call, workflow, or
-  code-path trace that reproduces the bug or contract violation.
-- **Source:** `path/to/file` — stable symbol, target, scenario, or heading; line
-  number optional.
+**Invariants.** State what must hold for every call, including on failure.
 
-### How
+### Design
 
-#### Proposal
+Identify the cause and the component responsible for the result. Trace the
+affected path from caller to owner.
 
-State the smallest safe fix using existing local patterns and the direction it
-takes.
+**Technical changes.** Name the symbols to change, the smallest correction
+and why it fits the existing pattern.
 
-**Keep.** Name the public behavior, compatibility boundary, or nearby scope that
-must remain unchanged.
+**Constraints.** Preserve unaffected callers, defaults and compatibility
+boundaries.
 
-#### Alternatives Considered
+### Verification
 
-- Chosen: the proposal above — why it is the safest, smallest fix.
-- Other option: an alternative fix, workaround, or wider refactor — why not.
-- Do nothing: the cost of leaving the bug in place.
-
-#### Definition of Success
-
-- Describe success using concrete scenarios and expected outcomes that prove
-  the bug is gone (for example, the previously failing case now passes).
-  Include relevant failure or boundary cases. Keep the detail proportionate to
-  the change.
-- **Validation:** The repository command(s) or scenario(s) that prove the result.
-````
-
-## Add When Warranted
-
-Add these sections only when the entry needs them; omit them otherwise.
-
-````markdown
-#### Situation Map
-
-Place this directly after `**Expected.**` under `### What`.
-
-Use only when a small visual explains a multi-step flow, boundary, ownership
-relationship, or current-versus-expected outcome better than the prose. Do not
-turn the entry into an architecture document.
-
-```text
-[Audience]
-    |
-    v
-[Supported surface]
-    |-- today --> [Current outcome]
-    +-- target -> [Expected outcome]
-```
-
-### Goals / Non-goals
-- Goal: what the fix must achieve.
-- Non-goal: what it deliberately does not change (bounds an easy-to-overshoot fix).
-
-### Open Questions
-- A decision that needs the human before or during the fix.
-
-### Decision
-- Record the agreed direction and its rationale when the entry needs one.
-
+Name the focused repository check or scenario that distinguishes the fix
+from the reproduced failure and confirms unaffected behavior.
 ````
 
 ## Status And Lifecycle

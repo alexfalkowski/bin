@@ -1,24 +1,8 @@
 # Ledger Format
 
-Each entry is a self-contained, debatable mini-RFC. A reviewer must be able to
-understand the failure mode, the evidence, and the proposed control without
-opening another file. Organize the entry as `What -> Why -> How`. Keep the
-**required core** on every entry, and add the **expandable sections** only when
-they help a real decision.
-
-Write short, direct sentences. Use the table for classification, the summary
-for the main point, and the body for supporting detail. Do not repeat the
-same prose across those layers.
-
-Source locations support verification; they do not carry the explanation.
-Prefer a stable service, command, config key, metric, alert, test, or symbol over
-a bare line number. Add a line number only when it makes the source faster to
-find. Include the relevant short excerpt or observed output when the reviewer
-would otherwise need to reconstruct the claim from source.
-
-## Required Core
-
-Use this structure for every entry:
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
+Use all four sections. Replace the sample rows with concrete scenarios for
+this entry. Omit optional details that add no information.
 
 ````markdown
 # Reliability
@@ -30,97 +14,78 @@ Use this structure for every entry:
 | Status | Confirmed \| In progress \| Rejected |
 | Type | Reliability Gap |
 | Severity | Critical \| High \| Medium \| Low |
-| Confidence | 93% — one-line reason; active threshold is the explicit request, otherwise 90% (or 95% for high-risk acceptance). |
+| Confidence | Evidence-backed percentage and one-line reason. |
 | Scope | path/to/file-or-folder |
-| Impact | User, operator, incident, availability, recovery, data-integrity, or scaling risk. |
 
-**Summary.** In one or two plain sentences, state the failure mode or missing
-control, why it matters, and the proposed reliability direction.
+**Summary.** Name the failure and how the service should contain it.
 
-### What
+### Problem
 
-**Current.** State the operational trigger, failure mode or missing control, and
-current system or operator outcome.
+Explain the operational trigger, missing control, blast radius and effect on
+users, operators, data or a service objective.
 
-**Expected.** State how the system should contain, recover from, surface, or
-prevent the failure.
+**Evidence**
 
-### Why
+- **Observed.** Give the failure, trace, configuration behavior or calculation
+  that demonstrates exposure.
+- **Reproduction.** Smallest supported trigger, workflow, configuration path
+  or operational scenario that demonstrates the risk.
+- **Source.** `path/to/file` and the relevant service, symbol, setting, metric
+  or alert.
 
-**Impact.** Explain the blast radius and the SLO, availability, recovery,
-data-integrity, scaling, or operator expectation at risk.
+### Expected Behavior
 
-#### Evidence
+| Given | When | Then |
+| --- | --- | --- |
+| Normal operating state | Fault occurs | Bounded impact and observable failure signal |
+| Degraded state | Recovery condition occurs | Restored service or required operator action |
 
-- **Claim:** The plain-language reliability fact this evidence establishes.
-- **Observed:** The actual failure, missing control, config behavior, command
-  output, trace, or calculation, with enough detail to understand it here.
-- **Reproduction:** Smallest supported trigger, workflow, config path, command,
-  test, trace, or operational scenario that reproduces the failure mode or
-  proves the missing reliability control.
-- **Source:** `path/to/file` — stable service, command, config key, metric,
-  alert, test, or symbol; line number optional.
+**Invariants.** Name guarantees that survive the fault and recovery. Use
+measurable limits only when supported by evidence.
 
-### How
+### Design
 
-#### Proposal
+Trace the failure across affected components. Identify where the system can
+contain it and why that component owns the control.
 
-Describe the smallest credible reliability improvement using established local
-patterns and any compatibility or operational cost.
+**Technical changes.** Name the code or configuration to change, how the
+control works and how operators observe its effect.
 
-**Keep.** Name the existing SLO, default, failure behavior, operator workflow,
-or compatibility boundary that must remain unchanged.
+**Constraints.** Identify existing defaults, service objectives and operator
+workflows to preserve, plus any rollout or operational cost.
 
-#### Alternatives Considered
+### Verification
 
-- Chosen: the proposal above — why this control fits the failure mode.
-- Other option: a different control (retry / timeout / circuit-break / bulkhead /
-  alert / auto-recover) or wider redesign — why not.
-- Do nothing: the operational risk of leaving the gap.
-
-#### Definition of Success
-
-- Describe success using concrete scenarios and expected outcomes that prove
-  the control works (for example, an injected fault is now contained or
-  recovered). Include relevant failure or boundary cases. Keep the detail
-  proportionate to the change.
-- **Validation:** The repository command(s), fault scenario(s), or operational
-  check(s) that prove the result.
+Specify the supported fault and recovery checks, the signals to observe and
+how to confirm the guarantees throughout.
 ````
 
-## Add When Warranted
+## Example Of A Recovery Path
 
-Add these sections only when the entry needs them; omit them otherwise.
+For a service that supports live reloads, the shared precondition is that
+configuration A is active. These illustrative scenarios describe what a
+caller can observe.
 
-````markdown
-#### Situation Map
+| Given | When | Then |
+| --- | --- | --- |
+| Valid replacement B | Operator reloads | New requests use B |
+| Invalid replacement B | Operator reloads | Reload reports an error and new requests still use A |
+| A reload in progress | A request arrives | It uses one complete, validated configuration |
 
-Place this directly after `**Expected.**` under `### What`.
+The design puts publication in the configuration manager. Load and validate
+the candidate before swapping it into use under the existing lock.
 
-Use only when a small visual explains a trigger, multi-step failure path,
-boundary, ownership relationship, or current-versus-expected outcome better than
-the prose. Do not turn the entry into an architecture document.
-
-```text
-[Trigger]
-    |
-    v
-[Reliability surface]
-    |-- today --> [Current outcome]
-    +-- target -> [Expected outcome]
+```mermaid
+flowchart LR
+    A[Load candidate] --> B{Loaded?}
+    B -->|Yes| C{Valid?}
+    B -->|No| D[Keep A and return error]
+    C -->|No| D
+    C -->|Yes| E[Publish B]
 ```
 
-### Goals / Non-goals
-- Goal: what the control must guarantee.
-- Non-goal: failure modes or scaling concerns this deliberately does not address.
-
-### Open Questions
-- An SLO, rollout, or expected-failure-behavior decision that needs the human.
-
-### Decision
-- Record the agreed direction and its rationale when the entry needs one.
-
-````
+To verify the transition, use distinguishable responses for A and B. Check
+the reload result and responses before, during and after each attempt.
 
 ## Status And Lifecycle
 

@@ -122,11 +122,54 @@ questions, and implementation pairings.
   unless the selected skill explicitly allows reading or refreshing it. In
   implement mode, read it first; if it does not exist, ask whether to run find
   mode first.
-- Read entries in the previous `Context` / `Evidence` / `Proposal` shape
-  without requiring migration. Rewrite them to the current `What` / `Why` /
-  `How` shape only when creating or updating that entry.
+- Read both `Context` / `Evidence` / `Proposal` and `What` / `Why` / `How`
+  entries without requiring migration. Use the selected skill's current
+  format for new entries and only convert an older entry when updating it.
+  Preserve its ID, evidence, constraints and decisions. Re-check missing
+  details against current sources and ask about unresolved requirements.
 - Record durable findings or proposals only in the selected scoped ledger and
   assign IDs using the contract's `id_prefix`.
+
+## Writing Entries
+
+Write one self-contained entry per independently reviewable change. Use the
+selected skill's template. Keep classification in the table and summarize the
+outcome in one sentence. Write short, direct sentences. State each fact once.
+Omit empty labels, including invariants or constraints that would only repeat
+the scenarios.
+
+- **Problem.** Explain who is affected, what happens today and why it matters.
+  Give the observed evidence and smallest supported reproduction before the
+  source. Prefer a stable symbol, command or heading. Add a line number only when
+  it helps locate the evidence. Include a short excerpt if needed to understand
+  the result without opening another file.
+- **Expected Behavior.** The scenarios are the acceptance criteria. Use
+  `Given` for the precondition, `When` for the trigger and `Then` for the
+  observable postcondition.
+  State shared preconditions once above the table. One row can suffice.
+  Include failure and boundary cases when they affect the outcome.
+  Use invariants for guarantees that hold across scenarios.
+  Keep implementation choices in Design.
+- **Design.** Recommend one direction and explain why it fits. Show who owns
+  the change, how the affected parts interact and what changes where. Name
+  constraints and material costs. Use a short paragraph for a local change or
+  a table of components and changes for a longer path. When credible solutions
+  compete, compare them separately with the human before editing under the
+  repository approval rules. Record the agreed decision here. Flag open
+  questions without assuming approval.
+- **Verification.** Map the scenarios and invariants to the smallest supported
+  checks and the signals that prove them. Distinguish planned checks from
+  results already observed. One check can cover several scenarios.
+
+Include a diagram in Design when it explains a relationship better than prose.
+Use a flowchart for branches, a sequence diagram for handoffs, a state diagram
+for transitions or a component diagram for ownership. Prefer Mermaid for ledger
+diagrams and use plain text where rendering is unavailable. Keep the behavior
+understandable without the diagram.
+
+Aim for 100–200 words for a simple correction, 200–400 for a typical entry
+and 400–600 for a complex change, excluding diagrams. These are guides.
+Keep the evidence needed for review and split independent changes when useful.
 
 ## Session Summary
 

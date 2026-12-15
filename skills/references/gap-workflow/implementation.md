@@ -44,6 +44,10 @@ confirmed gap-ledger entry.
 - Ask when behavior, compatibility, documentation location, test layer,
   implementation home, validation, operator workflow, or intent is too
   ambiguous to infer safely.
+- Re-check the expected outcomes and invariants against current evidence.
+  Use them as acceptance criteria and confirm the proposed design still fits
+  the owning components. For older entries, use the supported expectations
+  and success criteria already recorded. Do not infer new requirements.
 - Before editing, state the selected local pattern, dominant relevant harness
   or validation path, planned command, and any deviation. If a deviation is
   needed, stop and ask before editing.
@@ -62,6 +66,9 @@ confirmed gap-ledger entry.
   coverage, confidence, or implementation safety. Keep one active entry owner
   and preserve all validation and review gates.
 - Implement only the confirmed entry using existing local patterns.
+- Before closing an implemented change, account for each scenario and invariant
+  with observed validation evidence. Report any unverified outcomes and keep
+  unresolved work in the ledger.
 - After each implemented and validated batch item, re-read the resolved ledger
   and re-check the next entry before editing it. Stop the batch before editing
   that entry if the preceding change makes its proposal stale, conflicting,

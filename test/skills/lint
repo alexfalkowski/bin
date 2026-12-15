@@ -47,24 +47,22 @@ require_ledger_core() {
   require_patterns "$file" <<'PATTERNS'
 | Field | Value |
 | Status |
+| Type |
+| Confidence |
+| Scope |
 **Summary.**
-### What
-**Current.**
-**Expected.**
-### Why
-**Impact.**
-#### Evidence
-**Claim:**
-**Observed:**
-**Reproduction:**
-**Source:**
-### How
-#### Proposal
-**Keep.**
-#### Alternatives Considered
-#### Definition of Success
-**Validation:**
-#### Situation Map
+### Problem
+**Evidence**
+**Observed.**
+**Reproduction.**
+**Source.**
+### Expected Behavior
+| Given | When | Then |
+**Invariants.**
+### Design
+**Technical changes.**
+**Constraints.**
+### Verification
 PATTERNS
 }
 
@@ -428,7 +426,7 @@ same issue execution fields before editing and at completion
 `Behavior`, `Coverage`, `Change`, `Refactor`, and `Validation`
 Use `Refactor: none (<reason>)`
 PATTERNS
-require_pattern skills/code-issues-implement/references/ledger-format.md "**Reproduction:** Smallest supported command"
+require_pattern skills/code-issues-implement/references/ledger-format.md "**Reproduction.** Smallest supported command"
 
 require_patterns skills/test-gaps-implement/SKILL.md <<'PATTERNS'
 Before editing, state the selected local test pattern
@@ -436,12 +434,12 @@ same test execution fields before editing and at completion
 `Behavior`, `Coverage`, `Change`, `Refactor`, and `Validation`
 Use `Refactor: none (<reason>)`
 PATTERNS
-require_pattern skills/test-gaps-implement/references/ledger-format.md "**Reproduction:** Smallest supported command"
+require_pattern skills/test-gaps-implement/references/ledger-format.md "**Reproduction.** Smallest supported command"
 
 require_patterns skills/doc-gaps-fix/SKILL.md <<'PATTERNS'
 Before editing an unresolved-ledger fix
 PATTERNS
-require_pattern skills/doc-gaps-fix/references/ledger-format.md "**Reproduction:** Smallest reader action"
+require_pattern skills/doc-gaps-fix/references/ledger-format.md "**Reproduction.** Smallest reader action"
 
 require_patterns skills/feature-gaps-implement/SKILL.md <<'PATTERNS'
 Before editing, state the selected local code/config/docs pattern
@@ -450,7 +448,7 @@ same feature execution fields before
 Use `Refactor: none (<reason>)`
 `PREFIX-N[/N...]`
 PATTERNS
-require_pattern skills/feature-gaps-implement/references/ledger-format.md "**Reproduction:** Smallest supported user"
+require_pattern skills/feature-gaps-implement/references/ledger-format.md "**Reproduction.** Smallest supported user"
 
 require_patterns skills/project-gaps-implement/SKILL.md <<'PATTERNS'
 Before editing, state the selected local project workflow pattern
@@ -460,7 +458,7 @@ Use `Refactor: none (<reason>)`
 PATTERNS
 require_patterns skills/project-gaps-implement/references/ledger-format.md <<'PATTERNS'
 | Implementation home | current repo \| shared bin \| external repo \| mixed |
-**Reproduction:** Smallest supported maintainer
+**Reproduction.** Smallest supported maintainer
 PATTERNS
 
 require_patterns skills/reliability-gaps-implement/SKILL.md <<'PATTERNS'
@@ -469,7 +467,7 @@ same reliability execution fields before editing and at completion
 `Behavior`, `Coverage`, `Change`, `Refactor`, and `Validation`
 Use `Refactor: none (<reason>)`
 PATTERNS
-require_pattern skills/reliability-gaps-implement/references/ledger-format.md "**Reproduction:** Smallest supported trigger"
+require_pattern skills/reliability-gaps-implement/references/ledger-format.md "**Reproduction.** Smallest supported trigger"
 
 require_pattern skills/project-gaps-find/SKILL.md "If a candidate's implementation home is outside the requested scope"
 # Entrypoints route to each pair's canonical schema instead of repeating it.
@@ -494,6 +492,15 @@ PATTERNS
 done
 
 # Gap-ledger format contracts.
+require_pattern_in_files "| Priority |" \
+  skills/feature-gaps-implement/references/ledger-format.md \
+  skills/project-gaps-implement/references/ledger-format.md
+require_pattern_in_files "| Severity |" \
+  skills/code-issues-implement/references/ledger-format.md \
+  skills/test-gaps-implement/references/ledger-format.md \
+  skills/doc-gaps-fix/references/ledger-format.md \
+  skills/reliability-gaps-implement/references/ledger-format.md
+
 for ledger_format in \
   skills/code-issues-implement/references/ledger-format.md \
   skills/test-gaps-implement/references/ledger-format.md \
@@ -503,15 +510,10 @@ for ledger_format in \
   skills/reliability-gaps-implement/references/ledger-format.md
 do
   require_ledger_core "$ledger_format"
-  require_patterns "$ledger_format" <<'PATTERNS'
-self-contained
-What -> Why -> How
-Write short, direct sentences
-Source locations support verification; they do not carry the explanation
-line number only when
-active threshold is the explicit request, otherwise 90%
-architecture document
-### Decision
+  require_pattern "$ledger_format" "../../references/gap-workflow.md#writing-entries"
+  reject_patterns "$ledger_format" <<'PATTERNS'
+### Alternatives Considered
+### Definition of Success
 PATTERNS
 done
 
@@ -531,6 +533,18 @@ do not record the candidate as confirmed unless a
 separate supported reproduction path proves it
 supported-usage evidence, and a reproduction path
 without requiring migration
+`Context` / `Evidence` / `Proposal`
+`What` / `Why` / `How`
+only convert an older entry when updating it
+## Writing Entries
+self-contained entry
+Write short, direct sentences
+line number only when
+scenarios are the acceptance criteria
+observable postcondition
+Recommend one direction
+Prefer Mermaid
+90% for an individual finding or proposal and 95%
 Make every ledger entry understandable without opening source files
 workflow mechanics and the common session
 ## Ledger Contract Resolution
@@ -543,6 +557,7 @@ PATTERNS
 require_patterns skills/references/gap-workflow/implementation.md <<'PATTERNS'
 If the resolved ledger is missing, stop and
 current, confirmed finding
+account for each scenario and invariant
 After each implemented and validated batch item
 Stop the batch before editing
 validated entries separately from the remaining entries

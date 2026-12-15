@@ -1,30 +1,13 @@
 # Ledger Format
 
-Each entry is a self-contained, debatable mini-PRD: the product form of the
-shared mini-RFC. A reviewer must be able to understand the opportunity, the
-evidence, and the proposed direction without opening another file. Organize the
-entry as `What -> Why -> How`. Keep the **required core** on every
-entry, and add the **expandable sections** only when they help a real decision;
-feature proposals often warrant `### Goals / Non-goals`.
-
-Write short, direct sentences. Use the table for classification, the summary
-for the main point, and the body for supporting detail. Do not repeat the
-same prose across those layers.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
+Use all four sections. Replace the sample rows with concrete scenarios for
+this entry. Omit optional details that add no information.
 
 For proposed Go packages, follow the
 [Go naming conventions](../../go-standards/references/conventions.md#imports-and-naming)
 consistently across paths, code sketches, and validation commands. Continue
 resolving ledger filenames from `ledger.yaml`.
-
-Source locations support verification; they do not carry the explanation.
-Prefer a stable command, API, workflow, example, public symbol, or documented
-surface over a bare line number. Add a line number only when it makes the source
-faster to find. Include the relevant short excerpt or observed output when the
-reviewer would otherwise need to reconstruct the claim from source.
-
-## Required Core
-
-Use this structure for every entry:
 
 ````markdown
 # Features
@@ -36,100 +19,52 @@ Use this structure for every entry:
 | Status | Confirmed \| In progress \| Rejected |
 | Type | Feature Gap |
 | Priority | High \| Medium \| Low |
-| Confidence | 93% — one-line reason; active threshold is the explicit request, otherwise 90% (or 95% for high-risk acceptance). |
+| Confidence | Evidence-backed percentage and one-line reason. |
 | Scope | path/to/file-or-folder |
 | Audience | User \| Developer \| Maintainer \| Operator \| Package consumer \| Service author |
 | Product surface | Public command \| API \| library behavior \| service/operator behavior \| package-consumer workflow \| integration \| template \| extension point. |
 
-**Summary.** In one or two plain sentences, state the workflow the audience
-cannot complete, why that matters, and the proposed capability direction.
+**Summary.** State the new outcome the audience gains.
 
-### What
+### Problem
 
-**Current.** State the audience workflow, the existing product surfaces that
-address part of it, and the residual limitation. Make the residual gap explicit:
-even with the existing surface, the named audience still cannot complete the
-specific outcome.
+Describe the recurring workflow, which parts existing capabilities cover
+and what the audience still cannot accomplish. Explain the value of closing
+that gap.
 
-**Expected.** State the new audience outcome and the product surface through
-which it should be available.
+**Evidence**
 
-### Why
+- **Observed.** Show the limitation after accounting for existing surfaces,
+  delegated behavior and defaults.
+- **Reproduction.** Smallest supported user, developer, operator, service
+  author or package consumer workflow that demonstrates the limitation.
+- **Source.** `path/to/file` and the command, API, example, symbol or heading
+  that establishes the current capability and its limits.
 
-**Impact.** Explain the concrete audience benefit and why this is a normal or
-recurring workflow rather than parity for its own sake.
+### Expected Behavior
 
-#### Evidence
+| Given | When | Then |
+| --- | --- | --- |
+| Audience and prerequisites | User invokes the proposed capability | Previously blocked workflow completes |
+| Relevant limit or invalid input | User attempts the action | Observable boundary or failure outcome |
 
-- **Claim:** The plain-language product fact this evidence establishes.
-- **Observed:** The current limitation or missing capability, with enough detail
-  to understand it here.
-- **Reproduction:** Smallest supported user, developer, service-author,
-  operator, or package-consumer workflow trace that demonstrates the current
-  limitation or missing capability.
-- **Source:** `path/to/file` — stable command, API, workflow, example, public
-  symbol, or heading; line number optional.
+**Invariants.** Name guarantees shared by existing and new workflows.
 
-### How
+### Design
 
-#### Proposal
+Show how the proposed surface connects to existing components and which
+component owns the new behavior.
 
-Describe the smallest useful capability, why it fits this repository and its
-existing patterns, and any public-behavior, dependency, migration, or
-maintenance cost.
+**Technical changes.** Name the affected interfaces and responsibilities.
+Explain why this is the smallest useful capability that fits local patterns.
 
-**Keep.** Name the existing APIs, defaults, workflows, or compatibility
-boundaries that must remain unchanged.
+**Constraints.** Bound the feature, identify defaults and APIs to preserve
+and explain any dependency, migration or maintenance cost.
 
-#### Alternatives Considered
+### Verification
 
-- Chosen: the proposal above — why this shape wins for the audience.
-- Other option: a wider build, a different surface, or reusing an existing
-  surface — why not.
-- Do nothing: the cost to the audience of leaving the gap.
-
-#### Definition of Success
-
-- Describe success using concrete scenarios and expected outcomes the audience
-  gains (the previously blocked workflow now completes). Include relevant
-  failure or boundary cases. Keep the detail proportionate to the change.
-- **Validation:** The repository command(s), scenario(s), or supported workflow
-  that prove the result.
-````
-
-## Add When Warranted
-
-Add these sections only when the entry needs them; feature proposals usually
-warrant Goals / Non-goals.
-
-````markdown
-#### Situation Map
-
-Place this directly after `**Expected.**` under `### What`.
-
-Use only when a small visual explains a multi-step workflow, boundary, ownership
-relationship, or current-versus-expected outcome better than the prose. Do not
-turn the entry into an architecture document.
-
-```text
-[Audience]
-    |
-    v
-[Product surface]
-    |-- today --> [Current outcome]
-    +-- target -> [Expected outcome]
-```
-
-### Goals / Non-goals
-- Goal: the audience outcome the feature must deliver.
-- Non-goal: adjacent capabilities this deliberately does not build.
-
-### Open Questions
-- A product-direction, scope, or compatibility decision that needs the human.
-
-### Decision
-- Record the agreed direction and its rationale when the entry needs one.
-
+Name the supported workflow or repository checks that demonstrate the new
+outcome, boundary behavior and continued support for existing callers.
 ````
 
 ## Status And Lifecycle
