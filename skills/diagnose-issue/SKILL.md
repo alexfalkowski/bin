@@ -4,9 +4,10 @@ description: >-
   Use when the user asks to diagnose what is wrong with CI, a failing build,
   current branch or PR checks, a deployment, rollout, Kubernetes runtime state,
   DigitalOcean service state, UptimeRobot monitor issue, or the most recent
-  deployed/released version. Examples: "$diagnose-issue in CI",
-  "$diagnose-issue with deployment", "why is this PR failing?", "what broke
-  in the latest deploy?", or "diagnose the rollout".
+  deployed/released version. Prefer Einblick for deployment application logs
+  and use Kubernetes pod logs when Einblick lacks the evidence. Examples:
+  "$diagnose-issue in CI", "$diagnose-issue with deployment", "why is this PR
+  failing?", "what broke in the latest deploy?", or "diagnose the rollout".
 ---
 
 # Diagnose Issue
@@ -47,8 +48,9 @@ folder.
      report that source gap rather than retrying it.
 4. Collect manually only for missing evidence, a narrower user request that the
    script cannot cover, or an unavailable Ruby or `jq` command. State why the
-   collector was insufficient before relying on manual `gh`, CircleCI,
-   `kubectl`, DigitalOcean, UptimeRobot, or local-git commands.
+   collector was insufficient before relying on manual evidence sources. Follow
+   `references/deployment.md` when the Einblick evidence requires a historical
+   lookup or Kubernetes pod logs.
 5. Apply a diagnosis-before-fix checkpoint before proposing implementation:
    - Trace the failing path through existing source, configuration, logs, and
      exact dependency versions. Separate confirmed facts, causal hypotheses,
@@ -68,10 +70,10 @@ folder.
 
 ## Evidence Rules
 
-- Keep collection read-only. API calls, `gh`, `curl`, `git log`, `kubectl get`,
-  and repository searches are acceptable; remote or cluster mutations are not.
-- The collector returns the selected source evidence unchanged. CI providers and repositories are responsible for ensuring
-  that their API responses and logs do not expose secrets.
+- Keep collection read-only. Query APIs, `gh`, `curl`, `git log`, `kubectl get`,
+  `kubectl logs`, and repository searches can provide read-only evidence.
+- The collector returns selected source records unchanged. Providers and
+  repositories are responsible for keeping secrets out of responses and logs.
 - Prefer exact failing workflow, job, deployment, pod, monitor, version, and
   timestamp evidence over broad health summaries.
 - If evidence is missing because credentials, CLIs, or mappings are unavailable,

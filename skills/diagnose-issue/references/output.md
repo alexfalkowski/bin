@@ -58,7 +58,10 @@ List concrete source facts:
   a selected commit target.
 - Selected version and deploy job status for deployment mode.
 - Runtime image, deployment readiness, pod phase, restart count, or monitor
-  status when relevant; do not include log bodies.
+  status when relevant.
+- For application logs, report the source, service, UTC interval, relevant
+  timestamps and trace or instance IDs, and summarize the observed failure.
+  Omit deployment log bodies and credentials.
 - Exact source gaps such as missing token, missing CLI, missing monitor mapping,
   missing `.cd`, or unavailable selected target.
 

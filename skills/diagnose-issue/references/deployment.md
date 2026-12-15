@@ -23,8 +23,37 @@ file exists at the repository root.
 2. CircleCI `deploy` job status for the selected version's pipeline.
 3. Kubernetes deployment readiness, runtime image, and desired/ready replicas.
 4. Pod readiness, phase, restart count, and start time.
-5. UptimeRobot monitor status and current logs.
-6. DigitalOcean cluster status when it explains broader platform availability.
+5. Einblick application logs for the incident. Use Kubernetes container logs
+   when Einblick access or coverage is insufficient.
+6. UptimeRobot monitor status and monitor logs when available.
+7. DigitalOcean cluster status when it explains broader platform availability.
+
+## Application Logs
+
+The deployment collector queries Lean production Einblick at
+`https://einblick.lean-thoughts.com` for the last hour, using the repository
+name as the exact OpenTelemetry `service.name`. This page describes runtime
+activity around collection time. For an earlier incident or rollout, use its
+known UTC bounds in the Einblick browser's **Custom** time range and confirm
+the service name against the deployment configuration or service picker.
+
+`evidence.einblick` identifies the service and requested interval and contains
+the newest page of up to 20 log records across all severities. If `more_logs`
+is true, narrow the interval or use `/logs` in the authorized browser to page
+through results or filter by message or trace ID. Treat `effective_start_time`
+or the browser's **Partial range** as incomplete coverage. Correlate timestamps,
+instance or trace IDs, and pod state before attributing an error to the selected
+version. For an unavailable source, check `sources.einblick.reason`.
+[Einblick query documentation](https://github.com/alexfalkowski/einblick/blob/master/docs/queries.md)
+
+If the endpoint, access, service mapping, or relevant records are unavailable,
+record the specific gap and inspect the affected container with `kubectl logs`
+in the verified context and namespace. Use `--timestamps` to correlate entries
+with the incident, `--since-time` when the start time is known, and `--previous`
+for the previous instance of a restarted container. Check Kubernetes container
+state, termination reasons, and events directly for scheduling, image pulls,
+probe failures, and crashes before telemetry export. An empty Einblick result
+only establishes that no matching records were returned for the query.
 
 ## Diagnosis Guidance
 

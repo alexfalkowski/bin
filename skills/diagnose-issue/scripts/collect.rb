@@ -18,6 +18,7 @@ class IssueDiagnosisCollector
   REVISION_PIPELINE_CANDIDATE_LIMIT = 5
   REVISION_COMPARISON_LIMIT = 3
   COMMIT_STATUS_EVIDENCE_LIMIT = 20
+  EINBLICK_LOG_WINDOW_SECONDS = 60 * 60
 
   def initialize(options)
     @mode = options.fetch(:mode)
@@ -98,39 +99,21 @@ class IssueDiagnosisCollector
 
   def diagnose_deployment(root, owner_repo)
     service = File.exist?(File.join(root, '.cd'))
+    service_name = owner_repo.split('/').last
     version = @version || latest_version&.fetch(:tag, nil)
     source_definitions = [
-      [:circleci, lambda do
-        if service
-          collect_circleci_deployment(owner_repo, version)
-        else
-          skipped('not a service repo')
-        end
-      end],
-      [:digitalocean, lambda do
-        service ? collect_digitalocean : skipped('not a service repo')
-      end],
-      [:kubernetes, lambda do
-        if service
-          collect_kubernetes(owner_repo.split('/').last)
-        else
-          skipped('not a service repo')
-        end
-      end],
-      [:uptimerobot, lambda do
-        if service
-          collect_uptimerobot(owner_repo.split('/').last)
-        else
-          skipped('not a service repo')
-        end
-      end]
+      [:circleci, -> { collect_circleci_deployment(owner_repo, version) }],
+      [:digitalocean, -> { collect_digitalocean }],
+      [:einblick, -> { collect_einblick(service_name) }],
+      [:kubernetes, -> { collect_kubernetes(service_name) }],
+      [:uptimerobot, -> { collect_uptimerobot(service_name) }]
     ]
-    evidence = Skills::Collection.call(source_definitions) { |error| unavailable_for_error(error) }
-    circleci = evidence.fetch(:circleci)
-    kubernetes = evidence.fetch(:kubernetes)
-    uptimerobot = evidence.fetch(:uptimerobot)
-
-    findings = deployment_findings(service, version, circleci, kubernetes, uptimerobot)
+    evidence = if service
+                 Skills::Collection.call(source_definitions) { |error| unavailable_for_error(error) }
+               else
+                 source_definitions.to_h { |name, _| [name, skipped('not a service repo')] }
+               end
+    findings = deployment_findings(service, version, evidence)
 
     diagnosis_metadata(root, owner_repo).merge(
       target: { type: @version ? 'version' : @target, version: version, latest_version: latest_version },
@@ -282,20 +265,20 @@ class IssueDiagnosisCollector
     finding('failure', 'circleci-job', evidence, "Inspect #{job[:name]} job details.")
   end
 
-  def deployment_findings(service, version, circleci, kubernetes, uptimerobot)
+  def deployment_findings(service, version, evidence)
     unless service
       return [finding('warning', 'classification', 'This repository does not have a .cd file.',
                       'Deployment diagnosis only runs for repositories marked as deployed with .cd.')]
     end
 
+    circleci = evidence.fetch(:circleci)
     findings = []
     deploy = circleci[:deploy_job] if circleci.is_a?(Hash) && !unavailable_source?(circleci)
     findings << source_finding('CircleCI', circleci) if unavailable_source?(circleci)
     findings.concat(deploy_findings(deploy))
-    findings.concat(kubernetes_findings(version, kubernetes))
-    findings.concat(uptimerobot_findings(uptimerobot))
-
-    findings << clean_finding("No deployment issue was found for #{version}.") if findings.empty?
+    findings.concat(kubernetes_findings(version, evidence.fetch(:kubernetes)))
+    findings.concat(uptimerobot_findings(evidence.fetch(:uptimerobot)))
+    findings << clean_finding("No rollout or monitor issue was found for #{version}.") if findings.empty?
     findings
   end
 
@@ -965,6 +948,14 @@ class IssueDiagnosisCollector
     { status: 'used' }.merge(@kubernetes.workload(name))
   rescue StandardError => e
     unavailable_for_error(e)
+  end
+
+  def collect_einblick(service_name)
+    now = Time.now.utc
+    query = { service: service_name, start_time: (now - EINBLICK_LOG_WINDOW_SECONDS).iso8601, end_time: now.iso8601 }
+    { status: 'used', **query, **Skills::Einblick.new.list_logs(**query) }
+  rescue Skills::HTTPClient::ResponseError => e
+    unavailable("Einblick returned #{e.message}")
   end
 
   def source_summary(sources)

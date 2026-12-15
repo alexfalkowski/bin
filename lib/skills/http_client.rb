@@ -14,6 +14,9 @@ module Skills
       Errno::EHOSTUNREACH, Errno::ENETUNREACH, Net::OpenTimeout, Net::ReadTimeout
     ].freeze
 
+    class ResponseError < StandardError
+    end
+
     def get_json(url, headers: {})
       uri = URI(url)
       request = Net::HTTP::Get.new(uri)
@@ -33,6 +36,16 @@ module Skills
       request = Net::HTTP::Post.new(uri)
       request.set_form_data(params)
       json_response(uri, request)
+    end
+
+    def post_json(url, params, headers: {})
+      uri = URI(url)
+      request = Net::HTTP::Post.new(uri, { 'Content-Type' => 'application/json' }.merge(headers))
+      request.body = JSON.generate(params)
+      result = response(uri, request)
+      raise ResponseError, "HTTP #{result.code}" unless result.is_a?(Net::HTTPSuccess)
+
+      JSON.parse(result.body)
     end
 
     private
