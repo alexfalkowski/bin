@@ -33,14 +33,21 @@ These feature implementation rules remain mandatory:
   and comparable-tool evidence. Treat the ledger as something that can go
   stale: dismiss or revise proposals that are already supported, duplicate
   another feature, no longer fit the repository, or belong in another workflow.
-- Ask questions when audience, product direction, compatibility, dependency
-  policy, UX/DX behavior, test layer, validation, or user intent is ambiguous.
+- Trace the supported path through the closest existing implementation. Identify
+  what each component already provides and what the feature still needs. For
+  each non-obvious policy, fallback, validation, transformation, or abstraction,
+  identify the requirement, supported use, dependency contract, or observed
+  failure that justifies it. A fixture written to match a new rule cannot
+  justify that rule on its own. Omit unsupported additions.
+- Resolve uncertainties from existing evidence first. Ask only when an
+  unresolved choice materially affects the audience, product direction,
+  compatibility, dependency policy, UX/DX, test layer, validation, or intent.
   Treat a broad "implement feature gaps" request as permission to re-check and
   implement a selected ledger entry, not as permission to invent one.
 - Before editing, state the selected local code/config/docs pattern, dominant relevant test harness, planned validation command, and any deviation from `AGENTS.md` or selected skills. If a deviation is needed, stop and ask before editing.
-- In that pre-edit statement, also state the simplest implementation shape that
-  satisfies the feature using existing local code, config, docs, harness,
-  lifecycle, and validation patterns.
+- In that pre-edit statement, describe the simplest implementation that fits
+  those patterns. Keep the ownership and evidence details in runtime state
+  and surface only material design decisions and tradeoffs.
 - Treat new orchestration, lifecycle, or harness machinery as a complexity
   trigger. Before adding extra processes, ports, config files, startup paths,
   lifecycle hooks, env/config indirection, harness classes, generated fixtures,

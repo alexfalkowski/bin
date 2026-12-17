@@ -159,45 +159,47 @@ fi
 
 # Root policy and shared workflow contracts.
 require_patterns AGENTS.md <<'PATTERNS'
-mandatory operating rules, not advisory guidance
-## Local pattern binding
-Re-read the selected skill and identify the governing instruction
-Before any selected skill runs, retries, replaces, or recommends a command
-Make targets in that environment before treating
-90% default minimum and a 95% default for high-risk acceptance
-explicit target may be lower or higher than those defaults
-Do not claim 100% certainty for any repository result
-Back every number with concrete
-Claim a command ran without actually running it during the current work
-Present invented, reconstructed, or paraphrased text as command output, or
-present a summary without labeling it as a summary
-marking any omissions
-Treat a failing command as evidence for the intended behavior gap before
-setup, harness, tooling, dependency, fixture, timeout,
-current user request explicitly asks for sub-agents
-When sub-agents are authorized
-confidence, throughput, or implementation safety
-Do not offer a local-only
-At the delegation gate, continue locally only when
-current-request sub-agent
-runtime limitation
-as the default next step
-state the blocked delegation
-## Gap workflow
-evidence-backed entries
+selected skills are mandatory
+smallest matching skill
+governing instruction
+required output format
+`testing-standards`
+dominant harness
+observable repository contract
+## Downstream repository defaults
+docs/agents/accepted-design.md
+unowned changes
+obtain approval before editing
+explicit current-request authorization
+delegate whenever required
+only if delegation is optional
+blocked requirement and runtime limitation
+Never offer local review as equivalent
+entire active change for the same issue
 ledger is the source of truth
 PREFIX-N[/N...]
-selected skill's `ledger.yaml`
-completed versus
-with agents
-with a goal
-They do not change which skill runs
-## Skill workflow mechanics
-references/long-running-work.md
-When a skill owns the final response
-before adding, reviewing, refactoring, or planning
-cryptic tests that only prove internal call order
+`ledger.yaml`
+completed and remaining
+`with agents`
+`with a goal`
+`with agents and a goal`
+evidence-backed percentage
+explicit target
+default to **90%**
+Default to **95%**
+Never claim 100% certainty
+challenge the result
+Make targets in the configured environment
+Classify failures
+Claim only commands run
+Label summaries
+omissions or redactions
+Never fabricate output
+Never dump the environment
+skills/references/long-running-work.md
+skills/references/gap-workflow.md
 skills/project-workflow/references/agent-init.md
+skills/project-workflow/references/bin-submodule.md#local-contracts
 PATTERNS
 
 reject_patterns AGENTS.md <<'PATTERNS'
@@ -214,6 +216,11 @@ PATTERNS
 reject_pattern AGENTS.md "Compare tool resolution with \`zsh"
 
 require_patterns skills/project-workflow/references/bin-submodule.md <<'PATTERNS'
+## Local contracts
+`BIN_ROOT`
+`build/go/lint`
+`quality/go/create-diagram`
+`master`
 Treat the consuming repository's `AGENTS.md` as binding local policy
 Account for platform-specific tool-path setup
 PATTERNS
@@ -442,6 +449,8 @@ PATTERNS
 require_pattern skills/doc-gaps-fix/references/ledger-format.md "**Reproduction.** Smallest reader action"
 
 require_patterns skills/feature-gaps-implement/SKILL.md <<'PATTERNS'
+Trace the supported path through the closest existing implementation
+Omit unsupported additions
 Before editing, state the selected local code/config/docs pattern
 same feature execution fields before
 `Behavior`, `Coverage`, `Change`, `Refactor`, and
@@ -586,6 +595,7 @@ require_reference skills/references/gap-workflow/find-audit.md "../gap-workflow.
 require_reference skills/references/gap-workflow/find-audit.md "../gap-lead-generation.md"
 require_reference skills/references/gap-workflow/implementation.md "../gap-workflow.md"
 require_reference skills/references/gap-workflow/implementation.md "../long-running-work.md"
+require_pattern skills/references/long-running-work.md "missed instances of earlier corrections across all changed paths"
 
 require_patterns skills/references/gap-lead-generation.md <<'PATTERNS'
 ## Repository Archetypes

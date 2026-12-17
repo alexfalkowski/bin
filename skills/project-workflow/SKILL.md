@@ -25,7 +25,9 @@ description: Use when you need to discover how a repository is built, tested, li
 
 ## References
 
-- Read `references/bin-submodule.md` when a repository includes `bin/build/make/*.mak`, vendors this project as `./bin`, or uses shared helper paths through `BIN_ROOT`.
+- Read the local contracts in `references/bin-submodule.md` when editing or
+  reviewing this shared tooling. Read the consumer guidance there for projects
+  that vendor `./bin`, include its Make fragments or use `BIN_ROOT`.
 - Read `references/make-fragments.md` after discovering which shared Makefile fragments are included and before editing or debugging reusable `build/make/*.mak` behavior.
 - Read `references/downstream-defaults.md` only when downstream-specific defaults apply after confirming shared `./bin` wiring.
 - Background for tooling defaults and justified exceptions: [The Power of Sensible Defaults](https://stevebennett.co/posts/the-power-of-sensible-defaults/).

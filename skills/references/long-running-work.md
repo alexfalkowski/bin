@@ -44,6 +44,8 @@ Confidence limit:
 
 - `Research`: current-state facts with file paths, command surfaces, public
   contracts, consumers, tests, CI, and local patterns that matter to the task.
+- `Done`: retain the reason and scope of human corrections so later slices and
+  fresh review can check equivalent cases across the change.
 - `Open questions`: only questions whose answers affect behavior,
   compatibility, ownership, validation, or the accepted solution.
 - `Current slice`: one thin, verifiable vertical slice. Prefer end-to-end slices
@@ -101,7 +103,9 @@ Before accepting substantial work as complete, run a fresh review gate:
 - When sub-agents are authorized and available, use an independent reviewer for
   the changed scope. Give the reviewer the objective, changed paths, validation
   evidence, and relevant runtime artifact. Do not pass the intended conclusion
-  or ask for agreement.
+  or ask for agreement. When splitting review, assign distinct questions about
+  design, dependency integration, and correctness. The owner reviews the
+  combined result.
 - When sub-agents are not authorized or unavailable, perform a named local
   challenge pass. State that it is local review, name the strongest remaining
   counterexamples, and lower confidence when unresolved questions remain.
@@ -112,7 +116,18 @@ Before accepting substantial work as complete, run a fresh review gate:
   confidence threshold. State the missed gate as a workflow blocker or
   validation gap.
 
-The reviewer checks whether the implementation satisfies the approved objective,
-preserves local contracts, follows the selected skill, and has credible
-validation. It should not reopen out-of-scope ideas merely because they are
-interesting.
+Review the complete change against the approved objective, selected skill,
+local contracts, and closest supported implementations. Use these questions
+to challenge implementation work.
+
+- Which new behaviors lack a requirement or supporting evidence? What would
+  break if the extra abstraction or fallback were removed?
+- Which responsibilities does a dependency or existing component already
+  cover? Verify the actual call path, including defaults and cleanup.
+- Which supported failure paths could invalidate the outcome despite passing
+  checks? Check the validation evidence and look for inconsistent conventions
+  or missed instances of earlier corrections across all changed paths.
+
+The implementation owner must justify retained complexity, address authorized
+corrections, and refresh affected validation. Group decisions requiring human
+approval and keep unrelated work outside the change.

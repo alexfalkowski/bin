@@ -13,6 +13,32 @@ Use this reference when you need to establish context quickly and discover how a
 7. Before editing, identify the local pattern for the changed surface, including import style, naming, file layout, dominant test harness, documented config keys, and repository validation target.
 8. Treat the consuming repository's `AGENTS.md`, this shared `bin/AGENTS.md`, and the selected skills as mandatory rules. If a needed edit would deviate from them or from the discovered local pattern, stop and ask before editing.
 
+## Local contracts
+
+When working on `bin` itself, inspect the affected public surfaces in
+`build/`, `lib/`, `quality/` and `skills/`. Follow `.editorconfig`, `.rubocop.yml`
+and nearby Bash and Ruby style. Keep formatting rules in their existing files.
+Treat the following as intentional unless the task specifically changes them.
+
+- Make fragments derive `BIN_ROOT` from the include location. For path changes,
+  verify direct use here and downstream includes through `./bin` when feasible.
+- `build/docker/env` clones or updates `git@github.com:alexfalkowski/docker.git`
+  in `../docker`. Both `make start` and `make stop` may need SSH and network access.
+- Go coverage and benchmark profiles under `quality/go/` use `test/reports/`.
+  `quality/go/create-diagram` writes to `assets/`.
+- `build/go/lint` skips lint when `golangci-lint` is absent from `PATH`. Report
+  full lint coverage only when the binary ran.
+- `master` is canonical in `build/go/clean`, `build/make/git.mak`,
+  `build/make/buf.mak` and `.circleci/config.yml`. Branch creation in `git.mak`
+  adds a random suffix to `USER` to reduce local collisions.
+- The CI image, local Ruby configuration and RuboCop target versions can differ.
+  Preserve those differences unless explicitly modernizing CI or Ruby tooling.
+- `make codex-init` and `make claude-init` use `build/codex/init` and
+  `build/claude/init` to link skills and permission profiles. Use these profiles
+  only in trusted repositories. Make targets inherit host access and sandboxed
+  commands can read credentials and use the network. See
+  [agent initialization](agent-init.md) for links and runtime approval controls.
+
 ## Prefer Repository Entry Points
 
 - Prefer repository entry points such as `make` targets over calling tools directly.
