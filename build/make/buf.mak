@@ -1,3 +1,5 @@
+BIN_ROOT ?= $(abspath $(dir $(lastword $(MAKEFILE_LIST)))../..)
+
 NAME:=$(shell basename $(shell dirname $(CURDIR)))
 
 # Lint protobuf definitions with buf.
@@ -28,9 +30,9 @@ generate:
 stale: generate
 	@git diff --exit-code
 
-# Push module to the Buf Schema Registry (buf push).
+# Push module with the release version as its Buf Schema Registry label. Skips without a release version file.
 push:
-	@buf push
+	@"$(BIN_ROOT)/build/buf/push"
 
 # Check for breaking API changes against master (subdir=api).
 breaking:
