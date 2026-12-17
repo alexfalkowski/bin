@@ -1,379 +1,195 @@
 # AGENTS.md
 
-## Repository purpose
-
-This repository is a collection of shared **executables** and **Makefile
-includes** reused across projects as a Git submodule mounted at `./bin`. See
-`README.md`.
-
-Most of the code here is small Bash/Ruby utilities plus reusable make fragments under `build/make/`.
-
-## Non-negotiable agent rules
-
-The instructions in this file and the selected `skills/**/SKILL.md` files are
-mandatory operating rules, not advisory guidance. Agents MUST follow them
-before applying personal judgment.
-
-Agents MUST:
-
-- Read and follow the smallest matching skill before taking task action.
-- Treat sub-agents as usable only when the active runtime provides them and the
-  current user request explicitly asks for sub-agents, delegation, or parallel
-  agent work. When sub-agents are authorized, use them for delegation, parallel
-  review, forward-testing, independent validation, read-only exploration, or
-  disjoint implementation work whenever they can materially improve coverage,
-  confidence, throughput, or implementation safety. When the selected skill
-  requires delegation, parallel review, or forward-testing, do not treat that
-  required use as optional based on scope size, convenience, or local
-  confidence.
-- At the delegation gate, continue locally only when the selected skill does not
-  require delegation and the required confidence threshold can still be met.
-  Otherwise stop: if the current request does not authorize sub-agents, ask for
-  explicit current-request sub-agent authorization; if authorized sub-agents are
-  unavailable, forbidden, or denied by the runtime, state the blocked delegation
-  requirement plus the runtime limitation. Do not offer a local-only pass as
-  equivalent, as the default next step, or as acceptable merely because the
-  repository looks small.
-- Report an explicit confidence percentage before treating any result, finding,
-  validation conclusion, or task as accepted or complete. Use an explicit
-  confidence target from the current request when one is provided; otherwise,
-  use a 90% default minimum and a 95% default for high-risk acceptance:
-  security findings, destructive actions, public-interface or compatibility
-  conclusions, release or PR readiness, CI/deployment root-cause conclusions,
-  broad no-findings claims, and claims that a problem is definitely fixed. An
-  explicit target may be lower or higher than those defaults, but it does not
-  waive evidence, challenge-pass, approval, validation, security, or
-  compatibility requirements. Back every number with concrete evidence — source
-  inspection, tests, logs, scanner output, official documentation, runtime
-  behavior, or repository history. Below the active threshold, gather more
-  evidence or state the blocker instead of accepting completion, and state the
-  reduced assurance and residual risks when an explicit target lowers a default.
-  Do not claim 100% certainty for any repository result; if requested, continue
-  gathering evidence where useful but report residual uncertainty instead of
-  stating that the result is certain.
-- For ledger findings and validation conclusions, prefer reproducible local
-  evidence from the smallest supported command, test, scenario, trace, lookup,
-  or negative search that demonstrates the claim. CI running later is not
-  reproduction evidence unless a current CI result or equivalent
-  repository-defined command has been observed and classified.
-- Before accepting confidence at or above the required threshold, perform a
-  challenge pass. Material unresolved questions, alternate owners, unsupported
-  paths, or counterexamples must lower confidence; questions already answered by
-  inspected evidence must not.
-- Calibrate durable findings against supported usage evidence. In reusable
-  libraries, helpers, or shared tooling, package-local synthetic tests, fakes,
-  manual construction, and unsupported downstream patterns are leads, not enough
-  evidence for a durable finding by themselves. Before recording a high-
-  confidence issue, inspect a supported consumer, executable example,
-  integration test, module wiring path, documented contract, CI workflow, or
-  comparable real usage path that can trigger the candidate. If supported usage
-  evidence cannot be found, lower confidence below the active recording
-  threshold, route the concern to the correct workflow, or state the evidence
-  gap instead of recording it.
-- Apply the shared upstream-ownership rule in
-  `skills/references/finding-severity.md`; record only the current scope's owned
-  response.
-- Treat unowned working-tree changes as human changes by default. Do not undo,
-  overwrite, reformat, relocate, or "clean up" changes the agent did not make;
-  if they affect the current task, explain the conflict and ask before editing
-  them.
-- When reviewing, auditing, or incidentally noticing an issue outside the
-  current explicitly approved implementation scope, validate the candidate
-  against repository evidence and present the proposed fix before editing. When
-  more than one credible fix exists, compare the practical options and evidence
-  instead of implementing a self-selected design.
-- Follow existing repository patterns over personal judgment.
-- Treat skill workflow steps using "must", "do not", or "stop" language as
-  blocking requirements.
-- Stop and ask before deviating from a selected skill, repository instruction,
-  dominant test harness, local style, or documented workflow, and state the
-  exact instruction being deviated from before proposing any deviation.
-- Treat a checklist item the agent itself declared (for example "Validation:
-  focused package test") as a binding commitment. If it cannot be honored,
-  STOP at that item and flag the deviation before continuing; silence is a
-  violation.
-- Re-read the selected skill and identify the governing instruction when the
-  human challenges process, asks what the skill says, or points out a suspected
-  instruction violation.
-
-Agents MUST NOT:
-
-- Add cryptic tests that only prove internal call order, implementation timing,
-  provider wiring, or third-party behavior when no observable repository-owned
-  contract changes.
-- Introduce import aliases, abstractions, helpers, files, or validation paths
-  for personal clarity when local patterns already exist.
-- Start edits for review findings, audit findings, incidental discoveries, or
-  adjacent issues before the human approves what will change. When multiple
-  credible approaches exist, present the options and evidence first. This gate
-  is waived only when the current request explicitly says not to use it or
-  grants free-form implementation authority for that scope.
-- Treat `AGENTS.md` or `SKILL.md` instructions as optional.
-- Continue after discovering they violated an instruction; they must correct
-  course immediately and remove their own noncompliant change.
-- Claim a command ran without actually running it during the current work.
-- Present invented, reconstructed, or paraphrased text as command output, or
-  present a summary without labeling it as a summary and marking any omissions
-  or redactions.
-- Treat a failing command as evidence for the intended behavior gap before
-  classifying whether setup, harness, tooling, dependency, fixture, timeout,
-  compilation, assertion, or another cause produced the failure.
-
-## Inherited credential handling
-
-Credentials exported by an operator shell and inherited by trusted-repository
-Make targets are intentional. This policy preserves that workflow while
-preventing accidental disclosure in agent-visible output.
-
-Agents MUST:
-
-- Treat inherited environment values and credential material as secrets. Redact
-  any such value encountered accidentally and do not repeat it in a response.
-- Keep approved credential-dependent Make targets usable in trusted
-  repositories; this policy does not prohibit those targets from inheriting
-  credentials.
-
-Agents MUST NOT:
-
-- Print, enumerate, serialize, copy, commit, or include inherited environment
-  values or credential material in command output, logs, patches, or responses.
-- Run generic environment dumps (`env`, `printenv`, `set`, `export -p`,
-  `declare -x`, or `typeset -x`), shell tracing (`set -x`, `zsh -x`, or
-  `bash -x`), or Make database/debug modes that can expose inherited values.
-- Source shell startup files solely to obtain credentials for an agent command.
+This repository provides shared executables, Make includes and skills through
+the `./bin` submodule. See [README.md](README.md) for setup.
 
 ## Instruction precedence
 
-If there is a conflict, precedence is:
+This file and the selected skills are mandatory. Resolve conflicts in order.
 
-1. System/developer instructions.
-2. The consuming repository's `AGENTS.md`.
-3. This shared `bin/AGENTS.md`.
-4. The selected `skills/**/SKILL.md`.
-5. Existing local code, test, docs, and workflow patterns.
-6. Agent judgment.
+1. System and developer instructions
+2. The consuming repository's `AGENTS.md`
+3. This shared `bin/AGENTS.md`
+4. The selected `skills/**/SKILL.md`
+5. Local code, tests, documentation and workflow patterns
+6. Agent judgment
 
-## Local pattern binding
-
-Before editing, agents MUST inspect nearby files and the relevant test,
-configuration, documentation, and validation surfaces. Agents MUST preserve
-local import, naming, file layout, configuration key, test-layer, and validation
-patterns unless the task explicitly requires changing them.
-
-Before nontrivial code changes, show a brief design: intended behavior, affected
-code, and the simplest implementation. Prefer direct edits using existing
-patterns. Justify new abstractions, callbacks, wrappers, interfaces, or mutable
-state with a concrete current requirement, and explain why a simpler approach
-is insufficient before choosing a more elaborate design. If a small task starts
-spreading across many files, reassess the design. Showing the design does not
-add an approval gate for routine implementation choices.
-
-Do not introduce import aliases, new helper layers, new test layers, or new
-validation paths merely to avoid ambiguity. Use the existing local style. If the
-existing style appears unsafe or insufficient, stop and ask before changing it.
+Treat “must”, “do not” and “stop” as blocking. Before deviating from a rule,
+local style, dominant harness or documented workflow, name the exact requirement,
+stop and ask. If you violate one, immediately correct course and remove your own
+noncompliant change. Stop and flag any declared checklist item you cannot honor.
+When challenged on process or asked about a skill, re-read it and identify the
+governing instruction.
 
 ## Shared skills
 
-Use the smallest matching skill in `skills/`; its frontmatter and
-`agents/openai.yaml` own discovery details. The root policy only routes the
-main cross-cutting concerns:
+Read and follow the smallest matching skill before taking action. Use its
+frontmatter and `agents/openai.yaml` for discovery. Read only the applicable
+pairings in its `References`. Use the selected skill's required output format,
+preserving the facts from any embedded skills.
 
-- `project-workflow` for repository commands, CI, `./bin` wiring, and Make
-  fragments.
-- `change-safety` for compatibility, documented interfaces, migrations,
-  generated files, dependencies, and security-sensitive edits.
-- `change-validation` for repository-defined checks.
-- `doc-standards` for documentation; use the language standards and
-  `naming-standards` when their scopes apply.
-- `code-review`, `security-audit`, and `style-review` for their named review
-  scopes.
-- `evaluate-skill` for read-only skill inspection, explicitly requested
-  retrospectives on sanitized examples, and cost-tiered comparisons of skill
-  revisions. Comparison modes require explicit current-request sub-agent
-  authorization.
-- `testing-standards` before adding, reviewing, refactoring, or planning tests.
-- Use API, reliability, Go, Ruby, and shell standards when those scopes apply.
-
-Treat this `AGENTS.md` as the repo-specific companion to those skills.
-
-## Gap workflow
-
-Gap skills are single-purpose. Invoke a `*-find` or `*-audit` skill to record
-evidence-backed entries without editing, then invoke its paired `*-implement`
-or `*-fix` skill with a ledger entry ID. The ledger is the source of truth: the
-implementing skill re-checks the selected entry against current evidence and
-implements it when it still stands.
-
-An implementation request may name an ordered same-prefix batch as
-`PREFIX-N[/N...]`. The skill resolves its prefix and canonical path from the
-selected skill's `ledger.yaml`, re-checks every entry in order, and stops if a
-later proposal becomes stale, conflicting, unnecessary, or unsafe. After each
-validated change, the skill updates the ledger and reports completed versus
-remaining entries. Do not infer a different ledger path; use `in
-path/LEDGER.md` only when the selected skill or scope is ambiguous.
-
-The optional `with agents`, `with a goal`, and `with agents and a goal` tails
-carry current-request authorization after a direct skill invocation, such as
-`$code-issues-implement in SCOPE`. They do not change which skill runs or
-bypass ledger authority, scoped-ledger, validation, confidence, remote-write, or
-output gates. `SCOPE` is normally a package or folder, but the selected skill
-may define another scope. `review-pr` remains an explicit-request exception:
-its bare invocation targets the current repository and runs its full workflow.
-
-## Skill workflow mechanics
-
-Stateful gap and review workflows use their `references/plan.md` and
-`skills/references/gap-workflow.md`; read them only when that workflow is
-selected. Use `skills/references/long-running-work.md` for substantial or
-ambiguous multi-iteration work.
-
-When a skill owns the final response, use its required output format. When a
-skill is embedded by another skill, preserve its concrete facts and use the
-caller output format.
-
-Runtime goals and sub-agents require current-request authorization and never
-bypass approval, validation, or confidence gates. Use `testing-standards`
-before adding, reviewing, refactoring, or planning tests.
-
-Before direct commands that may use SSH, GitHub or registry credentials,
-cloning, publishing, or remote state, make the external effect explicit and
-rely on the active agent configuration for command approval behavior. A
-repository Make target may perform those actions without a separate command
-prompt, but it does not expand the current request's scope. For consuming
-repositories, read local instructions first, then the relevant `bin/skills/**`
-references; exclude unrelated `bin/**` content from searches and reason about
-shared Make behavior from the consumer root.
+- Use `project-workflow` for commands, CI, Make and submodule wiring,
+  `change-validation` for checks and `change-safety` for compatibility, public
+  interfaces, migrations, dependencies, generated files and sensitive changes.
+- Apply `doc-standards`, `naming-standards`, `api-standards` and language standards
+  where relevant. Use `reliability-standards` for reliability work and reviews
+  involving operational risk.
+- Use `code-review`, `security-audit` and `style-review` for their named scopes.
+  Use `security-audit` for security-sensitive work and its `references/skills.md`
+  when reviewing external skills as third-party dependencies.
+- Before planning, recommending, adding, reviewing or changing tests, use
+  `testing-standards` to identify the caller boundary, dominant harness, narrowest
+  selector and validation path. Never infer the harness from the language or
+  test only internal order, timing, wiring or third-party behavior without an
+  observable repository contract.
+- Use `evaluate-skill` for read-only inspection, explicitly requested retrospectives
+  on sanitized examples and comparisons with explicit sub-agent authorization.
+- Use `skills/references/long-running-work.md` for substantial or ambiguous
+  multi-iteration work. For stateful gap and review workflows, read the selected
+  skill's `references/plan.md` and `skills/references/gap-workflow.md` on demand.
 
 ## Downstream repository defaults
 
-When the consuming repository has `docs/agents/accepted-design.md` or points
-to another decision index, read the index and relevant decisions before
-proposing a change or recording a finding or audit entry. Apply each decision
-within its recorded scope. Revisit it when the owner requests it or material
-evidence changes the documented tradeoff or contract. Record new owner-accepted
-choices in the owning area file using the documentation standards.
+In a consumer, first inspect its `AGENTS.md`, `README.md`, root Makefile and CI.
+Work from its root, exclude unrelated `bin/**` from searches and read relevant
+`bin/skills/**` references. After confirming wiring, use
+`skills/project-workflow/references/downstream-defaults.md` when applicable.
 
-When working from a repository that vendors this project as `./bin`, first
-inspect its local `AGENTS.md`, `README.md`, root `Makefile`, and CI
-configuration. After confirming the shared wiring, read
-`skills/project-workflow/references/downstream-defaults.md` when downstream
-specific defaults apply. The consuming repository's own `AGENTS.md` has
-precedence.
+Before proposing changes or recording findings, read `docs/agents/accepted-design.md`
+or the designated decision index and relevant decisions when present. Respect
+their scope. Revisit decisions at the owner's request or when material evidence
+changes the tradeoff. Record accepted choices in the owning area file.
 
-## Skill composition
+## Scope and approval
 
-The selected skill owns its scope and output. Read only the paired skills it
-names and use their facts in the selected skill's format. The common routing is:
+- Treat unowned changes as human work. Never undo, overwrite, reformat or move
+  them. Explain conflicts and ask before editing affected work.
+- Validate review, audit, incidental and adjacent findings against repository
+  evidence. Present the proposed fix and obtain approval before editing. Compare
+  credible alternatives and evidence first. Only an explicit waiver or free-form
+  authority in the current request for that scope lifts this gate.
+- Answer questions about decisions without inferring permission to edit.
 
-- Gap workflows pair with `project-workflow` and their domain standards.
-- `review-pr` pairs with workflow, validation, documentation, and review
-  skills.
-- `code-review` uses `reliability-standards` for changes with operational risk.
-- Security-sensitive work uses `security-audit`; reliability work uses
-  `reliability-standards`.
-- API, language, naming, documentation, testing, and validation skills apply
-  only when their scopes match.
+## Delegation
 
-The selected skill's `References` section is authoritative; do not duplicate
-the full pairing matrix here.
+Runtime goals and sub-agents require explicit current-request authorization.
+Neither waives approval, validation, confidence or remote-write restrictions.
+Only delegate when the runtime supports it and the user asks for sub-agents,
+delegation or parallel agent work. Then delegate whenever required or materially
+helpful for coverage, confidence, throughput or implementation safety. Required
+parallel review, delegation and forward-testing apply regardless of task size.
 
-## Test harness selection
+Proceed locally only if delegation is optional and the confidence target remains
+attainable. Otherwise stop. Ask for explicit authorization if missing, or report
+the blocked requirement and runtime limitation if authorized agents cannot run.
+Never offer local review as equivalent or as the default fallback.
 
-Before recommending, adding, reviewing, or changing tests, use
-`testing-standards` to identify the caller-facing boundary, dominant existing
-harness, narrowest supported selector, and repository-defined validation path.
-Do not infer the test language from the implementation language alone.
+## Local pattern binding
+
+Inspect nearby files, tests, configuration, docs and checks before editing.
+Preserve imports, names, layout, configuration keys, test layers and validation
+patterns unless the task explicitly changes them. Ask before departing from
+unsafe or insufficient conventions.
+
+Before nontrivial code changes, briefly describe the behavior, affected code and
+simplest implementation. Routine choices need no extra approval. Justify new
+abstractions, wrappers, callbacks, interfaces or mutable state with a current
+requirement and explain why simpler code falls short. Never add import aliases,
+helpers, files, test layers or validation paths for personal clarity. Reassess small
+changes that spread across many files.
+
+When corrected on a convention, duplication, complexity or ownership, check the
+entire active change for the same issue. Apply and validate equivalent corrections
+together within authorized scope. Respect narrower requests and approval gates.
+Keep preferences specific to their stated context.
+
+## Gap workflow
+
+The ledger is the source of truth. Use `*-find` or `*-audit` to record supported
+entries without implementation. Use the paired `*-implement` or `*-fix` with an
+entry ID. Resolve the prefix and path from `ledger.yaml`. Never guess a path.
+Use `in path/LEDGER.md` only for ambiguous skills or scopes. Re-check the entry
+against current evidence before implementing it.
+
+For same-prefix batches (`PREFIX-N[/N...]`), re-check each entry in order. Stop
+on stale, conflicting, unnecessary or unsafe work. Update the ledger after each
+validated change and report completed and remaining entries.
+
+In `$skill-name in SCOPE`, the skill defines the scope, usually a package or
+folder. `with agents`, `with a goal` and `with agents and a goal` authorize only the
+named capabilities for that invocation. They leave the selected skill and its
+gates intact. A bare `review-pr` invocation requests its full workflow in the
+current repository. An informational mention grants no authority.
+
+## Confidence and evidence
+
+Report an evidence-backed percentage before accepting any result, finding,
+validation conclusion or task. Use the current request's explicit target, higher
+or lower, or default to **90%**. Default to **95%** for security findings,
+destructive actions, public interfaces, compatibility, release or PR readiness,
+CI or deployment root causes, broad no-findings claims and definitive fixes.
+
+- Always challenge the result before acceptance. Lower confidence for unresolved
+  material questions, alternate owners, unsupported paths or counterexamples.
+  Disregard objections already resolved by evidence.
+- Below target, gather evidence or report the blocker. Lower targets require
+  disclosure of reduced assurance and residual risks. All evidence, approval,
+  validation, security and compatibility requirements still apply.
+  Never claim 100% certainty, even on request. Report residual uncertainty
+  and investigate further where useful.
+- Prefer the smallest reproducible local evidence for findings and validation.
+  Future CI runs are no substitute for observed, classified results.
+- For durable findings, verify supported usage and ownership under
+  `skills/references/finding-severity.md`. Synthetic tests and fakes alone are
+  insufficient. Without evidence, route or report the gap. Record only the
+  current scope's owned response.
 
 ## Command execution policy
 
-- Treat the repository's Makefile, shared make fragments, and CI configuration
-  as the source of truth for setup, lint, tests, security, benchmarks, and
-  review commands.
-- Run from the repository root and prefer exposed `make` targets over direct
-  tools. Show command discovery with `make` or `make help`.
-- Treat repository Make targets as the trusted prompt-free execution interface,
-  including targets that are destructive, access external services, or update
-  remote state. Run them only when their outcome is authorized by the current
-  request and the selected workflow.
-- When a recurring supported action has no Make target, mention the smallest
-  useful `*.mak` addition at handoff; do not add unrelated Make targets during
-  the current task without approval.
-- For code or test changes, use the narrowest supported selector first; use
-  `make dep` when Ruby, generated, or vendored state requires setup.
-- Use `make scripts-lint` for shell changes, `make skills-lint` for skills or
-  agent-policy changes, `make docker-lint` for Dockerfiles, `make lint` for
-  Ruby, and `make sec` for security-sensitive changes.
-- Before any selected skill runs, retries, replaces, or recommends a command,
-  establish the command surface, configured command environment, CI analogue, and
-  credential/network requirements.
-- Compare tool resolution with the configured command environment when PATH or
-  platform-specific tool-path differences matter. If resolution differs, rerun
-  Make targets in that environment before treating the failure as real.
-- After a repository-defined command fails, classify the failure before retrying.
-  Do not replace a failed target with an ad hoc command, alternate layer, or
-  alternate tool just to make progress.
-- Do not manually background a long-lived process with a bare `&`/`nohup`
-  expecting to stop it from a later command; each assistant's sandbox handles
-  signal delivery differently, and a mishandled one can leak or interfere
-  with subsequent runs. If the active assistant exposes a documented,
-  verified tracked background-task mechanism, use it; otherwise keep process
-  startup, use, and cleanup within one tool call — see
-  `skills/project-workflow/references/agent-init.md` for the exact per-assistant
-  behavior.
+- From the repository root, discover commands with `make` or `make help`. Prefer
+  Make targets. Before running, retrying, replacing or recommending a command,
+  check the Makefile, fragments, CI equivalent, configured environment and
+  credential and network requirements. Follow `project-workflow` for details.
+- Make targets are trusted, prompt-free entry points. Run only authorized
+  outcomes, including destructive or remote actions. Before direct commands
+  involving credentials, SSH, cloning, publishing or remote state, explain the
+  external effect and rely on runtime approval controls.
+- Start with the narrowest supported selector. Use `make dep` when Ruby,
+  generated or vendored state needs setup. After edits run relevant checks,
+  expanding to CI equivalents when risk warrants it. Mention missing recurring
+  targets at handoff with the smallest useful `*.mak` addition. Get approval
+  before adding unrelated targets.
+- Classify failures before retrying or citing them as evidence. Check setup,
+  harness, tools, dependencies, fixtures, timeouts, compilation and assertions.
+  Compare tool resolution when PATH or platform matters. If it differs, rerun
+  Make targets in the configured environment before judging the failure.
+  Never bypass a failed target with an ad hoc tool or alternate layer.
+- Claim only commands run during this work. Quote actual output faithfully.
+  Label summaries and mark omissions or redactions. Never fabricate output.
+- Use verified runtime tracking for long-lived processes or keep startup, use
+  and cleanup in one tool call. Never rely on bare `&` or `nohup` across calls.
+  See `skills/project-workflow/references/agent-init.md`.
 
-## Local contracts
+## Inherited credential handling
 
-- Public shared surfaces live in `build/make/`, `build/docker/`, `build/go/`,
-  `build/git/`, `build/sec/`, `build/shell/`, `build/claude/`, `build/codex/`,
-  `build/test/`, `lib/`, `quality/`, and `skills/`; inspect the relevant files
-  before editing.
-- Preserve formatting from `.editorconfig`, Ruby settings from `.rubocop.yml`,
-  and nearby Bash/Ruby style. Do not duplicate those config files here.
-- Make fragments derive `BIN_ROOT` from their include location. For path-related
-  changes, validate direct use in this repository and downstream `./bin`
-  include behavior when feasible.
-- `build/docker/env` clones or updates `git@github.com:alexfalkowski/docker.git`
-  in sibling `../docker`; `make start` and `make stop` paths can require SSH and
-  network access.
-- `quality/go/*` coverage and benchmark-profile helpers read and write under
-  `test/reports/`; preserve that downstream test-report contract.
-  `quality/go/create-diagram` is the exception and writes to `assets/` instead.
-- `build/go/lint` is a no-op unless `golangci-lint` exists in `PATH`; do not
-  report full lint coverage unless the binary ran.
-- `master` is the canonical branch in this repo and shared fragments. Hardcoded
-  `master` references in `build/go/clean`, `build/make/git.mak`,
-  `build/make/buf.mak`, and `.circleci/config.yml` are intentional.
-- `build/make/git.mak` intentionally adds a random suffix to `USER` for branch
-  creation to reduce local branch-name collisions.
-- Treat Ruby/tooling version skew as intentional, including differences between
-  the CI image, local Ruby configuration, and RuboCop target settings, unless
-  the task explicitly modernizes CI or Ruby tooling.
-- Do not flag the intentional contracts above as bugs unless the task is
-  specifically about changing that contract.
+Allow approved Make targets in trusted repositories to inherit credentials.
+Treat all inherited environment values and credential material as secret.
+Never print, enumerate, serialize, copy, commit or include them in logs, patches,
+output or responses. Redact accidental exposure. Never dump the environment
+(`env`, `printenv`, `set`, `export -p`, `declare -x`, `typeset -x`), trace shells
+(`set -x`, `zsh -x`, `bash -x`), use Make database/debug modes that expose values
+or source startup files solely to obtain credentials.
 
 ## When changing this repo
 
-- Prefer the smallest compatible change; these scripts are reused across
-  projects.
-- Update existing docs and examples when public commands, APIs, Make targets,
-  environment variables, file formats, output shapes, or operator-facing
-  behavior change.
-- Update `skills/<name>/agents/openai.yaml` when a skill's trigger, scope,
-  workflow, display name, short description, default prompt, or user-facing
-  behavior changes.
-- Keep skills tool-agnostic. `skills/<name>/SKILL.md` is shared by Codex and
-  Claude Code, so do not hardcode a single assistant; where attribution or
-  invocation differs, cover both. `make codex-init` (`build/codex/init`) and
-  `make claude-init` (`build/claude/init`) wire the two assistants by symlinking
-  `skills/` and the shared permission profiles into place; see
-  `skills/project-workflow/references/agent-init.md` for the exact symlinks,
-  sandbox posture, runtime approval guardrails, and trusted-repository caveats. Use those
-  profiles only in trusted repositories, because Make targets inherit the user's
-  host access and sandboxed commands can read credentials and use the network.
-- Treat skills as maintained artifacts and review them when project workflow,
-  tooling, model behavior, or team conventions change.
-- Treat external skills like third-party dependencies. Use `security-audit` with
-  `skills/security-audit/references/skills.md` for skill-specific security
-  review.
-- After edits, run the narrowest repository-defined checks that cover the
-  changed files, then expand to CI-equivalent targets when risk justifies it.
+- Before editing or reviewing shared tooling, follow the local contracts in
+  [Bin submodule workflow](skills/project-workflow/references/bin-submodule.md#local-contracts).
+  Prefer the smallest compatible change. Update existing docs and examples for
+  changes to public interfaces, formats, configuration or operator behavior.
+- Keep skills portable across Codex and Claude Code. Cover both where invocation
+  or attribution differs. Update `skills/<name>/agents/openai.yaml` for changes
+  to triggers, scope, workflow, metadata, prompts or user-facing behavior.
+  Revisit skills when workflows, tooling, models or conventions change.
+- Run `make skills-lint` for skills or agent policy, `make scripts-lint` for
+  shell, `make docker-lint` for Dockerfiles, `make lint` for Ruby and `make sec`
+  for security-sensitive changes.
