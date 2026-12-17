@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Push the Buf module with the tag assigned by the release job.
+
+set -eo pipefail
+
+readonly version_file="${APP_VERSION_FILE:-/tmp/workspace/release-version.txt}"
+
+[[ -f "$version_file" ]] || exit 0
+
+version="$(cat "$version_file")"
+if [[ -z "$version" || "$version" == *[[:space:],\"]* ]]; then
+  printf 'error: expected a single release version in %s\n' "$version_file" >&2
+  exit 1
+fi
+
+buf push --label "$version"

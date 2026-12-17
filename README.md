@@ -471,6 +471,13 @@ the pipeline commit. The default workspace is `/tmp/workspace`.
 
 For a custom `APP_VERSION_FILE`, persist the same suffixes alongside that file.
 
+### 📦 Publish a versioned Buf module
+
+Run `make proto-push` from a gRPC project root or `make push` from a Buf module
+directory that includes `buf.mak`. The target reads the release tag from
+`APP_VERSION_FILE` (default `/tmp/workspace/release-version.txt`) and publishes
+with that tag as the Buf Schema Registry label. A missing file skips publication.
+
 ## 🔗 References
 
 - `make` or `make help`: current command catalog for this repository.

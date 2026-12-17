@@ -33,7 +33,7 @@ proto-generate:
 proto-stale:
 	@$(MAKE) -C api stale
 
-# Push the api/ module to the Buf Schema Registry (buf push).
+# Push the api/ module to the Buf Schema Registry with the release version label. Skips without a release version file.
 proto-push:
 	@$(MAKE) -C api push
 
