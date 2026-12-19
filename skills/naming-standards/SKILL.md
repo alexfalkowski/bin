@@ -1,6 +1,6 @@
 ---
 name: naming-standards
-description: Use when writing, reviewing, refactoring, documenting, or discussing names across code, tests, commands, configuration, docs, and public interfaces. Apply cross-language naming judgment for domain clarity, vocabulary consistency, abstraction level, ambiguity, boolean phrasing, public API terminology, and rename safety; pair with $go-standards, $ruby-standards, or $shell-standards for language-specific idioms.
+description: Use when writing, reviewing, refactoring, documenting, or discussing names across code, tests, commands, configuration, docs, and public interfaces. Apply cross-language naming judgment for domain clarity, vocabulary consistency, abstraction level, ambiguity, boolean phrasing, public API terminology, and rename safety; pair with $go-standards, $javascript-standards, $ruby-standards, or $shell-standards for language-specific idioms.
 ---
 
 # Naming Standards
@@ -35,7 +35,7 @@ reduces ambiguity, misuse risk, compatibility risk, or maintenance cost.
 6. Check nearby names before inventing a new term. Preserve established project
    vocabulary unless it is actively misleading.
 7. Use the relevant language standard for syntax and idiom:
-   `$go-standards`, `$ruby-standards`, or `$shell-standards`.
+   `$go-standards`, `$javascript-standards`, `$ruby-standards`, or `$shell-standards`.
 8. Use `$change-safety` before renaming public APIs, documented commands, flags,
    environment variables, file formats, generated outputs, or other
    compatibility-sensitive names.

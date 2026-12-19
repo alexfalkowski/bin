@@ -31,9 +31,10 @@ preserving the facts from any embedded skills.
 - Use `project-workflow` for commands, CI, Make and submodule wiring,
   `change-validation` for checks and `change-safety` for compatibility, public
   interfaces, migrations, dependencies, generated files and sensitive changes.
-- Apply `doc-standards`, `naming-standards`, `api-standards` and language standards
-  where relevant. Use `reliability-standards` for reliability work and reviews
-  involving operational risk.
+- Apply `doc-standards`, `naming-standards` and `api-standards` where relevant.
+  Pair with `go-standards`, `javascript-standards`, `ruby-standards` or
+  `shell-standards` for language-specific conventions. Use `reliability-standards`
+  for reliability work and reviews involving operational risk.
 - Use `code-review`, `security-audit` and `style-review` for their named scopes.
   Use `security-audit` for security-sensitive work and its `references/skills.md`
   when reviewing external skills as third-party dependencies.

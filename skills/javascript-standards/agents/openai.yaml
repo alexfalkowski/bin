@@ -1,0 +1,4 @@
+interface:
+  display_name: "JavaScript Standards"
+  short_description: "Write and review idiomatic vanilla JavaScript"
+  default_prompt: "Use $javascript-standards to write or review idiomatic vanilla JavaScript. Choose clear built-in operations, preserve meaningful falsy values, and prefer native browser APIs with accessible interactions and explicit cleanup. Follow project conventions and the skill's standards first. Use external guides as advisory references and keep the project's existing tests and lint tools."
