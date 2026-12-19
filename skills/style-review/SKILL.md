@@ -16,8 +16,8 @@ security, compatibility, testing, or documentation findings.
 1. Identify the changed files or requested style-review scope.
 2. Inspect nearby code, tests, docs, scripts, and project conventions before
    suggesting style changes.
-3. Pair with relevant language standards (`$go-standards`, `$ruby-standards`,
-   `$shell-standards`) for language-specific idiom. Pair with
+3. Pair with relevant language standards (`$go-standards`, `$javascript-standards`,
+   `$ruby-standards`, `$shell-standards`) for language-specific idiom. Pair with
    `$naming-standards` when a style note depends on name clarity, vocabulary, or
    consistency.
 4. Keep this skill limited to non-blocking polish: readability, structure,

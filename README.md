@@ -239,6 +239,10 @@ requests run its review, validation, commit, force-push, and draft-PR workflow;
 asking only for a code review authorizes the review. See
 [the review-pr skill](skills/review-pr/SKILL.md) for its authorization gates.
 
+For guidance on vanilla JavaScript and native browser APIs, invoke
+[JavaScript Standards](skills/javascript-standards/SKILL.md) with
+`$javascript-standards` in Codex or `/javascript-standards` in Claude Code.
+
 To investigate recurring skill failures, attach sanitized conversation excerpts
 and name the target skill. For example, in this repository use
 `$evaluate-skill retrospective in skills/code-review` in Codex or
