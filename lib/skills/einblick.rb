@@ -8,7 +8,14 @@ module Skills
     LOG_PAGE_SIZE = 20
     PROTOBUF_JSON = 'application/pbjson'
 
-    def initialize(http_client: HTTPClient.new)
+    # Returns nil when EINBLICK_API_TOKEN is unset or blank.
+    def self.from_environment
+      token = ENV.fetch('EINBLICK_API_TOKEN', '').strip
+      new(token) unless token.empty?
+    end
+
+    def initialize(token, http_client: HTTPClient.new)
+      @token = token
       @http_client = http_client
     end
 
@@ -18,7 +25,11 @@ module Skills
       page = @http_client.post_json(
         LIST_LOGS_URL,
         { service: service, startTime: start_time, endTime: end_time, pageSize: LOG_PAGE_SIZE },
-        headers: { 'Accept' => PROTOBUF_JSON, 'Content-Type' => PROTOBUF_JSON }
+        headers: {
+          'Accept' => PROTOBUF_JSON,
+          'Content-Type' => PROTOBUF_JSON,
+          'Authorization' => "Bearer #{@token}"
+        }
       )
       { logs: page.fetch('logs', []), effective_start_time: page['effectiveStartTime'],
         more_logs: !page['nextPageToken'].to_s.empty? }.compact
