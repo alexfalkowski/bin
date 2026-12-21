@@ -951,9 +951,12 @@ class IssueDiagnosisCollector
   end
 
   def collect_einblick(service_name)
+    source = Skills::Einblick.from_environment
+    return unavailable('EINBLICK_API_TOKEN is not set') unless source
+
     now = Time.now.utc
     query = { service: service_name, start_time: (now - EINBLICK_LOG_WINDOW_SECONDS).iso8601, end_time: now.iso8601 }
-    { status: 'used', **query, **Skills::Einblick.new.list_logs(**query) }
+    { status: 'used', **query, **source.list_logs(**query) }
   rescue Skills::HTTPClient::ResponseError => e
     unavailable("Einblick returned #{e.message}")
   end

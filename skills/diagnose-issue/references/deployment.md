@@ -30,6 +30,11 @@ file exists at the repository root.
 
 ## Application Logs
 
+Provide `EINBLICK_API_TOKEN` in the collector's environment for Einblick
+queries. The collector sends it as a bearer token. Never inspect or print its
+value. If the variable is unset or blank, the collector marks Einblick
+unavailable without sending a request. HTTP 401 indicates rejected credentials.
+
 The deployment collector queries Lean production Einblick at
 `https://einblick.lean-thoughts.com` for the last hour, using the repository
 name as the exact OpenTelemetry `service.name`. This page describes runtime
