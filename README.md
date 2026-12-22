@@ -231,6 +231,12 @@ This repository also ships shared agent guidance in `skills/`. Each skill is a
 `skills/<name>/agents/openai.yaml` carries the Codex-specific interface and
 invocation policy.
 
+For nontrivial changes, agents follow the [local pattern rules](AGENTS.md#local-pattern-binding)
+and explain where the behavior belongs before editing. A useful warning makes
+the effect on callers clear. For example, “Existing importers run through the
+job scheduler. A standalone importer would require operators to schedule it
+separately. I recommend registering it with the existing scheduler.”
+
 Skills support natural-language selection by default. `review-pr` keeps that
 behavior for explicit requests such as
 `prepare a review PR from these local changes`, as well as `$review-pr` in

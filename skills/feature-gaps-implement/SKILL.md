@@ -45,9 +45,11 @@ These feature implementation rules remain mandatory:
   Treat a broad "implement feature gaps" request as permission to re-check and
   implement a selected ledger entry, not as permission to invent one.
 - Before editing, state the selected local code/config/docs pattern, dominant relevant test harness, planned validation command, and any deviation from `AGENTS.md` or selected skills. If a deviation is needed, stop and ask before editing.
-- In that pre-edit statement, describe the simplest implementation that fits
-  those patterns. Keep the ownership and evidence details in runtime state
-  and surface only material design decisions and tradeoffs.
+- In `Change`, cite the existing owner and describe the simplest extension,
+  or explain why the feature needs a new owner.
+  In `Behavior`, distinguish what the normal caller gets from any additional
+  integration still required. Flag a material departure before approval, even
+  if the ledger proposes it. Keep supporting detail in runtime state.
 - Treat new orchestration, lifecycle, or harness machinery as a complexity
   trigger. Before adding extra processes, ports, config files, startup paths,
   lifecycle hooks, env/config indirection, harness classes, generated fixtures,

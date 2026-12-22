@@ -92,12 +92,29 @@ Preserve imports, names, layout, configuration keys, test layers and validation
 patterns unless the task explicitly changes them. Ask before departing from
 unsafe or insufficient conventions.
 
-Before nontrivial code changes, briefly describe the behavior, affected code and
-simplest implementation. Routine choices need no extra approval. Justify new
-abstractions, wrappers, callbacks, interfaces or mutable state with a current
-requirement and explain why simpler code falls short. Never add import aliases,
-helpers, files, test layers or validation paths for personal clarity. Reassess small
-changes that spread across many files.
+Before proposing or implementing a nontrivial change, trace the closest existing
+capability from a supported entry point to the outcome the caller sees. Follow
+configuration, startup and execution where relevant. Look beyond nearby files
+for the components that own each responsibility. Prefer extending those owners.
+If no precedent fits, say what you checked and which requirement is new.
+
+For these changes, briefly cite the relevant code before editing, describe the
+simplest implementation and say what callers get automatically and what they
+must still do. Flag any departure explicitly before approval. Explain why the
+existing approach falls short, what would change and who would be affected.
+If a departure emerges during implementation, stop and ask before proceeding.
+Routine choices need no extra approval.
+
+Justify new concepts, data representations, abstractions, wrappers, callbacks,
+interfaces or mutable state with a current requirement and explain why simpler
+code falls short. Before adding special cases in several places, revisit the
+original ownership decision. Never add import aliases, helpers, files, test
+layers or validation paths for personal clarity. Reassess small changes that
+spread across many files.
+
+In proposals, ledger entries and handoffs, separate requested outcomes and
+accepted constraints from proposed design choices. Never turn an assumption
+into a requirement by repeating it in a follow-up prompt.
 
 When corrected on a convention, duplication, complexity or ownership, check the
 entire active change for the same issue. Apply and validate equivalent corrections

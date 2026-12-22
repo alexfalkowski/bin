@@ -52,6 +52,12 @@ behavior.
    their authority is unclear, state the gap in `Open Questions` and continue
    the scoped review without inventing acceptance criteria.
 4. Inspect behavior, tests, compatibility, security, docs, and maintenance risk before style preferences.
+   For nontrivial changes, independently trace the changed path from a
+   supported caller. Check whether normal use delivers the intended result.
+   Compare it with the closest existing capability, where one exists. Could
+   its owner meet the requirement without the new concepts, data structures
+   or execution paths? Passing checks alone cannot establish that a departure
+   is necessary.
 5. First identify high-risk review leads, especially deletions, cross-boundary drift, silent behavior changes, changed contracts, unhandled sibling cases, and error-path changes. Then verify concrete findings instead of reviewing every line uniformly.
    When a change affects production operations, persisted state, deployments,
    migrations or shared infrastructure, use `$reliability-standards`. Trace a
@@ -77,9 +83,12 @@ behavior.
     without adding domain clarity or boundary ownership.
 13. If the review scope includes security-sensitive code, configuration, dependencies, shell execution, filesystem writes/deletes, network/auth/TLS behavior, secrets/env handling, Docker helpers, or CI/security tooling, consult `$security-audit` and the smallest matching security reference; keep this skill's findings format.
 14. Verify claims against concrete file and line references whenever possible.
-15. For standalone output, use `references/findings-format.md`; when embedded,
-    preserve findings, open questions, testing gaps, and summary facts in the
-    caller's format.
+15. Surface material architectural departures and their consequences even
+    when checks pass. Report concrete risks under `Findings`, unresolved
+    choices under `Open Questions` and justified departures in `Summary`.
+    For standalone output, use `references/findings-format.md`. When embedded,
+    preserve these decisions, findings, open questions, testing gaps and
+    summary facts in the caller's format.
 
 ## References
 
