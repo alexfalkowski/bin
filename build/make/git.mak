@@ -207,7 +207,7 @@ source-key:
 
 # Purge local branches (except master).
 purge-local:
-	@git branch | sed 's/^[* ]*//' | grep -vx 'master' | xargs git branch -D
+	@git branch | sed 's/^[* ]*//' | grep -vx 'master' | xargs -r git branch -D
 
 # Purge remote branches.
 purge-remote:
