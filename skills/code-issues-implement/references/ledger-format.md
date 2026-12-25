@@ -1,8 +1,6 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
-Use all four sections. Replace the sample rows with concrete scenarios for
-this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
 
 ````markdown
 # Issues
@@ -60,15 +58,13 @@ from the reproduced failure and confirms unaffected behavior.
 
 ## Status And Lifecycle
 
-`Status` is a lightweight hint for where the entry stands in the current
-conversation, not a durable record:
+`Status` is a lightweight hint for where the entry stands in the current conversation, not a durable record:
 
 - `Confirmed`: recorded by `$code-issues-find` and ready for re-check.
 - `In progress`: the fix is being implemented.
 - `Rejected`: ruled out but kept for context.
 
-Per the shared gap workflow, remove the entry after validation and delete the
-ledger once every entry is resolved.
+Per the shared gap workflow, remove the entry after validation and delete the ledger once every entry is resolved.
 
 Keep optional follow-up notes separate from findings:
 

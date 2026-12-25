@@ -1,8 +1,6 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
-Use all four sections. Replace the sample rows with concrete scenarios for
-this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
 
 ````markdown
 # Reliability
@@ -62,9 +60,7 @@ how to confirm the guarantees throughout.
 
 ## Example Of A Recovery Path
 
-For a service that supports live reloads, the shared precondition is that
-configuration A is active. These illustrative scenarios describe what a
-caller can observe.
+For a service that supports live reloads, the shared precondition is that configuration A is active. These illustrative scenarios describe what a caller can observe.
 
 | Given | When | Then |
 | --- | --- | --- |
@@ -72,8 +68,7 @@ caller can observe.
 | Invalid replacement B | Operator reloads | Reload reports an error and new requests still use A |
 | A reload in progress | A request arrives | It uses one complete, validated configuration |
 
-The design puts publication in the configuration manager. Load and validate
-the candidate before swapping it into use under the existing lock.
+The design puts publication in the configuration manager. Load and validate the candidate before swapping it into use under the existing lock.
 
 ```mermaid
 flowchart LR
@@ -84,16 +79,11 @@ flowchart LR
     C -->|Yes| E[Publish B]
 ```
 
-To verify the transition, use distinguishable responses for A and B. Check
-the reload result and responses before, during and after each attempt.
+To verify the transition, use distinguishable responses for A and B. Check the reload result and responses before, during and after each attempt.
 
 ## Status And Lifecycle
 
-`Status` is a lightweight hint for where the entry stands in the current
-conversation, not a durable record: `Confirmed` when recorded by
-`$reliability-gaps-find`, `In progress` while implementing, and `Rejected` for
-an entry ruled out but kept for context. Per the shared gap workflow, remove the
-entry after validation and delete the ledger once every entry is resolved.
+`Status` is a lightweight hint for where the entry stands in the current conversation, not a durable record: `Confirmed` when recorded by `$reliability-gaps-find`, `In progress` while implementing, and `Rejected` for an entry ruled out but kept for context. Per the shared gap workflow, remove the entry after validation and delete the ledger once every entry is resolved.
 
 Keep optional follow-up notes separate from findings:
 

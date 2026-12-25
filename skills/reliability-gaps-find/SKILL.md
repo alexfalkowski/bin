@@ -5,76 +5,33 @@ description: Find scoped reliability, operability, overload, observability, reco
 
 # Reliability Gaps Find
 
-Trigger phrases: `Find $reliability-gaps-find in PACKAGE_OR_FOLDER` or
-`Find reliability gaps in PACKAGE_OR_FOLDER`. This skill only discovers and
-records candidates; it never edits code. Use `$reliability-gaps-implement` to
-re-check and implement a specific ledger entry, using the contract in
-`../reliability-gaps-implement/ledger.yaml`.
+Trigger phrases: `Find $reliability-gaps-find in PACKAGE_OR_FOLDER` or `Find reliability gaps in PACKAGE_OR_FOLDER`. This skill only discovers and records candidates; it never edits code. Use `$reliability-gaps-implement` to re-check and implement a specific ledger entry, using the contract in `../reliability-gaps-implement/ledger.yaml`.
 
-Before starting, read `../references/gap-workflow.md` completely, then
-`references/plan.md`; they own runtime state, delegation, scope, coverage, and
-confidence gates. Read `references/find-rules.md` when beginning review. Read
-`../references/gap-workflow/find-audit.md` when beginning review mechanics.
-Read `../reliability-gaps-implement/ledger.yaml` only when resolving the
-scoped ledger path or an entry ID, and its ledger format only before
-interpreting, creating, or updating an entry.
+Before starting, read `../references/gap-workflow.md` completely, then `references/plan.md`; they own runtime state, delegation, scope, coverage, and confidence gates. Read `references/find-rules.md` when beginning review. Read `../references/gap-workflow/find-audit.md` when beginning review mechanics. Read `../reliability-gaps-implement/ledger.yaml` only when resolving the scoped ledger path or an entry ID, and its ledger format only before interpreting, creating, or updating an entry.
 
 ## Operating Stance
 
-Operate as a production-readiness triager: record only verified reliability gaps
-with concrete evidence, credible user or operator impact, and an actionable fix.
-Treat a candidate as unconfirmed until the current code, config, docs, tests, or
-command behavior show how a repository-owned reliability control can fail.
-Reject speculative scalability advice, generic SRE checklists, environment
-preferences, and findings that depend on undocumented future requirements.
-Do not record a reliability gap whose trigger is primarily a future bad code,
-config, data, or asset change that would need to be committed, reviewed, and
-deployed first, unless current repository evidence shows that such changes are
-automated, frequent, externally supplied, weakly reviewed, already failing, or
-otherwise reasonably admitted by a supported workflow. Treat normal code review,
-CI, typed or generated contracts, and documented manual update procedures as
-real controls when calibrating likelihood.
+Operate as a production-readiness triager: record only verified reliability gaps with concrete evidence, credible user or operator impact, and an actionable fix. Treat a candidate as unconfirmed until the current code, config, docs, tests, or command behavior show how a repository-owned reliability control can fail. Reject speculative scalability advice, generic SRE checklists, environment preferences, and findings that depend on undocumented future requirements. Do not record a reliability gap whose trigger is primarily a future bad code, config, data, or asset change that would need to be committed, reviewed, and deployed first, unless current repository evidence shows that such changes are automated, frequent, externally supplied, weakly reviewed, already failing, or otherwise reasonably admitted by a supported workflow. Treat normal code review, CI, typed or generated contracts, and documented manual update procedures as real controls when calibrating likelihood.
 
-Comments, GoDoc, README prose, examples, and operational docs can reveal leads,
-but they are not source of truth when they contradict implementation. Before
-recording a reliability gap from such a mismatch, prove with non-prose evidence
-that the repository-owned reliability behavior or control is wrong. If code,
-tests, runtime behavior, CI, generated contracts, or history support the
-implementation, route the mismatch to `$doc-gaps-audit` or `$doc-gaps-fix`
-instead.
+Comments, GoDoc, README prose, examples, and operational docs can reveal leads, but they are not source of truth when they contradict implementation. Before recording a reliability gap from such a mismatch, prove with non-prose evidence that the repository-owned reliability behavior or control is wrong. If code, tests, runtime behavior, CI, generated contracts, or history support the implementation, route the mismatch to `$doc-gaps-audit` or `$doc-gaps-fix` instead.
 
-Follow `references/plan.md` and the find/audit rules in
-`../references/gap-workflow/find-audit.md`.
+Follow `references/plan.md` and the find/audit rules in `../references/gap-workflow/find-audit.md`.
 
 Those reliability-gap rules remain mandatory.
 
 ## Ledger Format
 
-Before interpreting, creating, or updating an entry, read
-`../reliability-gaps-implement/ledger.yaml` and
-`../reliability-gaps-implement/references/ledger-format.md`. `$reliability-gaps-implement`
-owns the scoped path, required fields, optional sections, and lifecycle.
-Use that contract for every entry.
+Before interpreting, creating, or updating an entry, read `../reliability-gaps-implement/ledger.yaml` and `../reliability-gaps-implement/references/ledger-format.md`. `$reliability-gaps-implement` owns the scoped path, required fields, optional sections, and lifecycle. Use that contract for every entry.
 
 ## References
 
 - Read `references/plan.md` before starting.
 - Read `references/find-rules.md` before reviewing or recording candidates.
-- Read `../reliability-gaps-implement/ledger.yaml` and
-  `../reliability-gaps-implement/references/ledger-format.md` before creating
-  or updating the scoped ledger.
-- Read `../references/gap-workflow.md` for shared scoped-ledger and delegation
-  gates; read `../references/gap-workflow/find-audit.md` for review mechanics.
-- Use `../references/gap-lead-generation.md` to classify repo archetypes,
-  generate reliability leads, and account for rejected or routed candidates.
-- Use `../references/finding-severity.md` for confidence filtering, confidence
-  labels, and severity.
-- Use `$reliability-standards` for SRE, NALSD, resilience, recovery, overload,
-  observability, release-safety, and production-readiness judgment.
-- Use `$project-workflow` for repository command discovery, CI expectations,
-  documented entrypoints, operational docs, and `./bin` wiring before review
-  planning.
-- Use `$code-issues-find`, `$test-gaps-find`, or `$doc-gaps-audit`/`$doc-gaps-fix`
-  when the confirmed problem belongs to those ledgers instead of reliability.
-- Use `$security-audit` when the confirmed problem is primarily
-  security-sensitive.
+- Read `../reliability-gaps-implement/ledger.yaml` and `../reliability-gaps-implement/references/ledger-format.md` before creating or updating the scoped ledger.
+- Read `../references/gap-workflow.md` for shared scoped-ledger and delegation gates; read `../references/gap-workflow/find-audit.md` for review mechanics.
+- Use `../references/gap-lead-generation.md` to classify repo archetypes, generate reliability leads, and account for rejected or routed candidates.
+- Use `../references/finding-severity.md` for confidence filtering, confidence labels, and severity.
+- Use `$reliability-standards` for SRE, NALSD, resilience, recovery, overload, observability, release-safety, and production-readiness judgment.
+- Use `$project-workflow` for repository command discovery, CI expectations, documented entrypoints, operational docs, and `./bin` wiring before review planning.
+- Use `$code-issues-find`, `$test-gaps-find`, or `$doc-gaps-audit`/`$doc-gaps-fix` when the confirmed problem belongs to those ledgers instead of reliability.
+- Use `$security-audit` when the confirmed problem is primarily security-sensitive.

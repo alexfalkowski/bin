@@ -4,17 +4,9 @@ Use this reference when deciding how to handle compatibility, documentation, sec
 
 ## Backward Compatibility
 
-- Establish the supported contract for the affected API, exported symbol,
-  command, flag, environment variable, config key, file format, or Make target.
-  Check relevant releases, supported deployments or callers, retained data,
-  and prior commitments in docs or accepted design decisions. Resolve material
-  uncertainty about existing use before treating the change as draft-only.
-- When the prior shape of an in-progress feature has no supported contract,
-  update the implementation, callers, tests, and docs together. Use the new
-  shape directly.
-- Preserve supported behavior unless the user explicitly requests a break or
-  the fix requires one. Call out the affected consumers or data and the impact
-  of any break.
+- Establish the supported contract for the affected API, exported symbol, command, flag, environment variable, config key, file format, or Make target. Check relevant releases, supported deployments or callers, retained data, and prior commitments in docs or accepted design decisions. Resolve material uncertainty about existing use before treating the change as draft-only.
+- When the prior shape of an in-progress feature has no supported contract, update the implementation, callers, tests, and docs together. Use the new shape directly.
+- Preserve supported behavior unless the user explicitly requests a break or the fix requires one. Call out the affected consumers or data and the impact of any break.
 
 ## Output Format
 
@@ -51,10 +43,7 @@ When safety notes are the final response, use exactly this Markdown structure an
 - When downstream users are affected, prefer compatibility-preserving transitions over abrupt removal.
 - Document replacement guidance and cleanup expectations for temporary compatibility paths.
 
-- Keep applied migrations intact when supported deployments rely on them.
-  Update source schemas, generated bindings, and affected callers together.
-  When renaming or deleting schemas, check each output tree for orphaned
-  generated files.
+- Keep applied migrations intact when supported deployments rely on them. Update source schemas, generated bindings, and affected callers together. When renaming or deleting schemas, check each output tree for orphaned generated files.
 
 ## Security Defaults
 
@@ -71,14 +60,8 @@ When safety notes are the final response, use exactly this Markdown structure an
 
 ## Tool And Dependency Choices
 
-- Before adding infrastructure, subprocesses, custom adapters, or packaging
-  changes to work around an apparent service or SDK limitation, verify the
-  capability in official service API and SDK documentation. Check relevant API
-  surfaces even when the SDK does not expose them; identify unresolved gaps
-  instead of treating an absent SDK method as proof the service cannot do it.
-- Separate confidence in that capability assessment from confidence in the
-  implementation's tested behavior. Passing tests for a chosen workaround do
-  not establish that the workaround is necessary.
+- Before adding infrastructure, subprocesses, custom adapters, or packaging changes to work around an apparent service or SDK limitation, verify the capability in official service API and SDK documentation. Check relevant API surfaces even when the SDK does not expose them; identify unresolved gaps instead of treating an absent SDK method as proof the service cannot do it.
+- Separate confidence in that capability assessment from confidence in the implementation's tested behavior. Passing tests for a chosen workaround do not establish that the workaround is necessary.
 - For a new tool or dependency class, compare its benefits over the established option with the costs of adoption and ongoing support.
 - Account for relevant integration, migration, maintenance, operational support, team familiarity, and knowledge transfer. Base team capabilities and support ownership on available evidence; identify unknowns rather than inventing them.
 - Keep the assessment proportional to the change. Routine updates within the established stack need no separate technology-choice assessment unless they materially change support or operating requirements.

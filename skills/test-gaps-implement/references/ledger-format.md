@@ -1,8 +1,6 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
-Use all four sections. Replace the sample rows with concrete scenarios for
-this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
 
 ````markdown
 # Tests
@@ -63,11 +61,7 @@ to distinguish the regression signal from a setup or harness failure.
 
 ## Status And Lifecycle
 
-`Status` is a lightweight hint for where the entry stands in the current
-conversation, not a durable record: `Confirmed` when recorded by
-`$test-gaps-find`, `In progress` while implementing, and `Rejected` for an
-entry ruled out but kept for context. Per the shared gap workflow, remove the
-entry after validation and delete the ledger once every entry is resolved.
+`Status` is a lightweight hint for where the entry stands in the current conversation, not a durable record: `Confirmed` when recorded by `$test-gaps-find`, `In progress` while implementing, and `Rejected` for an entry ruled out but kept for context. Per the shared gap workflow, remove the entry after validation and delete the ledger once every entry is resolved.
 
 Keep optional follow-up notes separate from findings:
 

@@ -7,8 +7,13 @@ Use this reference when working with shell scripts.
 - Use Bash for scripts with `#!/usr/bin/env bash`.
 - Catch failures early with `set -eo pipefail`.
 - In standalone executable scripts, include a descriptive and accurate comment near the top that explains the script's purpose.
-- Script and function comments must follow `$doc-standards`: do not narrate obvious commands, assignments, flag parsing, or control flow. Explain purpose, non-obvious environment assumptions, compatibility constraints, external command quirks, security-sensitive behavior, or cleanup requirements.
 - Preserve existing argument handling, command wrappers, and pass-through semantics.
+
+## Command and library documentation
+
+Use `$doc-standards` for help, examples and comments. Show the supported invocation from the correct directory, including a Make target or wrapper when it owns the command. Use safe, correctly quoted arguments. Identify required tools, inputs, flags, environment defaults and any use of standard input. Explain what goes to standard output or standard error, meaningful exit statuses, files changed and cleanup where relevant.
+
+For a sourced library, show how callers load it and invoke a public function. Document arguments, variables read or modified, output and return status. Warn about changes to the caller's directory, shell options or traps, and any path that exits the calling shell. Explain non-obvious portability or tool constraints where they affect use.
 
 ## External Style References
 
@@ -35,17 +40,10 @@ Use this reference when working with shell scripts.
 ## Functions
 
 - Use `$naming-standards` for concept clarity, vocabulary consistency, abstraction level, public terminology, and rename safety. Use this reference for shell-specific script, function, flag, environment variable, and file idioms.
-- Keep shell flow direct until a function earns its name. Do not extract a
-  function only because a command or pipeline can be moved behind a name.
-- A one-line shell function is useful only when it explains a real command
-  concept, centralizes a supported boundary, preserves compatibility, hides
-  non-obvious quoting/path/cleanup semantics, removes repeated tricky command
-  setup, or matches an established local pattern. Otherwise keep the command
-  inline.
-- Do not add wrappers for speculative reuse or to make obvious commands look
-  more abstract.
-- During refactor passes, inline functions that merely restate their only call,
-  especially when the function name is no clearer than the wrapped command.
+- Keep shell flow direct until a function earns its name. Do not extract a function only because a command or pipeline can be moved behind a name.
+- A one-line shell function is useful only when it explains a real command concept, centralizes a supported boundary, preserves compatibility, hides non-obvious quoting/path/cleanup semantics, removes repeated tricky command setup, or matches an established local pattern. Otherwise keep the command inline.
+- Do not add wrappers for speculative reuse or to make obvious commands look more abstract.
+- During refactor passes, inline functions that merely restate their only call, especially when the function name is no clearer than the wrapped command.
 - In included or sourced shell library files, typically files ending in `.sh`, add comments for public functions.
 - In included or sourced shell library files, functions starting with `_` are private and do not require comments.
 - In standalone executable scripts, functions do not need a leading `_` just to avoid public API treatment.

@@ -19,16 +19,9 @@ These rules remain mandatory:
 - Do not record findings whose evidence is only a repository preference, transport choice, hosting choice, cloud architecture preference, or environment setup assumption. For example, an SSH Git remote or submodule URL is not a reliability gap unless a documented repository-owned workflow currently fails for intended operators and the repository owns the fix.
 - For release or supply-chain findings involving Docker/image scans, first trace the exact artifacts through CI, Make targets, scripts, Dockerfiles, tags, build arguments, and push commands. Do not record a pre-publish scan or release-gate gap merely because CI scans a test image or runs scan jobs on non-release branches. Record the gap only when the scanned artifact and published artifact can materially differ, the release build bypasses a repository-owned required scan, or a documented release contract is violated.
 - Do not record reliability gaps whose only support is an undocumented future scale target, hypothetical product direction, architecture preference, or a conclusion reached from briefly noticing a pattern without verifying a concrete failure path.
-- Do not record future bad commits, invalid future fixtures, or missed-review
-  scenarios as reliability gaps unless the repository currently admits that
-  trigger through automation, external input, frequent operational data changes,
-  or another supported path that existing controls do not cover.
+- Do not record future bad commits, invalid future fixtures, or missed-review scenarios as reliability gaps unless the repository currently admits that trigger through automation, external input, frequent operational data changes, or another supported path that existing controls do not cover.
 - Do not record confirmed production bugs, security issues, compatibility breaks, or violated public contracts as reliability gaps. If broken behavior is discovered during review, report it as out of scope for the reliability-gap ledger and recommend `$code-issues-find`, `$security-audit`, or `$change-safety` as appropriate.
-- If investigation finds current valid user input producing the wrong API
-  response, error, status code, persisted value, generated artifact, or public
-  contract output, stop treating it as a reliability gap. Route it to
-  `$code-issues-find` unless the primary missing control is operational rather than
-  behavioral.
+- If investigation finds current valid user input producing the wrong API response, error, status code, persisted value, generated artifact, or public contract output, stop treating it as a reliability gap. Route it to `$code-issues-find` unless the primary missing control is operational rather than behavioral.
 - Do not record standalone missing, weak, flaky, misleading, or wrong-layer tests as reliability gaps. Use `$test-gaps-find` when missing failure-path coverage is the finding.
 - Do not record standalone missing, weak, stale, misleading, or wrong-location operational docs as reliability gaps. Use `$doc-gaps-audit` or `$doc-gaps-fix` when documentation itself is the finding.
 - Do not report optional maturity improvements, cloud-architecture preferences, private implementation preferences, or "best practice" checkboxes as findings by themselves. List them only as optional follow-up notes when relevant.

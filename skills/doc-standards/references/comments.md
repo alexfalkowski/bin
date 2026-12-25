@@ -1,62 +1,19 @@
-# Code Comment Standard
+# Code comments and docstrings
 
-Apply these rules strictly for code comments, public API comments, docstrings,
-RDoc, GoDoc, shell function comments, and any language-specific documentation
-near code.
+## Public documentation
 
-Comment presence is not comment adequacy. A comment that exists only because a
-language linter expects a sentence is still weak documentation when it fails to
-document the non-obvious repository-owned contract.
+Read the package or API documentation as a caller would see it, including generated summaries. For each supported declaration in scope, check the [caller's questions](standards.md#follow-the-readers-path). Explain the purpose and the behavior a reader cannot safely infer. A comment that repeats the name or signature can still leave a caller guessing whether to close a resource.
 
-For package docs and exported API comments, do not only check whether a comment
-exists or starts with the identifier. Audit whether it documents the
-repository-owned contract that a caller cannot safely infer from the signature.
-For each exported package, type, function, method, variable, or constant in
-scope, check whether the comment needs to cover:
+Follow the owning language's conventions for placement, markup, examples and required comments. Keep required comments concise and useful. Avoid adding comments solely to translate declarations into prose.
 
-- behavior and purpose;
-- error, panic, nil, empty, or zero-value behavior;
-- side effects, lifecycle, cleanup, global registration, or process behavior;
-- concurrency, caching, retry, timeout, cancellation, or idempotency behavior;
-- configuration defaults, limits, validation, and fallback behavior;
-- security, operational, compatibility, or data-loss risks; and
-- alias, wrapper, re-export, or dependency ownership boundaries.
+For aliases, re-exports, delegated methods, thin wrappers and compatibility shims, identify the canonical API and link to its documentation where practical. Explain any differences in defaults, errors, ownership or support. Give a reason for the wrapper only when verified. Avoid copying upstream documentation.
 
-Do not require every comment to mention every category. Require the relevant
-non-obvious contract to be documented. If none of these categories apply and the
-comment only restates the name or signature, remove or keep it minimal according
-to the language lint requirement.
+## Maintenance comments
 
-These rules follow the rule set from Stack Overflow's "Best practices for
-writing code comments":
-https://stackoverflow.blog/2021/12/23/best-practices-for-writing-code-comments/
+Explain an invariant, tradeoff or surprising constraint when a future maintainer could otherwise break it. For workarounds, name the failure and link to the issue, affected version or upstream rule when available. Cite the original source of adapted code, algorithms, formulas and protocol rules when it explains the implementation.
 
-- Do not duplicate the code. Remove or rewrite comments that only translate syntax,
-  restate a name, describe a visible assignment, list obvious parameters, or say
-  what a nearby line already says.
-- Do not use comments to compensate for unclear code. Prefer clearer names,
-  smaller structure, or a documented `$code-issues-find` finding when the code cannot
-  be made understandable with the local pattern.
-- If a clear comment cannot be written, treat that as evidence that the code,
-  naming, or abstraction may be wrong; use `$code-issues-find` rather than adding
-  vague explanation.
-- Comments must reduce confusion. Remove or rewrite comments that are stale,
-  cute, ambiguous, speculative, or more confusing than the code.
-- Explain unidiomatic, surprising, redundant-looking, compatibility-driven,
-  generated, or workaround code when a maintainer might otherwise simplify it
-  incorrectly.
-- Link to the original source for copied or adapted code, copied formulas,
-  external algorithms, standards, protocol rules, compatibility references, or
-  tutorials that are necessary to understand why the code is shaped that way.
-- Add bug-fix or workaround comments only when the code would otherwise look
-  unnecessary or wrong. Reference the issue, upstream bug, version constraint,
-  or observable failure when available.
-- Mark incomplete implementations with the repository's established TODO/FIXME
-  format and include the missing behavior, owner or issue reference when local
-  style expects it, and the condition for removing the comment.
-- For aliases, re-exports, thin wrappers, or compatibility shims, do not copy
-  the upstream package, type, function, constant, method, or command
-  documentation. State that this API aliases, re-exports, or wraps the original
-  to keep call sites on the project-owned surface, reduce repeated imports, or
-  preserve compatibility only when that is the real reason, then link to the
-  authoritative upstream or canonical local documentation when practical.
+Use the local TODO or FIXME convention for incomplete work. State what remains and when the note can be removed. Include an owner or issue when expected.
+
+Remove stale or misleading narration within the authorized scope. If the difficulty comes from confusing code or naming, flag the underlying problem through the appropriate review or `$code-issues-find` workflow when supported by evidence. A speculative explanation can mislead the next maintainer.
+
+See [Best practices for writing code comments](https://stackoverflow.blog/2021/12/23/best-practices-for-writing-code-comments/) for further examples.

@@ -16,11 +16,7 @@ description: Use when you need to discover how a repository is built, tested, li
 7. Inspect only the files, scripts, and make fragments relevant to the user's task.
 8. Read `references/make-fragments.md` when you need to interpret included `bin/build/make/*.mak` fragments, edit reusable make fragments, or reason about likely target behavior.
 9. Identify commands that require network, SSH, GitHub auth, registry auth, cloning, pushing, publishing, opening PRs, or updating remote state before running or recommending them.
-10. Before editing code, tests, docs, config, scripts, or validation paths, identify the local pattern for the changed surface: import style, naming style, file layout, dominant test harness, documented config keys, and repository validation target. Agents MUST preserve those patterns unless the user explicitly asks to change them.
-    For nontrivial changes, follow [Local pattern binding](../../AGENTS.md#local-pattern-binding).
-    Choose precedents by the responsibility they perform. Verify how the
-    normal caller reaches the implementation and when it takes effect.
-    Similar names, file layout or registration alone cannot establish this.
+10. Before editing code, tests, docs, config, scripts, or validation paths, identify the local pattern for the changed surface: import style, naming style, file layout, dominant test harness, documented config keys, and repository validation target. Agents MUST preserve those patterns unless the user explicitly asks to change them. For nontrivial changes, follow [Local pattern binding](../../AGENTS.md#local-pattern-binding). Choose precedents by the responsibility they perform. Verify how the normal caller reaches the implementation and when it takes effect. Similar names, file layout or registration alone cannot establish this.
 11. If an edit would deviate from the discovered local pattern, stop and ask before editing. Compare the simplest extension with the proposed departure, citing the existing owner, the unmet requirement and the effect on callers or operators. For tooling choices, identify the concrete requirement the default cannot satisfy and how the alternative addresses it.
 12. For new tools or dependency classes, use `$change-safety` to assess adoption and support costs. Use `$doc-standards` to preserve significant approved decisions in the repository's existing documentation.
 13. When evidence encountered in scope shows repeated justified exceptions to a tooling default, propose reassessing that default and cite the exceptions. Reassessment does not itself authorize changing the default or expanding the task.
@@ -29,9 +25,7 @@ description: Use when you need to discover how a repository is built, tested, li
 
 ## References
 
-- Read the local contracts in `references/bin-submodule.md` when editing or
-  reviewing this shared tooling. Read the consumer guidance there for projects
-  that vendor `./bin`, include its Make fragments or use `BIN_ROOT`.
+- Read the local contracts in `references/bin-submodule.md` when editing or reviewing this shared tooling. Read the consumer guidance there for projects that vendor `./bin`, include its Make fragments or use `BIN_ROOT`.
 - Read `references/make-fragments.md` after discovering which shared Makefile fragments are included and before editing or debugging reusable `build/make/*.mak` behavior.
 - Read `references/downstream-defaults.md` only when downstream-specific defaults apply after confirming shared `./bin` wiring.
 - Background for tooling defaults and justified exceptions: [The Power of Sensible Defaults](https://stevebennett.co/posts/the-power-of-sensible-defaults/).
