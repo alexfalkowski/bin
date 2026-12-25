@@ -1,131 +1,32 @@
-# README Standard
+# README standard
 
-READMEs should be a stable orientation and first-use guide, not a generated
-inventory of the repository. Prefer content that helps a new user, service
-owner, operator, or contributor decide what the project is, when to use it, and
-how to exercise its public surface.
+Start as a first-time visitor. Read the opening, scan the headings and follow the first example. Can you answer these questions without exploring the source tree?
 
-README responsibilities are strict; README templates are not. A README may use
-different heading names, order, or grouping only when the applicable
-responsibilities remain easy to find: project identity, why or boundary,
-install or bootstrap, usage, configuration, operations when applicable, and
-references. Do not force a README into a fixed heading template when the current
-structure already makes those responsibilities clear.
+1. What does this project do?
+2. Why would I use it?
+3. Does it fit my needs, environment and constraints?
+4. What must I install or configure, and how do I start?
+5. How will I recognize a successful result?
+6. Where can I learn more or get help if something goes wrong?
 
-README headings should use a short, relevant emoji prefix to make the document
-easier to scan and add visual colour unless the consuming repository has a
-conflicting established README convention. Use one emoji per heading, keep the
-heading text clear without relying on the emoji for meaning, and preserve local
-heading names and order when they keep the README responsibilities easy to find.
+Use these questions to check the reader's experience. Keep the repository's headings, order and grouping when they work. Preserve relevant emoji headings where they aid navigation. Omit empty sections and avoid imposing a template.
 
-Do not pass a README because it is large or locally consistent while an
-applicable responsibility is missing or hard to find. Do not rename or reorder
-headings only to match a template. Remove empty sections and omit irrelevant
-responsibilities.
+## Show one successful path
 
-Suggested section order: `🎯 Why This Exists`; `🚀 Install Or Bootstrap`;
-`💻 Usage`; `🔧 Configuration`; `🛠️ Operations`; `🔗 References`.
-Start with the project title and a short introduction. Treat this as an
-optional reference shape; omit inapplicable sections and preserve an
-established local shape when its responsibilities are clear.
+Choose the main supported use. Include the necessary tools, dependencies, assets and configuration, then give a small example the reader can try. Explain important defaults, compatibility limits and operational risks before they affect the reader.
 
-When reviewing a README, explicitly check whether it covers:
+| Project | First use | Useful next link |
+| --- | --- | --- |
+| Library | Install and import the package, make a public call and show the result | Package reference and executable examples |
+| Client | Identify the service, configure authentication and send a request with a recognizable response | Service contract, error handling, timeouts, retries, pagination or limits |
+| Server | Start locally with representative configuration and verify a request or health check over a supported transport | API, deployment, operations or migration guide |
+| Command-line tool | Run a typical command with sample input and show its output, exit status or file change | Command help or troubleshooting guide |
+| Shared tooling | Bootstrap from the consuming project, show the include or integration point and verify the resulting command | Command catalog, templates or extension points |
 
-- Identity: project name, module/package/service purpose, and intended
-  audience.
-- Boundary: what the project owns, what it does not own, and when to use it.
-- Bootstrap: first commands or setup required before useful work, including
-  required tools, runtimes, dependencies, and assets.
-- Usage: minimal copy-paste-ready example through the main public surface.
-- Configuration: required config shape, examples, defaults, and links to
-  schemas or authoritative config docs.
-- Operations: security, deployment, health, compatibility, migration,
-  observability, data-loss, or lifecycle notes when applicable.
-- References: generated docs, API contracts, examples, changelog, templates, or
-  deeper design docs.
+For example, after showing how to include this repository's `help.mak`, tell the reader to run `make help` from the consuming project root. They should see the commands described in the included Makefiles.
 
-A README may group or rename sections, but missing or hard-to-find coverage for
-an applicable responsibility is a documentation gap.
+## Keep the path easy to find
 
-Keep, add, remove, or rename sections based on the project type. Treat missing
-applicable responsibilities as documentation gaps, even when the README has a
-different established shape:
+Move deeper material to its authoritative owner and link directly to it. Keep essential setup sequences and non-obvious prerequisites in view. Avoid inventories of files, Make targets, CI jobs, routine development commands, configuration keys or generated APIs. Explain a directory only when its location matters to the task.
 
-- **Library**: install/import guidance, a minimal public API example,
-  compatibility or version notes, and links to generated package docs, RDoc,
-  GoDoc, executable examples, or API reference material.
-- **Client**: target service or API boundary, authentication and required
-  configuration, a minimal request, error, retry, timeout, pagination, or rate
-  limit behavior when applicable, and links to service contracts or generated
-  client docs.
-- **Server**: service boundary, supported transports, local bootstrap,
-  representative configuration, request examples, health or operational
-  endpoints, deployment constraints, migration or compatibility notes, and API
-  contract links.
-- **Shared tooling**: supported integration path, minimal bootstrap, public
-  commands or include surfaces, extension points, compatibility boundaries, and
-  links to command help or included templates.
-
-Use GitHub Markdown alerts to draw attention to critical README information
-when plain prose would be easy to miss:
-
-```markdown
-> [!NOTE]
-> Useful context readers should notice while skimming.
-
-> [!TIP]
-> Optional guidance that helps users succeed.
-
-> [!IMPORTANT]
-> Information users need to succeed.
-
-> [!WARNING]
-> Risk that needs immediate attention.
-
-> [!CAUTION]
-> Negative consequence of an action.
-```
-
-Keep alerts rare and specific. Do not use alerts as decoration, to create a
-second heading system, or to compensate for unclear section structure.
-
-Do not use a README to duplicate information that already has an authoritative,
-discoverable owner:
-
-- Do not list every Make target when `make` or `make help` is the command
-  catalog. Mention only first-use commands or non-obvious workflows that a user
-  must run in order.
-- Do not restate CI job order, required checks, or branch filters when the CI
-  configuration owns that truth. Mention CI only when users need a local parity
-  command or a non-obvious environment prerequisite.
-- Do not maintain exhaustive repository-layout tables that just mirror the file
-  tree. Describe layout only when it teaches users where public contracts,
-  configuration examples, generated files, or extension points live.
-- Do not repeat full config schemas, generated API references, or package
-  documentation when generated docs, sample config, `.proto` files, command
-  help, or package docs are the authoritative documentation owner. Include one
-  representative example and link to the owner.
-- Do not add "development workflow" sections that only name standard lint,
-  test, format, security, or benchmark targets. Use the project workflow docs
-  or `make help` for command discovery unless a command sequence is required
-  before the project can be used.
-
-Do not pass documentation based on these anti-patterns:
-
-- Do not pass a README because it is long, has many headings, or follows an
-  established local template while missing an applicable README responsibility.
-- Do not fail or rewrite a README solely because its headings, order, or grouping
-  differ from the suggested section order while the applicable responsibilities
-  are easy to find.
-- Do not pass public API documentation because every exported symbol has a
-  comment; verify that the comments document the contract users cannot infer
-  from signatures or names.
-- Do not pass examples that are stale, non-executable when the repository has an
-  executable example convention, or not aligned with real imports, commands,
-  configuration, request shapes, outputs, or errors.
-- Do not pass README coverage that duplicates generated docs, package docs,
-  command help, config schemas, `.proto` files, or sample config instead of
-  linking to the authoritative owner.
-- Do not treat local inconsistency as precedent when it hides identity,
-  boundary, bootstrap, usage, configuration, operations, references, API
-  contract, or example responsibilities.
+Where supported, reserve GitHub Markdown alerts such as `[!WARNING]` for consequences a reader might miss while skimming. Put the warning and the safe action together before the relevant step.

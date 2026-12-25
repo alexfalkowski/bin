@@ -1,8 +1,6 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
-Use all four sections. Replace the sample rows with concrete scenarios for
-this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
 
 ````markdown
 # Projects
@@ -66,11 +64,7 @@ signal. Include affected downstream workflows when applicable.
 
 ## Status And Lifecycle
 
-`Status` is a lightweight hint for where the entry stands in the current
-conversation, not a durable record: `Confirmed` when recorded by
-`$project-gaps-find`, `In progress` while implementing, and `Rejected` for an
-entry ruled out but kept for context. Per the shared gap workflow, remove the
-entry after validation and delete the ledger once every entry is resolved.
+`Status` is a lightweight hint for where the entry stands in the current conversation, not a durable record: `Confirmed` when recorded by `$project-gaps-find`, `In progress` while implementing, and `Rejected` for an entry ruled out but kept for context. Per the shared gap workflow, remove the entry after validation and delete the ledger once every entry is resolved.
 
 Keep optional follow-up notes separate from proposals:
 
@@ -90,29 +84,14 @@ Keep optional follow-up notes separate from proposals:
 
 ## Priority And Confidence
 
-Use confidence as the active actionability gate: record only proposals at or
-above the active threshold. The active threshold is the explicit confidence
-target in the current request when provided; otherwise use 90% (or 95% for
-high-risk acceptance). Below the active threshold, gather more evidence or
-discard the candidate. Confidence means the inspected evidence supports that
-the project workflow is repository-owned, not already supported, valuable to
-the named audience, and implementable without violating local patterns. If an
-explicit target lowers the default, state the reduced assurance and residual
-risks.
+Use confidence as the active actionability gate: record only proposals at or above the active threshold. The active threshold is the explicit confidence target in the current request when provided; otherwise use 90% (or 95% for high-risk acceptance). Below the active threshold, gather more evidence or discard the candidate. Confidence means the inspected evidence supports that the project workflow is repository-owned, not already supported, valuable to the named audience, and implementable without violating local patterns. If an explicit target lowers the default, state the reduced assurance and residual risks.
 
-Do not assign confidence at or above the active threshold to a reusable-library
-or shared-tooling proposal whose support is limited to package-local
-possibility, synthetic fakes, manual construction, or unsupported downstream
-usage. Inspect supported usage evidence first.
+Do not assign confidence at or above the active threshold to a reusable-library or shared-tooling proposal whose support is limited to package-local possibility, synthetic fakes, manual construction, or unsupported downstream usage. Inspect supported usage evidence first.
 
 Assign priority by workflow value and fit, not implementation ease:
 
-- `High`: Improves a primary build, CI, release, validation, setup, or shared
-  repository workflow, or removes recurring maintainer/developer friction.
-- `Medium`: Improves a real secondary project workflow with clear fit and
-  manageable maintenance cost.
-- `Low`: Useful but narrow project workflow improvement with limited audience,
-  limited urgency, or meaningful tradeoffs that still fit the repository.
+- `High`: Improves a primary build, CI, release, validation, setup, or shared repository workflow, or removes recurring maintainer/developer friction.
+- `Medium`: Improves a real secondary project workflow with clear fit and manageable maintenance cost.
+- `Low`: Useful but narrow project workflow improvement with limited audience, limited urgency, or meaningful tradeoffs that still fit the repository.
 
-Do not use `Low` for vague ideas. Low-priority proposals still need concrete
-evidence, audience, fit, and a plausible implementation path.
+Do not use `Low` for vague ideas. Low-priority proposals still need concrete evidence, audience, fit, and a plausible implementation path.

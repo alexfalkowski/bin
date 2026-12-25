@@ -1,125 +1,42 @@
 ---
 name: doc-standards
-description: Use when writing, reviewing, or updating documentation; when changed code affects documented behavior; when $code-review or $review-pr needs documentation judgment; or when $doc-gaps-audit or $doc-gaps-fix needs criteria for scoped documentation triage. Apply strict documentation adequacy standards for README files, user-facing docs, examples, command/config docs, public API comments, docstrings, and stale-doc review.
+description: Use when writing or reviewing READMEs, guides, command help, configuration, examples, API docs, docstrings or code comments, or when behavior changes could affect existing documentation. Check accuracy, plain language, accessibility and successful use. Apply the same criteria in $code-review, $review-pr, $doc-gaps-audit and $doc-gaps-fix.
 ---
 
-# Doc Standards
+# Documentation Standards
 
-## Operating Stance
+Help people decide whether the software fits their needs. They should be able to use, integrate, operate and maintain it without studying private implementation details.
 
-Operate as a documentation reviewer: protect users, operators, and
-maintainers from concrete misunderstanding while rejecting wording preferences,
-exhaustive private-code commentary, and optional polish that does not reduce
-real use or maintenance risk. Do not pass documentation because it exists, is
-long, has many headings, follows an established local shape, or satisfies a
-linter. Pass documentation only after verifying that it is accurate, adequate,
-and in the authoritative location for the audience and action at risk.
+## Scope
 
-When documentation contradicts implementation, do not assume documentation is
-the source of truth. Treat code, tests, schemas, generated contracts, runtime
-behavior, and external standards as the evidence for current behavior. Route the
-mismatch to `$code-issues-find` only when non-prose evidence proves the
-implementation is wrong; otherwise fix the documentation to describe the
-behavior the repository actually implements.
+Follow the caller's scope, evidence, confidence, delegation, approval and reporting rules. These standards grant no extra authority to edit.
 
-## Steps
+- In `$code-review` and `$review-pr`, inspect changed documentation and existing docs directly affected by changed behavior, even when the diff contains no prose. Trace the effect to the relevant help, examples, comments or guides. Keep unrelated gaps out of the review.
+- In `$doc-gaps-audit` and `$doc-gaps-fix`, apply the same criteria recursively within the requested scope. An audit records confirmed gaps without editing documentation. The fix workflow handles authorized corrections and unresolved entries.
+- For direct requests, work on the named surface. Clarify ambiguous scope before a broad audit if it would materially affect cost or edit size.
 
-1. Identify the documentation surface in scope: README files, docs, examples,
-   command help, setup instructions, configuration docs, decision records,
-   architecture docs, public API comments, code comments, docstrings, changelogs,
-   migration notes, or generated docs.
-2. Identify the public surface, intended user, authoritative documentation
-   owner, minimum successful example or command, and non-obvious contract that
-   users need before they can use or maintain the surface safely.
-3. Compare documentation against the changed behavior, requested scope, tests,
-   examples, command output, configuration schema, and public interfaces.
-4. If docs and implementation disagree, verify whether non-prose evidence proves
-   the code is wrong. If not, treat the prose as stale and fix the authoritative
-   documentation owner.
-5. Route each concern to the correct documentation owner before deciding whether
-   existing documentation is adequate.
-6. For `$code-review` and `$review-pr`, inspect changed documentation and nearby
-   documentation directly affected by the current change. Do not perform a
-   package-wide documentation audit unless the user explicitly asks for
-   `$doc-gaps-fix` or a broader docs pass.
-7. For `$doc-gaps-audit` and `$doc-gaps-fix`, use these standards as the quality bar for fixing or
-   recording confirmed missing, weak, stale, misleading, or wrong-location
-   documentation.
-8. Pair with relevant language standards for language-specific public API
-   comments and docstrings. Pair with `$naming-standards` when terminology,
-   command/API names, examples, or public vocabulary are unclear or
-   inconsistent.
-9. Pair with `$change-safety` when documentation changes public contracts,
-   compatibility expectations, migrations, security guidance, operational
-   behavior, or documented support boundaries.
-10. Pair with `$change-validation` when selecting validation for documentation
-   changes, such as docs lint, generated-doc checks, example tests, command
-   snapshots, or the repository's normal review target.
+## Adequacy gate
 
-## Adequacy Gate
+1. Identify the public surface, intended reader and task. Consider new and returning users, downstream consumers, operators, contributors and maintainers where their needs differ.
+2. Start where that reader would look. Follow the existing navigation to the authoritative location. Identify the smallest successful example or command and the non-obvious contract the reader needs before acting.
+3. Verify the path against supported behavior. Apply [documentation ownership and examples](references/standards.md) and [plain language and accessibility](references/plain-language.md) when writing and reviewing. Check whether the reader can find, understand and use the information in time.
+4. Walk through the task from the docs alone. Run examples only when authorized. Check the expected result and relevant failure or recovery path. If a step depends on hidden knowledge, investigate the gap. Length, comment counts and passing lint cannot establish adequacy.
 
-Documentation is adequate only when it answers the applicable contract questions
-at the right documentation layer. Before passing, fixing, dismissing, or
-recording a documentation concern, explicitly verify:
+If prose conflicts with behavior, check current code, schemas, tests, generated contracts, runtime evidence and applicable standards. Require non-prose evidence before concluding that implementation is wrong. If the behavior is correct, identify the stale passage and its authoritative replacement. Flag uncertainty when evidence is insufficient.
 
-- **Surface**: the public command, API, package, service, configuration,
-  example, file format, or operator behavior being documented.
-- **Audience**: the service author, package consumer, operator, contributor, or
-  maintainer who must act on the documentation.
-- **Action**: the concrete use, setup step, maintenance decision, migration,
-  debugging step, integration, or operational task at risk.
-- **Owner**: the authoritative documentation surface where the information
-  belongs.
-- **Example**: the smallest successful command, API call, request, config
-  snippet, or executable example needed for first correct use.
-- **Contract**: the non-obvious behavior, errors, nil or empty behavior,
-  lifecycle, concurrency, retry, timeout, configuration default, security,
-  compatibility, data-loss, or ownership boundary that users cannot safely infer
-  from names, signatures, generated output, or obvious code.
+## Findings
 
-If these answers cannot be identified from the current docs and repository
-surface, treat the issue as a candidate documentation gap. If the only support
-for adequacy is that the README is long, a heading exists, every exported symbol
-has a comment, or a comment satisfies lint shape, do not pass the documentation.
+Reproduce the difficulty from a supported starting point. Cite the specific passage or failed lookup, identify the reader and task, explain the misunderstanding or obstacle and its practical consequence, and give the smallest useful correction at the authoritative location. Check whether existing guidance already resolves the problem where the reader needs it.
 
-## Detailed Standards
+- **Material defect** — Report obstacles that materially affect comprehension, discovery, accessibility or successful use, even if every statement is true. A warning after the command that deletes data can arrive too late. Move it before the command.
+- **Non-blocking improvement** — A diagram might save readers time even when the steps are clear. Recommend it separately when the task allows suggestions. It does not justify a defect or ledger entry on its own.
+- **Preference** — Omit harmless differences in wording, wrapping, heading order or formatting and other optional polish.
 
-- Read `references/standards.md` when deciding documentation location,
-  adequacy, examples, diagrams, terminology, or audience fit.
-- Read `references/comments.md` when reviewing or writing code comments, public
-  API comments, docstrings, RDoc, GoDoc, or shell function comments.
-- Read `references/readme.md` when writing, reviewing, or updating README files.
-
-## Finding Threshold
-
-Treat a documentation concern as a finding only when it creates credible risk
-to users, operators, maintainers, public API consumers, documented command
-behavior, onboarding, setup, contribution workflows, security expectations, or
-compatibility. Do not report arbitrary wording preferences, style nits,
-exhaustive private implementation comments, or optional documentation polish as
-findings.
-
-When the confirmed problem is broken behavior, a security issue, a compatibility
-break, or a violated public contract, report it through `$code-review`,
-`$code-issues-find`, or `$security-audit` instead of treating it as a documentation
-gap. When the confirmed problem is missing or weak test coverage, use
-`$testing-standards` or `$test-gaps-find`.
-
-## Review Scope
-
-- `$code-review` and `$review-pr`: changed docs plus directly affected nearby
-  docs.
-- `$doc-gaps-fix`/`$doc-gaps-audit`: the requested package or folder,
-  recursively, using those skills' find/fix and delegation rules.
-- Direct user request: the scope the user named. If no scope is clear and the
-  decision affects edit size or review cost, ask for the intended documentation
-  surface before auditing broadly.
+Route proven implementation, compatibility, public contract or security defects through `$code-review`, `$code-issues-find` or `$security-audit` as appropriate. Use `$testing-standards` or `$test-gaps-find` for missing coverage. Keep those issues separate from documentation gaps.
 
 ## References
 
-- Read `references/comments.md` for code comments, public API comments,
-  docstrings, RDoc, GoDoc, and shell function comments.
-- Read `references/readme.md` for README responsibilities, project-type
-  expectations, alerts, duplication rules, and README anti-patterns.
-- Read `references/standards.md` for documentation location, correctness,
-  completeness, examples, diagrams, terminology, and audience rules.
+- Use the [README standard](references/readme.md) for orientation and first use.
+- Use the [comment standard](references/comments.md) for code comments and docstrings. Pair with `$go-standards`, `$ruby-standards`, `$javascript-standards`, `$shell-standards` or `$api-standards` for the relevant public contracts and examples.
+- Use `$naming-standards` for ambiguous or inconsistent terminology and `$change-safety` for changes to contracts, support, compatibility, migrations, security or operations.
+- Use `$change-validation` to select repository checks for docs, generated references, help and examples. Use `$testing-standards` before proposing or changing tests.

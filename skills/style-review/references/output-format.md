@@ -14,5 +14,4 @@ Use exactly this Markdown structure for standalone `$style-review` output:
 - Optional cleanup that is not worth blocking the change.
 ```
 
-Use `- None.` for empty sections. Keep notes short and explicitly non-blocking.
-If a concern would block a change, route it to another review skill.
+Use `- None.` for empty sections. Keep notes short and explicitly non-blocking. If a concern would block a change, route it to another review skill.

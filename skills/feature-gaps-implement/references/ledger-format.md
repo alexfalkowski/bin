@@ -1,13 +1,8 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries).
-Use all four sections. Replace the sample rows with concrete scenarios for
-this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
 
-For proposed Go packages, follow the
-[Go naming conventions](../../go-standards/references/conventions.md#imports-and-naming)
-consistently across paths, code sketches, and validation commands. Continue
-resolving ledger filenames from `ledger.yaml`.
+For proposed Go packages, follow the [Go naming conventions](../../go-standards/references/conventions.md#imports-and-naming) consistently across paths, code sketches, and validation commands. Continue resolving ledger filenames from `ledger.yaml`.
 
 ````markdown
 # Features
@@ -69,11 +64,7 @@ outcome, boundary behavior and continued support for existing callers.
 
 ## Status And Lifecycle
 
-`Status` is a lightweight hint for where the entry stands in the current
-conversation, not a durable record: `Confirmed` when recorded by
-`$feature-gaps-find`, `In progress` while implementing, and `Rejected` for an
-entry ruled out but kept for context. Per the shared gap workflow, remove the
-entry after validation and delete the ledger once every entry is resolved.
+`Status` is a lightweight hint for where the entry stands in the current conversation, not a durable record: `Confirmed` when recorded by `$feature-gaps-find`, `In progress` while implementing, and `Rejected` for an entry ruled out but kept for context. Per the shared gap workflow, remove the entry after validation and delete the ledger once every entry is resolved.
 
 Keep optional follow-up notes separate from proposals:
 
@@ -85,40 +76,18 @@ Keep optional follow-up notes separate from proposals:
 
 ## Priority And Confidence
 
-Use confidence as the active actionability gate: record only proposals at or
-above the active threshold. The active threshold is the explicit confidence
-target in the current request when provided; otherwise use 90% (or 95% for
-high-risk acceptance). Below the active threshold, gather more evidence or
-discard the candidate. Confidence means the inspected evidence supports that
-the feature is repository-owned, not already supported, valuable to the named
-audience, and implementable without violating local patterns. If an explicit
-target lowers the default, state the reduced assurance and residual risks.
+Use confidence as the active actionability gate: record only proposals at or above the active threshold. The active threshold is the explicit confidence target in the current request when provided; otherwise use 90% (or 95% for high-risk acceptance). Below the active threshold, gather more evidence or discard the candidate. Confidence means the inspected evidence supports that the feature is repository-owned, not already supported, valuable to the named audience, and implementable without violating local patterns. If an explicit target lowers the default, state the reduced assurance and residual risks.
 
-Do not assign confidence at or above the active threshold to a missing-feature
-proposal when the current behavior may be provided by an included framework,
-shared helper, generated surface, vendored dependency, or default
-configuration that has not been inspected. Keep the candidate below threshold,
-gather that evidence, or discard it.
+Do not assign confidence at or above the active threshold to a missing-feature proposal when the current behavior may be provided by an included framework, shared helper, generated surface, vendored dependency, or default configuration that has not been inspected. Keep the candidate below threshold, gather that evidence, or discard it.
 
-Do not assign confidence at or above the active threshold to a reusable-library
-or shared-tooling proposal whose support is limited to package-local
-possibility, synthetic fakes, manual construction, or unsupported downstream
-usage. Inspect supported usage evidence first.
+Do not assign confidence at or above the active threshold to a reusable-library or shared-tooling proposal whose support is limited to package-local possibility, synthetic fakes, manual construction, or unsupported downstream usage. Inspect supported usage evidence first.
 
-Do not add a separate percentage for idea quality, strength, value, impact, or
-priority. Use `Priority` to express the strength of the audience benefit and
-use `Confidence` only for evidence-backed actionability.
+Do not add a separate percentage for idea quality, strength, value, impact, or priority. Use `Priority` to express the strength of the audience benefit and use `Confidence` only for evidence-backed actionability.
 
 Assign priority by user value and fit, not implementation ease:
 
-- `High`: Improves a primary workflow, unlocks a documented use case, removes
-  recurring maintainer/developer friction, or aligns strongly with comparable
-  mature tools while fitting the repository's existing direction.
-- `Medium`: Improves a real secondary workflow or extension point with clear
-  fit and manageable maintenance cost.
-- `Low`: Useful but narrow improvement with limited audience, limited urgency,
-  or meaningful tradeoffs that still fit the repository.
+- `High`: Improves a primary workflow, unlocks a documented use case, removes recurring maintainer/developer friction, or aligns strongly with comparable mature tools while fitting the repository's existing direction.
+- `Medium`: Improves a real secondary workflow or extension point with clear fit and manageable maintenance cost.
+- `Low`: Useful but narrow improvement with limited audience, limited urgency, or meaningful tradeoffs that still fit the repository.
 
-Do not use `Low` for vague ideas. Reject vague-benefit candidates instead.
-Low-priority proposals still need concrete benefit, evidence, audience, fit,
-and a plausible implementation path.
+Do not use `Low` for vague ideas. Reject vague-benefit candidates instead. Low-priority proposals still need concrete benefit, evidence, audience, fit, and a plausible implementation path.

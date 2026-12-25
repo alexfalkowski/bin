@@ -5,42 +5,17 @@ description: Implement a confirmed reliability-gap ledger entry when explicitly 
 
 # Reliability Gaps Implement
 
-Use this skill to work on an existing reliability-gap entry. An informational
-question about a fix receives a read-only explanation and does not authorize
-edits. Re-check an entry and implement it only when the human explicitly asks
-for implementation. A named same-prefix batch uses `PREFIX-N[/N...]`, using
-the prefix from `ledger.yaml`. Use
-`$reliability-gaps-find` first if no scoped ledger entry exists yet for this
-scope.
+Use this skill to work on an existing reliability-gap entry. An informational question about a fix receives a read-only explanation and does not authorize edits. Re-check an entry and implement it only when the human explicitly asks for implementation. A named same-prefix batch uses `PREFIX-N[/N...]`, using the prefix from `ledger.yaml`. Use `$reliability-gaps-find` first if no scoped ledger entry exists yet for this scope.
 
-Before starting, read `../references/gap-workflow.md` completely, then
-`references/plan.md`; they own runtime state, delegation, scope, and
-implementation gates. Read `ledger.yaml` when resolving the scoped ledger path
-or entry ID, `references/ledger-format.md` only before interpreting, creating,
-or updating an entry, and `../references/gap-workflow/implementation.md` when
-beginning an actual implementation path.
+Before starting, read `../references/gap-workflow.md` completely, then `references/plan.md`; they own runtime state, delegation, scope, and implementation gates. Read `ledger.yaml` when resolving the scoped ledger path or entry ID, `references/ledger-format.md` only before interpreting, creating, or updating an entry, and `../references/gap-workflow/implementation.md` when beginning an actual implementation path.
 
 ## Operating Stance
 
-Operate as a production-readiness triager: implement only verified reliability
-findings with concrete evidence, credible user or operator impact, and an
-actionable fix.
+Operate as a production-readiness triager: implement only verified reliability findings with concrete evidence, credible user or operator impact, and an actionable fix.
 
-Before proposing a fix for each finding, re-check the current code, config,
-tests, docs, and CI. Treat the ledger as something that can go stale: dismiss
-or revise findings that are already addressed, no longer have a concrete
-failure mode, duplicate another issue, or belong in `$code-issues-implement`,
-`$security-audit`, `$test-gaps-implement`, or `$doc-gaps-fix`. When
-re-checking a finding whose evidence depends on documentation or comments
-contradicting implementation, prove the implementation or reliability control
-is wrong with non-prose evidence before proposing a reliability change. If
-non-prose evidence supports the implementation, explain that the ledger item
-is invalid as a reliability gap and propose reclassifying or fixing
-documentation instead.
+Before proposing a fix for each finding, re-check the current code, config, tests, docs, and CI. Treat the ledger as something that can go stale: dismiss or revise findings that are already addressed, no longer have a concrete failure mode, duplicate another issue, or belong in `$code-issues-implement`, `$security-audit`, `$test-gaps-implement`, or `$doc-gaps-fix`. When re-checking a finding whose evidence depends on documentation or comments contradicting implementation, prove the implementation or reliability control is wrong with non-prose evidence before proposing a reliability change. If non-prose evidence supports the implementation, explain that the ledger item is invalid as a reliability gap and propose reclassifying or fixing documentation instead.
 
-Follow `references/plan.md`. For an actual implementation path, also follow
-the implementation rules in `../references/gap-workflow/implementation.md`;
-an informational explanation remains read-only.
+Follow `references/plan.md`. For an actual implementation path, also follow the implementation rules in `../references/gap-workflow/implementation.md`; an informational explanation remains read-only.
 
 These reliability implementation rules remain mandatory:
 
@@ -53,34 +28,18 @@ These reliability implementation rules remain mandatory:
 
 ## Ledger Format
 
-Before interpreting, creating, or updating an entry, read `ledger.yaml` and
-`references/ledger-format.md`. This skill owns the scoped path, required fields,
-optional sections, and lifecycle; `$reliability-gaps-find` uses the same contract.
-Use that contract for every entry.
+Before interpreting, creating, or updating an entry, read `ledger.yaml` and `references/ledger-format.md`. This skill owns the scoped path, required fields, optional sections, and lifecycle; `$reliability-gaps-find` uses the same contract. Use that contract for every entry.
 
 ## References
 
 - Read `references/plan.md` before starting.
-- Read `ledger.yaml` and `references/ledger-format.md` before creating,
-  updating, or interpreting the scoped ledger.
-- Read `../references/gap-workflow.md` for shared scoped-ledger and delegation
-  gates; read `../references/gap-workflow/implementation.md` for
-  implementation sequencing and fresh review.
-- Use `../references/finding-severity.md` for confidence filtering, confidence
-  labels, and severity.
-- Use `$reliability-standards` for SRE, NALSD, resilience, recovery, overload,
-  observability, release-safety, and production-readiness judgment.
-- Use `$project-workflow` for repository command discovery, CI expectations,
-  documented entrypoints, operational docs, and `./bin` wiring before
-  validation.
-- Use `$change-safety` when reliability changes affect public contracts,
-  compatibility, migrations, config, deployment, security expectations, or
-  documented operational behavior.
-- Use `$testing-standards` when reliability fixes need failure-path or
-  recovery tests.
-- Use `$change-validation` when selecting validation commands for implemented
-  reliability fixes.
-- Use `$security-audit` when the confirmed problem is primarily
-  security-sensitive.
-- Use `$reliability-gaps-find` when no scoped ledger entry exists yet for this
-  scope.
+- Read `ledger.yaml` and `references/ledger-format.md` before creating, updating, or interpreting the scoped ledger.
+- Read `../references/gap-workflow.md` for shared scoped-ledger and delegation gates; read `../references/gap-workflow/implementation.md` for implementation sequencing and fresh review.
+- Use `../references/finding-severity.md` for confidence filtering, confidence labels, and severity.
+- Use `$reliability-standards` for SRE, NALSD, resilience, recovery, overload, observability, release-safety, and production-readiness judgment.
+- Use `$project-workflow` for repository command discovery, CI expectations, documented entrypoints, operational docs, and `./bin` wiring before validation.
+- Use `$change-safety` when reliability changes affect public contracts, compatibility, migrations, config, deployment, security expectations, or documented operational behavior.
+- Use `$testing-standards` when reliability fixes need failure-path or recovery tests.
+- Use `$change-validation` when selecting validation commands for implemented reliability fixes.
+- Use `$security-audit` when the confirmed problem is primarily security-sensitive.
+- Use `$reliability-gaps-find` when no scoped ledger entry exists yet for this scope.

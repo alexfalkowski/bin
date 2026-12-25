@@ -4,16 +4,11 @@ Use this final report shape unless the user asks for a different format.
 
 ## Reporting Rules
 
-- Do not rank individual developers, infer effort from lines of code, or call a
-  person productive/unproductive from activity metrics.
-- Do not collapse delivery, quality, and reliability into a single repository
-  score.
-- Do not fabricate missing GitHub, CircleCI, Kubernetes, DigitalOcean, or
-  UptimeRobot values. State the missing source, credential, command, or mapping.
-- Do not expose tokens, API keys, private URLs, or raw incident payloads in the
-  final report.
-- Prefer medians over averages for age, lead-time, duration, and recovery-time
-  metrics.
+- Do not rank individual developers, infer effort from lines of code, or call a person productive/unproductive from activity metrics.
+- Do not collapse delivery, quality, and reliability into a single repository score.
+- Do not fabricate missing GitHub, CircleCI, Kubernetes, DigitalOcean, or UptimeRobot values. State the missing source, credential, command, or mapping.
+- Do not expose tokens, API keys, private URLs, or raw incident payloads in the final report.
+- Prefer medians over averages for age, lead-time, duration, and recovery-time metrics.
 - Prefer period-over-period deltas over standalone counts.
 - Prefer threshold-backed action items over generic recommendations.
 - Include four-window trend context when the collector returns enough data.
@@ -22,19 +17,10 @@ Use this final report shape unless the user asks for a different format.
 
 ## Summary Modes
 
-- **Weekly**: Best for management rhythm, maintenance review, and service
-  health. Include delivery flow, CI quality, release/deploy activity, service
-  reliability when applicable, trend context, notable changes, and prioritized
-  action items.
-- **Daily**: Best for operational check-ins. Emphasize yesterday/today flow,
-  failed checks, deploys, incidents, open review bottlenecks, and follow-up
-  actions.
-- **Library**: Omit service reliability unless monitors or deploys exist.
-  Emphasize maintenance throughput, release readiness, CI, dependency/security
-  signals when available, unreleased commits, latest release age, and
-  downstream-impact notes visible in the repo.
-- **Service**: Include deployment, uptime, incident, response-time, Kubernetes,
-  monitor-health evidence, and operational follow-up actions when available.
+- **Weekly**: Best for management rhythm, maintenance review, and service health. Include delivery flow, CI quality, release/deploy activity, service reliability when applicable, trend context, notable changes, and prioritized action items.
+- **Daily**: Best for operational check-ins. Emphasize yesterday/today flow, failed checks, deploys, incidents, open review bottlenecks, and follow-up actions.
+- **Library**: Omit service reliability unless monitors or deploys exist. Emphasize maintenance throughput, release readiness, CI, dependency/security signals when available, unreleased commits, latest release age, and downstream-impact notes visible in the repo.
+- **Service**: Include deployment, uptime, incident, response-time, Kubernetes, monitor-health evidence, and operational follow-up actions when available.
 
 ## Required Shape
 
@@ -75,8 +61,7 @@ Good examples:
 
 ## Top Bottleneck
 
-Name the highest-priority actionable bottleneck from the measured data. Keep it
-to one line. If there is no evidence-backed bottleneck, write:
+Name the highest-priority actionable bottleneck from the measured data. Keep it to one line. If there is no evidence-backed bottleneck, write:
 
 ```markdown
 - None from the available data.
@@ -90,8 +75,7 @@ Good example:
 
 ## Action Queue
 
-List actionable work in priority order. Use only evidence-backed actions from
-the collected data or write `- None from the available data.`
+List actionable work in priority order. Use only evidence-backed actions from the collected data or write `- None from the available data.`
 
 ```markdown
 | Priority | Area | Evidence | Suggested Action |
@@ -126,13 +110,11 @@ Use `n/a` for unavailable values. In `Signal`, use:
 - `flat`
 - `n/a`
 
-Use `better` or `worse` only when direction clearly maps to health. Use `up` or
-`down` for neutral volume changes.
+Use `better` or `worse` only when direction clearly maps to health. Use `up` or `down` for neutral volume changes.
 
 ## Trend Context
 
-When the collector returns trend context, include compact trend tables for the
-most useful metrics. Prefer one table per area only when data is available.
+When the collector returns trend context, include compact trend tables for the most useful metrics. Prefer one table per area only when data is available.
 
 ```markdown
 | Metric | Current | Previous | 4-window Median | Delta From Median | Signal |
@@ -141,13 +123,11 @@ most useful metrics. Prefer one table per area only when data is available.
 | p95 workflow duration | 18.2m | 12.1m | 12.5m | +5.7m | worse |
 ```
 
-If trend data is missing or partial, say which source is missing rather than
-filling trend values with guessed numbers.
+If trend data is missing or partial, say which source is missing rather than filling trend values with guessed numbers.
 
 ## Notable Work
 
-List up to 5 concrete items visible from commits, merged PRs, releases, or
-deploys. Prefer merged PR titles and release names over commit noise.
+List up to 5 concrete items visible from commits, merged PRs, releases, or deploys. Prefer merged PR titles and release names over commit noise.
 
 ```markdown
 - Merged #123, "Add retry budget to webhook delivery".
@@ -163,11 +143,7 @@ List only actionable risks supported by evidence:
 - 4 PRs are stale for more than 7 days; decide whether to close or revive them.
 ```
 
-If there are no evidence-backed risks, write `- None from the available data.`
-If a metric is collection-time only, stale, or based on partial samples, call
-that out here rather than hiding it in the data-source table.
-If CircleCI has `max_auto_reruns`, mention the rerun context when discussing
-workflow failure counts.
+If there are no evidence-backed risks, write `- None from the available data.` If a metric is collection-time only, stale, or based on partial samples, call that out here rather than hiding it in the data-source table. If CircleCI has `max_auto_reruns`, mention the rerun context when discussing workflow failure counts.
 
 ## Data Quality Actions
 

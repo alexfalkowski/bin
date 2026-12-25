@@ -15,29 +15,15 @@ Use this reference when you need to establish context quickly and discover how a
 
 ## Local contracts
 
-When working on `bin` itself, inspect the affected public surfaces in
-`build/`, `lib/`, `quality/` and `skills/`. Follow `.editorconfig`, `.rubocop.yml`
-and nearby Bash and Ruby style. Keep formatting rules in their existing files.
-Treat the following as intentional unless the task specifically changes them.
+When working on `bin` itself, inspect the affected public surfaces in `build/`, `lib/`, `quality/` and `skills/`. Follow `.editorconfig`, `.rubocop.yml` and nearby Bash and Ruby style. Keep formatting rules in their existing files. Treat the following as intentional unless the task specifically changes them.
 
-- Make fragments derive `BIN_ROOT` from the include location. For path changes,
-  verify direct use here and downstream includes through `./bin` when feasible.
-- `build/docker/env` clones or updates `git@github.com:alexfalkowski/docker.git`
-  in `../docker`. Both `make start` and `make stop` may need SSH and network access.
-- Go coverage and benchmark profiles under `quality/go/` use `test/reports/`.
-  `quality/go/create-diagram` writes to `assets/`.
-- `build/go/lint` skips lint when `golangci-lint` is absent from `PATH`. Report
-  full lint coverage only when the binary ran.
-- `master` is canonical in `build/go/clean`, `build/make/git.mak`,
-  `build/make/buf.mak` and `.circleci/config.yml`. Branch creation in `git.mak`
-  adds a random suffix to `USER` to reduce local collisions.
-- The CI image, local Ruby configuration and RuboCop target versions can differ.
-  Preserve those differences unless explicitly modernizing CI or Ruby tooling.
-- `make codex-init` and `make claude-init` use `build/codex/init` and
-  `build/claude/init` to link skills and permission profiles. Use these profiles
-  only in trusted repositories. Make targets inherit host access and sandboxed
-  commands can read credentials and use the network. See
-  [agent initialization](agent-init.md) for links and runtime approval controls.
+- Make fragments derive `BIN_ROOT` from the include location. For path changes, verify direct use here and downstream includes through `./bin` when feasible.
+- `build/docker/env` clones or updates `git@github.com:alexfalkowski/docker.git` in `../docker`. Both `make start` and `make stop` may need SSH and network access.
+- Go coverage and benchmark profiles under `quality/go/` use `test/reports/`. `quality/go/create-diagram` writes to `assets/`.
+- `build/go/lint` skips lint when `golangci-lint` is absent from `PATH`. Report full lint coverage only when the binary ran.
+- `master` is canonical in `build/go/clean`, `build/make/git.mak`, `build/make/buf.mak` and `.circleci/config.yml`. Branch creation in `git.mak` adds a random suffix to `USER` to reduce local collisions.
+- The CI image, local Ruby configuration and RuboCop target versions can differ. Preserve those differences unless explicitly modernizing CI or Ruby tooling.
+- `make codex-init` and `make claude-init` use `build/codex/init` and `build/claude/init` to link skills and permission profiles. Use these profiles only in trusted repositories. Make targets inherit host access and sandboxed commands can read credentials and use the network. See [agent initialization](agent-init.md) for links and runtime approval controls.
 
 ## Prefer Repository Entry Points
 
@@ -95,8 +81,7 @@ When workflow discovery is the final response, use exactly this Markdown structu
 - Treat the consuming repository's `AGENTS.md` as binding local policy before applying shared `./bin` defaults.
 - Inspect the root `Makefile` to see which `bin/build/make/*.mak` fragments are included.
 - Use `make-fragments.md` to interpret included shared fragments after checking the root `Makefile`; do not let the fragment map replace the repository's actual command surface.
-- After confirming downstream scope, read `downstream-defaults.md` for conditional
-  shared-bin defaults; do not load it for work confined to this repository.
+- After confirming downstream scope, read `downstream-defaults.md` for conditional shared-bin defaults; do not load it for work confined to this repository.
 - Validate path-sensitive behavior from the consuming repository root when downstream layout affects target behavior.
 - Preserve downstream local code, test, documentation, configuration, and validation patterns unless the user explicitly asks to change them.
 - Be careful with targets that resolve helper paths through `BIN_ROOT`; they should work in downstream repos and inside the `bin` repo itself, but downstream test/build layouts may still differ.

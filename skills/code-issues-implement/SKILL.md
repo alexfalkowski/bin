@@ -5,36 +5,17 @@ description: Implement a confirmed code-issue ledger entry when explicitly reque
 
 # Code Issues Implement
 
-Use this skill to work on an existing code-issue entry. An informational
-question about a fix receives a read-only explanation and does not authorize
-edits. Re-check an entry and implement it only when the human explicitly asks
-for implementation. Name an ordered same-prefix batch as
-`PREFIX-N[/N...]`, using the prefix from `ledger.yaml`. Use
-`$code-issues-find` first if no scoped ledger entry exists yet for this scope.
+Use this skill to work on an existing code-issue entry. An informational question about a fix receives a read-only explanation and does not authorize edits. Re-check an entry and implement it only when the human explicitly asks for implementation. Name an ordered same-prefix batch as `PREFIX-N[/N...]`, using the prefix from `ledger.yaml`. Use `$code-issues-find` first if no scoped ledger entry exists yet for this scope.
 
-Before starting, read `../references/gap-workflow.md` completely, then
-`references/plan.md`; they own runtime state, delegation, scope, and
-implementation gates. Read `ledger.yaml` when resolving the scoped ledger path
-or entry ID, `references/ledger-format.md` only before interpreting, creating,
-or updating an entry, and `../references/gap-workflow/implementation.md` when
-beginning an actual implementation path.
+Before starting, read `../references/gap-workflow.md` completely, then `references/plan.md`; they own runtime state, delegation, scope, and implementation gates. Read `ledger.yaml` when resolving the scoped ledger path or entry ID, `references/ledger-format.md` only before interpreting, creating, or updating an entry, and `../references/gap-workflow/implementation.md` when beginning an actual implementation path.
 
 ## Operating Stance
 
-Operate as a strict issue triager and ledger owner: implement only confirmed
-code defects tied to user-visible or contract risk, and keep the scoped ledger
-accurate as entries resolve.
+Operate as a strict issue triager and ledger owner: implement only confirmed code defects tied to user-visible or contract risk, and keep the scoped ledger accurate as entries resolve.
 
-Code is the default source of behavioral truth. When re-checking an issue
-whose evidence depends on documentation or comments contradicting
-implementation, prove the code is wrong before proposing a code change. If
-non-prose evidence supports the implementation, explain that the ledger item
-is invalid as a code issue and propose reclassifying or fixing the
-documentation instead via `$doc-gaps-fix`.
+Code is the default source of behavioral truth. When re-checking an issue whose evidence depends on documentation or comments contradicting implementation, prove the code is wrong before proposing a code change. If non-prose evidence supports the implementation, explain that the ledger item is invalid as a code issue and propose reclassifying or fixing the documentation instead via `$doc-gaps-fix`.
 
-Follow `references/plan.md`. For an actual implementation path, also follow
-the implementation rules in `../references/gap-workflow/implementation.md`;
-an informational explanation remains read-only.
+Follow `references/plan.md`. For an actual implementation path, also follow the implementation rules in `../references/gap-workflow/implementation.md`; an informational explanation remains read-only.
 
 These code-issue implementation rules remain mandatory:
 
@@ -47,24 +28,15 @@ These code-issue implementation rules remain mandatory:
 
 ## Ledger Format
 
-Before interpreting, creating, or updating an entry, read `ledger.yaml` and
-`references/ledger-format.md`. This skill owns the scoped path, required fields,
-optional sections, and lifecycle; `$code-issues-find` uses the same contract.
-Use that contract for every entry.
+Before interpreting, creating, or updating an entry, read `ledger.yaml` and `references/ledger-format.md`. This skill owns the scoped path, required fields, optional sections, and lifecycle; `$code-issues-find` uses the same contract. Use that contract for every entry.
 
 ## References
 
 - Read `references/plan.md` before starting.
-- Read `ledger.yaml` and `references/ledger-format.md` before creating,
-  updating, or interpreting the scoped ledger.
-- Read `../references/gap-workflow.md` for shared scoped-ledger and delegation
-  gates; read `../references/gap-workflow/implementation.md` for
-  implementation sequencing and fresh review.
-- Use `../references/finding-severity.md` for confidence filtering, confidence
-  labels, and severity.
+- Read `ledger.yaml` and `references/ledger-format.md` before creating, updating, or interpreting the scoped ledger.
+- Read `../references/gap-workflow.md` for shared scoped-ledger and delegation gates; read `../references/gap-workflow/implementation.md` for implementation sequencing and fresh review.
+- Use `../references/finding-severity.md` for confidence filtering, confidence labels, and severity.
 - Use `$testing-standards` when deciding or reviewing regression coverage.
-- Use `$project-workflow` for repository command discovery, CI expectations,
-  and `./bin` wiring before validation.
-- Use `$change-validation` when selecting validation commands for implemented
-  fixes.
+- Use `$project-workflow` for repository command discovery, CI expectations, and `./bin` wiring before validation.
+- Use `$change-validation` when selecting validation commands for implemented fixes.
 - Use `$code-issues-find` when no scoped ledger entry exists yet for this scope.

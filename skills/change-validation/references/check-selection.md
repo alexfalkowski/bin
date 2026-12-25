@@ -6,34 +6,17 @@ Use this reference when choosing which checks to run.
 
 - Before wrapping up code changes, run the applicable lint checks.
 - Prefer repository-defined commands because they encode project conventions.
-- Use direct commands only when they are an established repository or harness
-  selector that is clearly narrower or better aligned with the task than a
-  broader repo wrapper.
+- Use direct commands only when they are an established repository or harness selector that is clearly narrower or better aligned with the task than a broader repo wrapper.
 - Before running, retrying, replacing, or recommending commands, establish the repository root, documented entrypoint, CI analogue, configured command environment, and any platform-specific tool-path setup.
 - Before selecting tests, identify the dominant relevant test harness and repository-defined entry point for the affected behavior.
 - Do not add or select an ad hoc language-native test command when the repository's established harness owns the behavior, unless the user explicitly asked for that layer or the behavior cannot be covered through the established harness.
 - If bypassing the dominant harness is necessary, stop before editing or validating and state why the established harness cannot cover the behavior.
-- For code or test changes, start with the smallest set of named tests,
-  scenarios, examples, or focused tags that exercise the changed behavior.
-  Use supported selectors in the dominant harness with its required setup.
-  Use a broader file, package, or feature-group selector when the narrower
-  selectors cannot cover a specific affected behavior or shared path, or the
-  user requests the broader run. State what each broader selector covers or
-  which narrower selector the harness lacks. Add direct dependents only when
-  a reliable dependency graph or mapping proves the impact.
-- Do not run a complete local suite solely because a change is shared,
-  cross-package, release-sensitive, or handed to another agent/session. CI owns
-  complete-suite coverage unless the user explicitly requests it or no narrower
-  repository-defined selector exists.
+- For code or test changes, start with the smallest set of named tests, scenarios, examples, or focused tags that exercise the changed behavior. Use supported selectors in the dominant harness with its required setup. Use a broader file, package, or feature-group selector when the narrower selectors cannot cover a specific affected behavior or shared path, or the user requests the broader run. State what each broader selector covers or which narrower selector the harness lacks. Add direct dependents only when a reliable dependency graph or mapping proves the impact.
+- Do not run a complete local suite solely because a change is shared, cross-package, release-sensitive, or handed to another agent/session. CI owns complete-suite coverage unless the user explicitly requests it or no narrower repository-defined selector exists.
 - Use CI configuration as a strong signal for which checks matter most.
 - Run the repository's setup target, such as `make dep`, when checks depend on installed dependencies, generated files, or vendored state.
-- Identify checks that require SSH credentials, GitHub auth, registry auth,
-  cloning, pushing, publishing, opening PRs, or updating remote state. Rely on
-  the active agent configuration for command approval behavior; do not add a
-  separate model-level permission request.
-- Expand lint, security, schema, or other non-test checks when the task or risk
-  justifies it. Keep local test execution scoped to changed packages and
-  graph-proven direct dependents.
+- Identify checks that require SSH credentials, GitHub auth, registry auth, cloning, pushing, publishing, opening PRs, or updating remote state. Rely on the active agent configuration for command approval behavior; do not add a separate model-level permission request.
+- Expand lint, security, schema, or other non-test checks when the task or risk justifies it. Keep local test execution scoped to changed packages and graph-proven direct dependents.
 - Never imply a check ran if the wrapper no-op'd because a dependency was missing.
 - Report network, credential, shell environment, `PATH`, or tool-version failures as environment or validation gaps rather than code failures.
 - Keep the repository-defined command as the intended validation command when the agent command environment differs from the configured command environment.
@@ -54,14 +37,10 @@ Use this reference when choosing which checks to run.
 ## Typical Validation Order
 
 1. Run setup or dependency installation when the required tools or generated/vendor state may be missing.
-2. Run the smallest supported set of checks that exercises the changed behavior
-   using the selector rules above.
+2. Run the smallest supported set of checks that exercises the changed behavior using the selector rules above.
 3. Run applicable lint for changed code, tests, scripts, docs, skills, or policy.
 4. Run any additional repo-defined checks that are clearly relevant to the risk of the change.
-5. Run broader lint or non-test checks only when the change touches shared
-   infrastructure, multiple packages, or release-sensitive behavior. Keep local
-   tests scoped to changed packages and graph-proven direct dependents; CI runs
-   the complete suite.
+5. Run broader lint or non-test checks only when the change touches shared infrastructure, multiple packages, or release-sensitive behavior. Keep local tests scoped to changed packages and graph-proven direct dependents; CI runs the complete suite.
 
 ## Output Format
 
@@ -91,17 +70,10 @@ For standalone validation reports, use exactly this Markdown structure and do no
 
 ## Helpful Heuristics
 
-- For docs, policy, skills, configuration, metadata, formatting-only changes,
-  generated artifacts, shell scripts, Dockerfiles, and Makefile glue, prefer the
-  repo's lint, schema, dry-run, or closest validation target when no established
-  executable test harness owns the behavior.
+- For docs, policy, skills, configuration, metadata, formatting-only changes, generated artifacts, shell scripts, Dockerfiles, and Makefile glue, prefer the repo's lint, schema, dry-run, or closest validation target when no established executable test harness owns the behavior.
 - For shell scripts, Dockerfiles, and Makefile glue, prefer the repo's lint targets when available.
 - For changes in any implementation language, first identify the majority relevant repository-defined test harness for the affected behavior; prefer the matching test entry point before inventing ad hoc commands.
-- For Go, use repository-provided package metadata or a dependency graph to
-  identify direct dependents when available. For Ruby and other repositories
-  without a reliable dependency mapping, keep the established selector focused
-  on the changed behavior and report that reverse-dependency expansion is
-  unavailable.
+- For Go, use repository-provided package metadata or a dependency graph to identify direct dependents when available. For Ruby and other repositories without a reliable dependency mapping, keep the established selector focused on the changed behavior and report that reverse-dependency expansion is unavailable.
 - If a service behavior is primarily covered by Cucumber, Gherkin, RSpec-style features, acceptance tests, or another cross-language harness, validate through that harness unless the user explicitly asks for lower-level tests.
 - Run language-specific lint or formatting commands for changed code when the repository exposes them, regardless of which harness owns the behavior tests.
 - For Go changes whose majority relevant tests are Go-based, prefer the repo's Go test entry points.
@@ -113,10 +85,7 @@ For standalone validation reports, use exactly this Markdown structure and do no
 - If a repo exposes `dep`, `lint`, `specs`, `features`, `benchmarks`, `coverage`, or `sec`, prefer those names over ad hoc tool invocations.
 - For this shared `bin` repo itself, CI's build validation steps run `make dep`, `make clean-dep`, `make scripts-lint`, `make skills-lint`, `make docker-lint`, `make lint`, and `make sec`.
 - Dependency setup, scanners, Docker commands, Buf commands, and Go module commands may require network access; identify that before relying on them.
-- Push, publish, release, Docker manifest push, Buf push, and PR open/update
-  flows update remote state. Run them only when the current request authorizes
-  that workflow, and rely on the active agent configuration for command
-  approval behavior.
+- Push, publish, release, Docker manifest push, Buf push, and PR open/update flows update remote state. Run them only when the current request authorizes that workflow, and rely on the active agent configuration for command approval behavior.
 
 ## `./bin`-Specific Caution
 
