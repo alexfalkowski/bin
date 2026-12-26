@@ -4,14 +4,14 @@ Navigation: `SKILL.md` already requires the complete `../gap-workflow.md` read b
 
 ## Implement Mechanics
 
-1. Confirm scope and selected ledger skill, read its `ledger.yaml`, resolve the exact scoped ledger path, and read only that path. Do not search the workspace for possible ledgers. If the resolved ledger is missing, stop and ask whether to run the matching find mode first.
+1. Read the selected skill's `ledger.yaml`. For `#N`, use [GitHub ledger access](github.md) to confirm the issue and scope. For a local ID or batch, confirm scope, resolve the exact ledger path and read only that path. Do not search the workspace for possible ledgers. If the resolved ledger is missing, stop and ask whether to run the matching find mode first.
 2. Run `$project-workflow` discovery for current entrypoints, CI, documented commands, relevant public surfaces, and `./bin` wiring.
 3. Select the named entry or ordered batch, re-read the resolved ledger, and confirm every requested entry is a current, confirmed finding before the first edit. Then select only the first entry and re-check its evidence against current code, docs, tests, commands, and generated/workflow surfaces.
 4. If it is resolved, stale, duplicated, out of scope, or owned elsewhere, explain the routing and propose removing, moving, or reclassifying it before editing.
 5. State the local pattern, dominant harness or validation path, planned validation, and any deviation. Stop before deviating from repository instructions, the selected skill, or local workflow.
 6. Implement the confirmed entry with the smallest clear change, using paired standards and validation skills from the selected plan.
 7. Validate through repository Make targets or documented entrypoints. For a batch, re-read the resolved ledger and re-check the next requested entry before editing it.
-8. After validating a single entry, remove or revise it in the ledger and report completion. For a batch, continue only after the previous entry is implemented and validated, without parallelizing entries. Re-check the next entry before editing it; delete the scoped ledger when all entries resolve.
+8. After validation, report the result. For `#N`, follow [GitHub ledger access](github.md) for issue updates. For a local entry, remove or revise it in the file and delete the file when all entries resolve.
 
 ## Implementation Gates
 
@@ -27,4 +27,4 @@ Navigation: `SKILL.md` already requires the complete `../gap-workflow.md` read b
 - Before closing an implemented change, account for each scenario and invariant with observed validation evidence. Report any unverified outcomes and keep unresolved work in the ledger.
 - After each implemented and validated batch item, re-read the resolved ledger and re-check the next entry before editing it. Stop the batch before editing that entry if the preceding change makes its proposal stale, conflicting, unnecessary, invalid, or otherwise unsafe; report the implemented and validated entries separately from the remaining entries and the stop reason.
 - Before accepting substantial work as complete, run the fresh review gate from `../long-running-work.md`. Without authorized agents, perform a named local challenge pass and do not call it independent review. If agents were authorized and available but independent review did not run, do not report completion at or above the active confidence threshold.
-- Within a named batch, move to the next listed entry only after the preceding one is implemented and validated and its successor passes the re-check above. After validation, remove or revise an entry; remove it only after explaining an invalidation. Delete the scoped ledger when all entries are resolved.
+- Within a named batch, move to the next listed entry only after the preceding one is implemented and validated and its successor passes the re-check above. Update the local ledger after each validated change. Explain any invalidation before removing an entry.

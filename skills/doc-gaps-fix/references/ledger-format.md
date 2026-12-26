@@ -63,7 +63,7 @@ checks and how to verify that commands or examples work as written.
 
 ## Status And Lifecycle
 
-`Status` is a lightweight hint for where the entry stands in the current conversation, not a durable record: `Confirmed` when recorded by `$doc-gaps-audit`, `In progress` while implementing, and `Rejected` for an entry ruled out but kept for context. Per the shared gap workflow, remove the entry after validation and delete the ledger once every entry is resolved.
+`Status` is a lightweight hint for where the entry stands in the current conversation, not a durable record: `Confirmed` when recorded by `$doc-gaps-audit`, `In progress` while implementing, and `Rejected` for an entry ruled out but kept for context. For local files, remove the entry after validation and delete the ledger once every entry is resolved. For published entries, follow [GitHub ledger access](../../references/gap-workflow/github.md).
 
 Keep optional follow-up notes separate from findings:
 

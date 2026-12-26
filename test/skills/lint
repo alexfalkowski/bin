@@ -177,6 +177,7 @@ blocked requirement and runtime limitation
 Never offer local review as equivalent
 entire active change for the same issue
 ledger is the source of truth
+`$ledger-publish in path/LEDGER.md`
 PREFIX-N[/N...]
 `ledger.yaml`
 completed and remaining
@@ -500,6 +501,29 @@ Use that contract for every entry.
 PATTERNS
 done
 
+# Publishing and issue lookup share repository and entry checks.
+require_patterns skills/ledger-publish/SKILL.md <<'PATTERNS'
+../*/ledger.yaml
+../references/gap-workflow/github.md
+one issue per entry
+Keep body matches even if the title changed
+--paginate
+{number,title,state,body}
+An identical body under a different title is a conflict
+Immediately before creating each issue, re-read the entire ledger
+Stop on any change since the initial read
+--body-file -
+Only then remove that verified section
+retain all unverified entries
+PATTERNS
+
+require_patterns skills/references/gap-workflow/github.md <<'PATTERNS'
+pull_request
+matching type
+Skip file discovery
+Implementation alone does not authorize GitHub writes
+PATTERNS
+
 # Gap-ledger format contracts.
 require_pattern_in_files "| Priority |" \
   skills/feature-gaps-implement/references/ledger-format.md \
@@ -520,6 +544,10 @@ for ledger_format in \
 do
   require_ledger_core "$ledger_format"
   require_pattern "$ledger_format" "../../references/gap-workflow.md#writing-entries"
+  require_pattern "$ledger_format" "../../references/gap-workflow/github.md"
+  implement_skill="${ledger_format%/references/*}"
+  require_pattern "$implement_skill/SKILL.md" "../references/gap-workflow/github.md"
+  require_pattern "$implement_skill/agents/openai.yaml" "GitHub issue number (#N)"
   reject_patterns "$ledger_format" <<'PATTERNS'
 ### Alternatives Considered
 ### Definition of Success

@@ -271,6 +271,41 @@ between the two settings. Field behavior is documented in the official
 [Claude Code skill docs](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill)
 and [OpenAI skill docs](https://learn.chatgpt.com/docs/build-skills).
 
+### Share ledger entries on GitHub
+
+Find and audit skills still write a local Markdown file. Review the file
+before publishing it. The working repository needs GitHub Issues enabled and
+an authenticated GitHub CLI with permission to create issues. Each confirmed
+entry becomes a separate issue visible to that repository's readers. Keep
+sensitive findings private.
+
+Publishing removes each verified entry from the local ledger and deletes
+the file when only its heading and whitespace remain. Separate notes stay
+local. Save a private copy first if you need the original ledger. Use one
+publisher per file.
+
+| Step | Codex | Claude Code |
+| --- | --- | --- |
+| Find code issues | `$code-issues-find in internal/client` | `/code-issues-find in internal/client` |
+| Publish the reviewed file | `$ledger-publish in internal/client/ISSUES.md` | `/ledger-publish in internal/client/ISSUES.md` |
+| Implement a published entry | `$code-issues-implement #142` | `/code-issues-implement #142` |
+
+[Ledger Publish](skills/ledger-publish/SKILL.md) works with the code, test,
+documentation, feature, project and reliability ledgers. The entry heading,
+including its ID, becomes the issue title. The Markdown below it becomes the body.
+No labels or new configuration are required.
+
+After an interruption, rerun the publish step on the remaining file.
+The skill reuses a single exact open match. Closed matches, changes to
+the title or body and multiple possible matches leave the entry local.
+Resolve reported conflicts before retrying. Use the linked issue as the
+source of truth only when the report confirms the transfer is complete.
+
+Replace `#142` with the returned GitHub number. The matching implement or fix
+skill reads the issue's scope in any checkout of the same repository. Local
+IDs such as `ISSUE-1` still select the local file. Implementing an issue
+doesn't authorize commenting on it or closing it.
+
 ### Codex
 
 Codex discovers repository skills from `.agents/skills`, so wire a downstream

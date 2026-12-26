@@ -64,7 +64,7 @@ from the reproduced failure and confirms unaffected behavior.
 - `In progress`: the fix is being implemented.
 - `Rejected`: ruled out but kept for context.
 
-Per the shared gap workflow, remove the entry after validation and delete the ledger once every entry is resolved.
+For local files, remove the entry after validation and delete the ledger once every entry is resolved. For published entries, follow [GitHub ledger access](../../references/gap-workflow/github.md).
 
 Keep optional follow-up notes separate from findings:
 
