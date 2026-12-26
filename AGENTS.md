@@ -124,10 +124,19 @@ Keep preferences specific to their stated context.
 ## Gap workflow
 
 The ledger is the source of truth. Use `*-find` or `*-audit` to record supported
-entries without implementation. Use the paired `*-implement` or `*-fix` with an
-entry ID. Resolve the prefix and path from `ledger.yaml`. Never guess a path.
-Use `in path/LEDGER.md` only for ambiguous skills or scopes. Re-check the entry
-against current evidence before implementing it.
+entries locally without implementation. For local entry IDs, resolve the prefix
+and path from `ledger.yaml`. Never guess a path. Use `in path/LEDGER.md` to
+disambiguate the skill or scope.
+
+An explicit `$ledger-publish in path/LEDGER.md` request transfers the named
+ledger to the working repository's GitHub issues, one issue per confirmed
+entry. Remove only verified transfers from the file. Each published issue
+becomes the source of truth for that entry.
+
+Use the paired `*-implement` or `*-fix` with a local entry ID or a single
+GitHub issue number (`#N`). For `#N`, validate the issue against the skill's
+contract and take scope from the entry. Re-check either source against current
+evidence before implementation. Issue lookup grants no remote-write authority.
 
 For same-prefix batches (`PREFIX-N[/N...]`), re-check each entry in order. Stop
 on stale, conflicting, unnecessary or unsafe work. Update the ledger after each

@@ -1,6 +1,6 @@
 ---
 name: doc-gaps-fix
-description: Find and fix scoped documentation gaps when edits are requested; use $doc-gaps-audit for an audit-only or no-edit pass.
+description: Find and fix scoped documentation gaps or fix a published doc gap by GitHub issue number when edits are requested. Use $doc-gaps-audit for an audit-only or no-edit pass.
 ---
 
 # Doc Gaps Fix
@@ -9,7 +9,7 @@ Trigger phrases: `Run $doc-gaps-fix in PACKAGE_OR_FOLDER`, `Find doc gaps in PAC
 
 Before starting, read `../references/gap-workflow.md` completely, then `references/plan.md`; they own runtime state, delegation, scope, coverage, and confidence gates. Read `references/fix-rules.md` and `../references/gap-workflow/find-audit.md` when beginning review. Read `ledger.yaml` when resolving the scoped ledger path or entry ID, and `references/ledger-format.md` only before interpreting, creating, or updating an entry. Read `../references/gap-workflow/implementation.md` only for an actual unresolved-ledger fix; a simple new documentation correction does not need that reference.
 
-To revisit an unresolved scoped entry, invoke this skill with its ID. Re-check that it still stands before editing, then fix it. Name an ordered same-prefix batch as `PREFIX-N[/N...]`, using the prefix from `ledger.yaml`.
+To revisit an unresolved entry, use its local ID or a published GitHub issue number (`#N`). For `#N`, follow [GitHub ledger access](../references/gap-workflow/github.md) and the unresolved-ledger implementation rules for that entry alone. Skip the one-pass audit and local file steps. Re-check before editing. Name an ordered local same-prefix batch as `PREFIX-N[/N...]`, using the prefix from `ledger.yaml`.
 
 ## Operating Stance
 

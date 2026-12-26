@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ledger Publish"
+  short_description: "Publish one GitHub issue per local ledger entry"
+  default_prompt: "Use $ledger-publish to transfer the named local ledger to GitHub when explicitly requested. Check titles and bodies for duplicates and keep retitled matches local for review. Re-read the ledger immediately before each issue creation and stop on unexpected changes. Verify each issue before removing its entry and report issue links and anything left locally."

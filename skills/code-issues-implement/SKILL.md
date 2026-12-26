@@ -1,11 +1,13 @@
 ---
 name: code-issues-implement
-description: Implement a confirmed code-issue ledger entry when explicitly requested; explain a fix proposal read-only otherwise. Use $code-issues-find to find issues.
+description: Implement a confirmed code-issue ledger entry by local ID or GitHub issue number when explicitly requested. Explain a fix proposal read-only otherwise. Use $code-issues-find to find issues.
 ---
 
 # Code Issues Implement
 
-Use this skill to work on an existing code-issue entry. An informational question about a fix receives a read-only explanation and does not authorize edits. Re-check an entry and implement it only when the human explicitly asks for implementation. Name an ordered same-prefix batch as `PREFIX-N[/N...]`, using the prefix from `ledger.yaml`. Use `$code-issues-find` first if no scoped ledger entry exists yet for this scope.
+Use this skill to work on an existing code-issue entry. An informational question about a fix receives a read-only explanation and does not authorize edits. Re-check an entry and implement it only when the human explicitly asks for implementation.
+
+For a published entry, use a GitHub issue number (`#N`) and follow [GitHub ledger access](../references/gap-workflow/github.md). Name an ordered local same-prefix batch as `PREFIX-N[/N...]`, using the prefix from `ledger.yaml`. Use `$code-issues-find` first for a new finding.
 
 Before starting, read `../references/gap-workflow.md` completely, then `references/plan.md`; they own runtime state, delegation, scope, and implementation gates. Read `ledger.yaml` when resolving the scoped ledger path or entry ID, `references/ledger-format.md` only before interpreting, creating, or updating an entry, and `../references/gap-workflow/implementation.md` when beginning an actual implementation path.
 
@@ -24,7 +26,7 @@ These code-issue implementation rules remain mandatory:
 - Before editing, state the selected local code pattern, dominant relevant test harness, planned validation command, and any deviation from `AGENTS.md` or selected skills. If a deviation is needed, stop and ask before editing.
 - Use `$testing-standards` when deciding whether to add or update regression tests for the fix. Add or update the narrowest credible coverage when an established harness owns the changed behavior.
 - For behavior-changing fixes, use the same issue execution fields before editing and at completion: `Behavior`, `Coverage`, `Change`, `Refactor`, and `Validation`. Before editing, record the expected behavior, coverage plan, intended change, refactor checkpoint, and planned validation without prescribing whether tests or implementation must be written first.
-- At completion, report those same fields using the observed behavior, actual change, coverage, refactor assessment, validation commands, and outcomes observed. Use `Refactor: none (<reason>)` when no cleanup was needed. After validation, update the selected ledger entry; a named batch follows the shared sequential re-check and stop rules.
+- At completion, report those same fields using the observed behavior, actual change, coverage, refactor assessment, validation commands, and outcomes observed. Use `Refactor: none (<reason>)` when no cleanup was needed. After validation, follow the shared completion rules for the selected source. Local batches follow the sequential re-check and stop rules.
 
 ## Ledger Format
 

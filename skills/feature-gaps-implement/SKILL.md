@@ -1,11 +1,13 @@
 ---
 name: feature-gaps-implement
-description: Implement a confirmed feature-gap ledger entry when explicitly requested; explain a proposal read-only otherwise. Use $feature-gaps-find to find feature gaps.
+description: Implement a confirmed feature-gap ledger entry by local ID or GitHub issue number when explicitly requested. Explain a proposal read-only otherwise. Use $feature-gaps-find to find feature gaps.
 ---
 
 # Feature Gaps Implement
 
-Use this skill to work on an existing feature-gap entry. An informational question about a proposal receives a read-only explanation and does not authorize edits. Re-check an entry and implement it only when the human explicitly asks for implementation. Name an ordered same-prefix batch as `PREFIX-N[/N...]`, using the prefix from `ledger.yaml`. Use `$feature-gaps-find` first if no scoped ledger entry exists yet for this scope.
+Use this skill to work on an existing feature-gap entry. An informational question about a proposal receives a read-only explanation and does not authorize edits. Re-check an entry and implement it only when the human explicitly asks for implementation.
+
+For a published entry, use a GitHub issue number (`#N`) and follow [GitHub ledger access](../references/gap-workflow/github.md). Name an ordered local same-prefix batch as `PREFIX-N[/N...]`, using the prefix from `ledger.yaml`. Use `$feature-gaps-find` first for a new finding.
 
 Before starting, read `../references/gap-workflow.md` completely, then `references/plan.md`; they own runtime state, delegation, scope, and implementation gates. Read `ledger.yaml` when resolving the scoped ledger path or entry ID, `references/ledger-format.md` only before interpreting, creating, or updating an entry, and `../references/gap-workflow/implementation.md` when beginning an actual implementation path.
 
@@ -27,7 +29,7 @@ These feature implementation rules remain mandatory:
 - Use `$testing-standards` for test design and pair with relevant language standards for local idioms.
 - Use `$doc-standards` when the feature changes public commands, APIs, examples, configuration, or documented workflows.
 - Use `$change-validation` when selecting validation commands.
-- At completion, report those same fields using the observed behavior, actual change, coverage, refactor assessment, validation commands, and outcomes observed. Use `Refactor: none (<reason>)` when no cleanup was needed. After validation, update the selected ledger entry; a named batch follows the shared sequential re-check and stop rules.
+- At completion, report those same fields using the observed behavior, actual change, coverage, refactor assessment, validation commands, and outcomes observed. Use `Refactor: none (<reason>)` when no cleanup was needed. After validation, follow the shared completion rules for the selected source. Local batches follow the sequential re-check and stop rules.
 
 ## Ledger Format
 
