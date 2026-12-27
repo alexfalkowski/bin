@@ -22,7 +22,7 @@ Use this reference when the user asks for a review.
 - Confidence must survive a challenge pass. Before reporting the percentage, ask what reasonable question, alternate owner, unsupported usage path, or counterexample would derail the finding; if that answer is unresolved, lower confidence below the threshold, gather more evidence, or move the concern to `Open Questions` or the appropriate routed workflow. Do not lower confidence merely because a question can be asked when the inspected evidence already answers it.
 - For code-review output, write severity values in lowercase: `critical`, `high`, `medium`, or `low`.
 - Do not inflate severity for style preferences, speculative risks, or missing tests without a concrete failure mode.
-- If severity depends on assumptions about downstream use, state the triggering scenario in `Impact` or `Evidence`.
+- For reusable components and shared tooling, independently [check downstream usage](../../references/finding-severity.md#downstream-usage) for the change and any findings. Cite the trigger in `Evidence`. Put evidence gaps and optional safeguards in `Open Questions`.
 
 ## Output Format
 

@@ -1,10 +1,10 @@
 # Finding Severity
 
-Use this reference whenever a skill assigns severity or confidence to code, test, doc, reliability, diagnostic, or security findings.
+Use this reference when assessing findings or proposals, including feature and project gaps.
 
 ## Confidence And Actionability
 
-Filter candidates before assigning severity. A finding should have concrete evidence, a trigger condition, credible impact, and a plausible fix direction. Recorded findings must state the agent's actual confidence percentage, for example `Confidence: 93%`. Use an explicit confidence target from the current request when one is provided. Otherwise use 90% as the default threshold and 95% for high-risk findings and acceptance, including security findings, destructive actions, public interface or compatibility conclusions, release or PR readiness, CI/deployment root-cause conclusions, broad no-findings claims, and claims that a problem is definitely fixed. An explicit target may lower or raise those defaults, but does not waive the evidence or challenge-pass requirements. Treat this percentage as an evidence-calibration threshold, not a statistical claim: after trying to disprove the candidate and asking the strongest reasonable challenge question, the inspected evidence should meet the active threshold for the finding to be recorded. Confidence must account for both the concrete failure path and the likelihood that supported current operation admits the trigger. A technically real failure path that depends on an unusual future bad commit, missed review, deliberately invalid fixture, or unsupported manual construction is a lead, not an active-threshold finding, unless repository evidence shows that path is plausibly exercised today.
+Filter candidates before assigning severity. A finding should have concrete evidence, a trigger condition, credible impact, and a plausible fix direction. Recorded findings must state the agent's actual confidence percentage, for example `Confidence: 93%`. Use an explicit confidence target from the current request when one is provided. Otherwise use 90% as the default threshold and 95% for high-risk findings and acceptance, including security findings, destructive actions, public interface or compatibility conclusions, release or PR readiness, CI/deployment root-cause conclusions, broad no-findings claims, and claims that a problem is definitely fixed. An explicit target may lower or raise those defaults, but does not waive the evidence or challenge-pass requirements. Treat this percentage as an evidence-calibration threshold, not a statistical claim: after trying to disprove the candidate and asking the strongest reasonable challenge question, the inspected evidence should meet the active threshold for the finding to be recorded. For claims about current use, account for both the failure path and the likelihood that supported operation admits the trigger. Keep scenarios that depend on an unusual future bad commit, missed review, deliberately invalid fixture or unsupported manual construction as leads unless evidence shows current exposure.
 
 Do not collapse different confidence claims into one number. Use:
 
@@ -20,7 +20,21 @@ Discard candidates that are likely false positives, vague suggestions, unsupport
 
 If confidence is below the applicable confidence threshold, gather more evidence through code inspection, current tests, command output, generated contracts, scanner output, official sources, runtime behavior, or history. If confidence still cannot reach the applicable threshold, do not record it as a finding. Use the workflow's data-gap, open-question, or optional follow-up section only when that section is explicitly meant for unresolved evidence; otherwise discard the candidate.
 
-For reusable libraries, helpers, and shared tooling, calibrate confidence against supported usage evidence, not package-local possibility alone. Synthetic tests, fakes, manual construction, unsupported downstream patterns, or private implementation reachability are useful leads, but they do not justify an active-threshold durable finding unless a supported consumer, executable example, integration test, module wiring path, documented contract, CI workflow, or comparable real usage path can trigger the candidate. If that evidence is missing, gather it, lower confidence below the recording threshold, route the concern to a better workflow, or record only the evidence gap when the selected workflow has a place for unresolved questions.
+## Downstream Usage
+
+For reusable components and shared tooling, [inspect current consumers](comparable-lead-generation.md#discover-consumers) before confirming a finding or proposal. An API call, example, documented contract or local test alone cannot establish exposure. A synthetic reproduction shows that a defect is possible. It cannot establish practical importance, severity or how much complexity a fix warrants.
+
+| Evidence | Decision |
+| --- | --- |
+| Demonstrated downstream failure | Cite the consumer run or incident showing the trigger and consequence. |
+| Exposed downstream workflow | Show where a real workflow admits the exact trigger and why failure is credible. For a gap, show the blocked task, recurring cost or workaround. Distinguish exposure from an observed failure. |
+| Explicit public contract violation, security violation or data-loss risk | Preserve independently proven findings even if consumers avoid the input or usage is unknown. Cite the guarantee or boundary and concrete proof of the violation or loss path. |
+| Defensive improvement | Present inexpensive safeguards separately for human judgment with their benefit and cost. |
+| Hypothetical or unsupported scenario | Reject speculation. Report missing evidence separately. |
+
+Only the first three categories can qualify for findings or ledger entries. Apply this rule before assigning any severity or priority, including `Low`. Each reviewer and delegated agent must independently challenge downstream relevance and implementation complexity. Which conditions prevent the failure? What verified need would a simpler change leave unmet?
+
+Briefly record the consumer repository and revision, dependency pin, call site, conditions that trigger or prevent the outcome, classification and evidence gaps in the existing evidence fields.
 
 ## Upstream Finding Ownership
 
@@ -63,4 +77,4 @@ For no-findings results, distinguish `No findings and validation clean`, `No fin
 - For test gaps, severity tracks the risk created by missing, weak, misleading, flaky, or wrong-layer coverage, not the amount of test code needed.
 - For doc gaps, severity tracks the risk of user, operator, API, setup, or maintenance misunderstanding, not wording preference.
 - For security findings, use the security-audit reference for domain-specific examples and reporting values; those examples should still follow this impact-based scale.
-- If severity depends on assumptions about downstream use, state the triggering scenario in the finding's impact or evidence.
+- If severity depends on downstream use, cite the verified trigger and its consequence in the finding's impact or evidence.

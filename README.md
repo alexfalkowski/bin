@@ -152,6 +152,8 @@ This repository also ships shared agent guidance in `skills/`. Each skill is a `
 
 For nontrivial changes, agents follow the [local pattern rules](AGENTS.md#local-pattern-binding) and explain where the behavior belongs before editing. A useful warning makes the effect on callers clear. For example, “Existing importers run through the job scheduler. A standalone importer would require operators to schedule it separately. I recommend registering it with the existing scheduler.”
 
+For reusable components and shared tooling, agents [check downstream usage](skills/references/finding-severity.md#downstream-usage) before confirming a finding and again before implementing it. They inspect the GitHub inventory and local checkouts read-only.
+
 Skills support natural-language selection by default. `review-pr` keeps that behavior for explicit requests such as `prepare a review PR from these local changes`, as well as `$review-pr` in Codex or `/review-pr` in Claude Code. Those requests run its review, validation, commit, force-push, and draft-PR workflow; asking only for a code review authorizes the review. See [the review-pr skill](skills/review-pr/SKILL.md) for its authorization gates.
 
 For guidance on vanilla JavaScript and native browser APIs, invoke [JavaScript Standards](skills/javascript-standards/SKILL.md) with `$javascript-standards` in Codex or `/javascript-standards` in Claude Code.

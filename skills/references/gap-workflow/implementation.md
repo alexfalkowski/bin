@@ -17,6 +17,7 @@ Navigation: `SKILL.md` already requires the complete `../gap-workflow.md` read b
 
 - Work through scoped entries sequentially by ID unless the human names a different entry. A named same-prefix batch is an ordered exception: work through only its listed entries, one at a time, in the order given.
 - Before implementation, re-check current code, docs, tests, config, CI, command behavior, and nearby patterns. Treat ledgers as stale and dismiss or revise entries that are resolved, duplicated, invalid, or owned elsewhere.
+- For reusable components and shared tooling, repeat the [downstream usage check](../finding-severity.md#downstream-usage) against current consumers before implementing each confirmed entry, including batch items and published issues. Report fresh evidence and gaps. If the entry no longer qualifies, stop before editing and explain why.
 - Ask when behavior, compatibility, documentation location, test layer, implementation home, validation, operator workflow, or intent is too ambiguous to infer safely.
 - Re-check each acceptance rule against current evidence. For older entries, use the recorded scenarios, invariants and success criteria. Do not infer new requirements from examples or proposed designs.
 - For each rule, ask what incorrect behavior could still pass the planned checks. Address credible gaps through the established harness or validation path. Report any limits on what the checks can show.
