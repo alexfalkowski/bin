@@ -5,7 +5,9 @@ Use this format for review candidates and unresolved or audit-only entries. Foll
 ````markdown
 # Docs
 
-## <ID>-1: Short concrete title
+## <ID>-1: Reader task and missing or misleading guidance
+
+**Summary.** State what the reader should be able to do.
 
 | Field | Value |
 | --- | --- |
@@ -17,8 +19,6 @@ Use this format for review candidates and unresolved or audit-only entries. Foll
 | Public surface | Command \| API \| package \| service \| configuration \| example \| file format \| operator behavior. |
 | Audience | Service author \| Operator \| Package consumer \| Maintainer |
 | User action at risk | Concrete action or decision the reader cannot safely complete from current docs. |
-
-**Summary.** State what the reader should be able to do.
 
 ### Problem
 

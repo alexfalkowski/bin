@@ -181,6 +181,8 @@ Publishing removes each verified entry from the local ledger and deletes the fil
 
 [Ledger Publish](skills/ledger-publish/SKILL.md) works with the code, test, documentation, feature, project and reliability ledgers. The entry heading, including its ID, becomes the issue title. The Markdown below it becomes the body. No labels or new configuration are required.
 
+New entries describe the problem in the title, for example `ISSUE-1: Client retries requests after cancellation`. The body starts with a one-sentence summary followed by the classification table. Publishing preserves the layout of older entries.
+
 After an interruption, rerun the publish step on the remaining file. The skill reuses a single exact open match. Closed matches, changes to the title or body and multiple possible matches leave the entry local. Resolve reported conflicts before retrying. Use the linked issue as the source of truth only when the report confirms the transfer is complete.
 
 Replace `#142` with the returned GitHub number. The matching implement or fix skill reads the issue's scope in any checkout of the same repository. Local IDs such as `ISSUE-1` still select the local file. Implementing an issue doesn't authorize commenting on it or closing it.

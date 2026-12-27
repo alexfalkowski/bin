@@ -5,7 +5,9 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 ````markdown
 # Tests
 
-## <ID>-1: Short concrete title
+## <ID>-1: Behavior and gap in coverage
+
+**Summary.** Name the caller-facing behavior and the regression the coverage should detect.
 
 | Field | Value |
 | --- | --- |
@@ -14,8 +16,6 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 | Severity | Critical \| High \| Medium \| Low |
 | Confidence | Evidence-backed percentage and one-line reason. |
 | Scope | path/to/file-or-folder |
-
-**Summary.** Name the caller-facing behavior and the regression the coverage should detect.
 
 ### Problem
 

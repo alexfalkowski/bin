@@ -44,13 +44,21 @@ require_pattern_in_files() {
 require_ledger_core() {
   local file="$1"
 
+  if ! awk '
+    /^## <ID>-1: / { entry = 1; next }
+    entry && NF { summary = ($1 == "**Summary.**"); exit }
+    END { exit !summary }
+  ' "$file"; then
+    printf 'expected the ledger summary directly below the entry title in %s\n' "$file" >&2
+    missing=1
+  fi
+
   require_patterns "$file" <<'PATTERNS'
 | Field | Value |
 | Status |
 | Type |
 | Confidence |
 | Scope |
-**Summary.**
 ### Problem
 **Evidence**
 **Observed.**
@@ -586,6 +594,8 @@ without requiring migration
 only convert an older entry when updating it
 ## Writing Entries
 self-contained entry
+names the affected operation and what fails or is missing
+classification table below the summary
 Write short, direct sentences
 line number only when
 scenarios are the acceptance criteria

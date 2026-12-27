@@ -7,7 +7,9 @@ For proposed Go packages, follow the [Go naming conventions](../../go-standards/
 ````markdown
 # Features
 
-## <ID>-1: Short concrete title
+## <ID>-1: User workflow and missing capability
+
+**Summary.** State the new outcome the audience gains.
 
 | Field | Value |
 | --- | --- |
@@ -18,8 +20,6 @@ For proposed Go packages, follow the [Go naming conventions](../../go-standards/
 | Scope | path/to/file-or-folder |
 | Audience | User \| Developer \| Maintainer \| Operator \| Package consumer \| Service author |
 | Product surface | Public command \| API \| library behavior \| service/operator behavior \| package-consumer workflow \| integration \| template \| extension point. |
-
-**Summary.** State the new outcome the audience gains.
 
 ### Problem
 
