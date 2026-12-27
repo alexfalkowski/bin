@@ -1,6 +1,6 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Adapt the sample rules to the feature and omit those that do not apply.
 
 For proposed Go packages, follow the [Go naming conventions](../../go-standards/references/conventions.md#imports-and-naming) consistently across paths, code sketches, and validation commands. Continue resolving ledger filenames from `ledger.yaml`.
 
@@ -33,12 +33,9 @@ Describe the recurring workflow, which parts existing capabilities cover and wha
 
 ### Expected Behavior
 
-| Given | When | Then |
-| --- | --- | --- |
-| Audience and prerequisites | User invokes the proposed capability | Previously blocked workflow completes |
-| Relevant limit or invalid input | User attempts the action | Observable boundary or failure outcome |
-
-**Invariants.** Name guarantees shared by existing and new workflows.
+- **New capability.** Describe who can complete the workflow, what they need to do and what result they see.
+- **Limits.** State what happens at a boundary or when the user supplies invalid input.
+- **What stays true.** Name the guarantees that apply to both existing and new workflows.
 
 ### Design
 

@@ -1,6 +1,6 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Adapt the sample rules to the coverage gap and omit those that do not apply.
 
 ````markdown
 # Tests
@@ -29,12 +29,9 @@ Describe what the existing test layer exercises and how a regression could escap
 
 ### Expected Behavior
 
-| Given | When | Then |
-| --- | --- | --- |
-| Supported caller state | Operation returns the contracted result | Check passes on the observable outcome |
-| Same caller state | A specific regression changes that result | Check fails on the affected outcome |
-
-**Invariants.** Identify outcomes that must remain protected across fixtures or execution conditions.
+- **Correct behavior.** Describe the caller's action and the observable result that should make the check pass.
+- **Regression.** Name the change in that result that should make the check fail for the same caller.
+- **What stays true.** Identify outcomes the check must protect across fixtures or execution conditions.
 
 ### Design
 

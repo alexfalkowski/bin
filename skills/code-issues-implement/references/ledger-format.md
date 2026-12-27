@@ -1,6 +1,6 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Adapt the sample rules to the issue and omit those that do not apply.
 
 ````markdown
 # Issues
@@ -29,12 +29,9 @@ Describe the supported operation, the contract it violates and the consequence f
 
 ### Expected Behavior
 
-| Given | When | Then |
-| --- | --- | --- |
-| Caller state and input | Supported operation | Observable result and resulting state |
-| Relevant boundary or failure | Same operation | Error and permitted side effects |
-
-**Invariants.** State what must hold for every call, including on failure.
+- **Correct result.** State what the caller should see and what should change for the input that exposes the bug.
+- **Failure or boundary.** Describe the result or error at the limit and which side effects are allowed.
+- **What stays true.** Identify guarantees that hold for every call, including on failure.
 
 ### Design
 

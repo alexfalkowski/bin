@@ -1,6 +1,6 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Adapt the sample rules to the workflow and omit those that do not apply.
 
 ````markdown
 # Projects
@@ -32,12 +32,9 @@ Describe where the current setup, build, validation or release workflow falls sh
 
 ### Expected Behavior
 
-| Given | When | Then |
-| --- | --- | --- |
-| Supported checkout and prerequisites | Developer or CI runs the workflow | Observable result or artifact |
-| Relevant unmet prerequisite | Workflow starts | Actionable failure or documented skip |
-
-**Invariants.** Identify guarantees across supported environments, including downstream usage where applicable.
+- **Successful run.** Describe the prerequisites and the result or artifact the developer or CI job receives.
+- **Missing prerequisite.** State when the workflow skips a step or fails and how the developer can tell what to do next.
+- **What stays true.** Identify guarantees across supported environments, including downstream projects where applicable.
 
 ### Design
 
