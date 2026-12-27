@@ -19,17 +19,13 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 
 ### Problem
 
-Explain the operational trigger, missing control, blast radius and effect on
-users, operators, data or a service objective.
+Explain the operational trigger, missing control, blast radius and effect on users, operators, data or a service objective.
 
 **Evidence**
 
-- **Observed.** Give the failure, trace, configuration behavior or calculation
-  that demonstrates exposure.
-- **Reproduction.** Smallest supported trigger, workflow, configuration path
-  or operational scenario that demonstrates the risk.
-- **Source.** `path/to/file` and the relevant service, symbol, setting, metric
-  or alert.
+- **Observed.** Give the failure, trace, configuration behavior or calculation that demonstrates exposure.
+- **Reproduction.** Smallest supported trigger, workflow, configuration path or operational scenario that demonstrates the risk.
+- **Source.** `path/to/file` and the relevant service, symbol, setting, metric or alert.
 
 ### Expected Behavior
 
@@ -38,24 +34,19 @@ users, operators, data or a service objective.
 | Normal operating state | Fault occurs | Bounded impact and observable failure signal |
 | Degraded state | Recovery condition occurs | Restored service or required operator action |
 
-**Invariants.** Name guarantees that survive the fault and recovery. Use
-measurable limits only when supported by evidence.
+**Invariants.** Name guarantees that survive the fault and recovery. Use measurable limits only when supported by evidence.
 
 ### Design
 
-Trace the failure across affected components. Identify where the system can
-contain it and why that component owns the control.
+Trace the failure across affected components. Identify where the system can contain it and why that component owns the control.
 
-**Technical changes.** Name the code or configuration to change, how the
-control works and how operators observe its effect.
+**Technical changes.** Name the code or configuration to change, how the control works and how operators observe its effect.
 
-**Constraints.** Identify existing defaults, service objectives and operator
-workflows to preserve, plus any rollout or operational cost.
+**Constraints.** Identify existing defaults, service objectives and operator workflows to preserve, plus any rollout or operational cost.
 
 ### Verification
 
-Specify the supported fault and recovery checks, the signals to observe and
-how to confirm the guarantees throughout.
+Specify the supported fault and recovery checks, the signals to observe and how to confirm the guarantees throughout.
 ````
 
 ## Example Of A Recovery Path

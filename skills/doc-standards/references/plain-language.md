@@ -17,7 +17,9 @@ For example, “Retry with a clean workspace” leaves an operator guessing what
 
 Judge the writing without guessing who or what wrote it. Watch for common problems in AI-generated drafts. Cut filler, repeated points, artificial introductions and conclusions, forced comparisons and formulaic contrasts. Replace invented terms, abstract labels and jargon with the concrete action or object.
 
-Let meaning set sentence and paragraph boundaries. Keep related thoughts together, avoid choppy fragments and use whitespace to separate ideas. Let Markdown renderers wrap prose unless the repository or language format requires otherwise. Avoid arbitrary line widths, reading ages, readability scores and fixed sentence lengths.
+Let meaning set sentence and paragraph boundaries. Keep related thoughts together, avoid choppy fragments and use whitespace to separate ideas. Avoid writing to a target reading age, readability score or sentence length.
+
+In Markdown, write each paragraph on one source line, including paragraphs in list items. Let the editor or renderer wrap the text to fit the reader's screen. Never insert line breaks just to fit a column limit. Preserve meaningful breaks between paragraphs, list items and table rows, and keep the formatting required by code examples and diagrams.
 
 Use headings, lists, emphasis, callouts and emojis sparingly. Keep established conventions that help readers navigate. A heading should still make sense when read aloud without its icon.
 

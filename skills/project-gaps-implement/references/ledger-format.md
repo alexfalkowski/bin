@@ -22,17 +22,13 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 
 ### Problem
 
-Describe where the current setup, build, validation or release workflow
-falls short and the recurring cost to developers, maintainers or CI.
+Describe where the current setup, build, validation or release workflow falls short and the recurring cost to developers, maintainers or CI.
 
 **Evidence**
 
-- **Observed.** Give the actual command behavior, CI result, missing surface
-  or workflow friction.
-- **Reproduction.** Smallest supported maintainer, developer or CI workflow
-  that demonstrates the limitation.
-- **Source.** `path/to/file` and the Make target, CI job, script or heading
-  that establishes the current workflow.
+- **Observed.** Give the actual command behavior, CI result, missing surface or workflow friction.
+- **Reproduction.** Smallest supported maintainer, developer or CI workflow that demonstrates the limitation.
+- **Source.** `path/to/file` and the Make target, CI job, script or heading that establishes the current workflow.
 
 ### Expected Behavior
 
@@ -41,25 +37,19 @@ falls short and the recurring cost to developers, maintainers or CI.
 | Supported checkout and prerequisites | Developer or CI runs the workflow | Observable result or artifact |
 | Relevant unmet prerequisite | Workflow starts | Actionable failure or documented skip |
 
-**Invariants.** Identify guarantees across supported environments, including
-downstream usage where applicable.
+**Invariants.** Identify guarantees across supported environments, including downstream usage where applicable.
 
 ### Design
 
-Trace the entrypoint through the affected targets, scripts or jobs. Explain
-why the named implementation home owns the change.
+Trace the entrypoint through the affected targets, scripts or jobs. Explain why the named implementation home owns the change.
 
-**Technical changes.** Identify what changes at each affected step and why
-it fits the existing workflow.
+**Technical changes.** Identify what changes at each affected step and why it fits the existing workflow.
 
-**Constraints.** Preserve unrelated targets, setup paths and release behavior.
-Identify public interface, dependency, migration, CI runtime or maintenance
-costs.
+**Constraints.** Preserve unrelated targets, setup paths and release behavior. Identify public interface, dependency, migration, CI runtime or maintenance costs.
 
 ### Verification
 
-Name the repository command, CI path or discovery check and its expected
-signal. Include affected downstream workflows when applicable.
+Name the repository command, CI path or discovery check and its expected signal. Include affected downstream workflows when applicable.
 ````
 
 ## Status And Lifecycle
@@ -74,8 +64,7 @@ Keep optional follow-up notes separate from proposals:
 - Owning home: shared bin|external repo|mixed
   Evidence: Local evidence that exposed the gap.
   Ownership reason: Why the fix belongs outside the current scope.
-  Follow-up scope: The repository, package, or shared tooling scope where the
-  project-gaps-find run or implementation belongs.
+  Follow-up scope: The repository, package, or shared tooling scope where the project-gaps-find run or implementation belongs.
 
 ## Optional Project Follow-Ups
 

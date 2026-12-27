@@ -19,16 +19,13 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 
 ### Problem
 
-Describe the supported operation, the contract it violates and the consequence
-for the caller.
+Describe the supported operation, the contract it violates and the consequence for the caller.
 
 **Evidence**
 
 - **Observed.** Give the specific wrong result, error or side effect.
-- **Reproduction.** Smallest supported command, test, API call or code path
-  that exposes the defect.
-- **Source.** `path/to/file` and the symbol or target responsible. Identify
-  the evidence for the intended contract.
+- **Reproduction.** Smallest supported command, test, API call or code path that exposes the defect.
+- **Source.** `path/to/file` and the symbol or target responsible. Identify the evidence for the intended contract.
 
 ### Expected Behavior
 
@@ -41,19 +38,15 @@ for the caller.
 
 ### Design
 
-Identify the cause and the component responsible for the result. Trace the
-affected path from caller to owner.
+Identify the cause and the component responsible for the result. Trace the affected path from caller to owner.
 
-**Technical changes.** Name the symbols to change, the smallest correction
-and why it fits the existing pattern.
+**Technical changes.** Name the symbols to change, the smallest correction and why it fits the existing pattern.
 
-**Constraints.** Preserve unaffected callers, defaults and compatibility
-boundaries.
+**Constraints.** Preserve unaffected callers, defaults and compatibility boundaries.
 
 ### Verification
 
-Name the focused repository check or scenario that distinguishes the fix
-from the reproduced failure and confirms unaffected behavior.
+Name the focused repository check or scenario that distinguishes the fix from the reproduced failure and confirms unaffected behavior.
 ````
 
 ## Status And Lifecycle

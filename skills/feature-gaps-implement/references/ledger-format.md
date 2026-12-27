@@ -23,18 +23,13 @@ For proposed Go packages, follow the [Go naming conventions](../../go-standards/
 
 ### Problem
 
-Describe the recurring workflow, which parts existing capabilities cover
-and what the audience still cannot accomplish. Explain the value of closing
-that gap.
+Describe the recurring workflow, which parts existing capabilities cover and what the audience still cannot accomplish. Explain the value of closing that gap.
 
 **Evidence**
 
-- **Observed.** Show the limitation after accounting for existing surfaces,
-  delegated behavior and defaults.
-- **Reproduction.** Smallest supported user, developer, operator, service
-  author or package consumer workflow that demonstrates the limitation.
-- **Source.** `path/to/file` and the command, API, example, symbol or heading
-  that establishes the current capability and its limits.
+- **Observed.** Show the limitation after accounting for existing surfaces, delegated behavior and defaults.
+- **Reproduction.** Smallest supported user, developer, operator, service author or package consumer workflow that demonstrates the limitation.
+- **Source.** `path/to/file` and the command, API, example, symbol or heading that establishes the current capability and its limits.
 
 ### Expected Behavior
 
@@ -47,19 +42,15 @@ that gap.
 
 ### Design
 
-Show how the proposed surface connects to existing components and which
-component owns the new behavior.
+Show how the proposed surface connects to existing components and which component owns the new behavior.
 
-**Technical changes.** Name the affected interfaces and responsibilities.
-Explain why this is the smallest useful capability that fits local patterns.
+**Technical changes.** Name the affected interfaces and responsibilities. Explain why this is the smallest useful capability that fits local patterns.
 
-**Constraints.** Bound the feature, identify defaults and APIs to preserve
-and explain any dependency, migration or maintenance cost.
+**Constraints.** Bound the feature, identify defaults and APIs to preserve and explain any dependency, migration or maintenance cost.
 
 ### Verification
 
-Name the supported workflow or repository checks that demonstrate the new
-outcome, boundary behavior and continued support for existing callers.
+Name the supported workflow or repository checks that demonstrate the new outcome, boundary behavior and continued support for existing callers.
 ````
 
 ## Status And Lifecycle

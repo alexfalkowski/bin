@@ -33,6 +33,7 @@ These rules remain mandatory:
 - If `$code-review` reports security findings or security validation gaps, resolve them or document them in the PR summary before `make review`.
 - Treat `$style-review` notes as non-blocking unless the user explicitly asks to resolve them before opening the PR.
 - Draft the `msg` and `desc` from `references/summary-format.md`. Keep `msg` lowercase and unprefixed because `make review` adds the branch-derived `type(scope):` prefix; do not flatten the multiline Markdown `desc`.
+- For a [published ledger issue](references/summary-format.md#published-ledger-issue), include the appropriate footer in `desc`. Explain before pushing whether it requests closure on merge or only references the issue. The PR workflow does not authorize a direct issue comment or closure.
 - Do not hard-wrap `msg` or `desc` content to a fixed column width (for example ~80 characters). Write each subject line, bullet, and paragraph as a single logical line and let GitHub soft-wrap it; insert line breaks only where a real break belongs, between bullets, list items, or paragraphs. This governs the PR and commit text you generate, not this repository's own Markdown files.
 - When attribution is appropriate or requested, append an `AI-assisted-by:` footer to the summary instead of a `Co-authored-by:` trailer. Name the assistant that actually did the work and link to its home page. Use the entry that matches the running tool:
 
