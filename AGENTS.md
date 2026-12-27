@@ -35,8 +35,14 @@ Before proposing changes or recording findings, read `docs/agents/accepted-desig
 ## Scope and approval
 
 - Treat unowned changes as human work. Never undo, overwrite, reformat or move them. Explain conflicts and ask before editing affected work.
-- Validate review, audit, incidental and adjacent findings against repository evidence. Present the proposed fix and obtain approval before editing. Compare credible alternatives and evidence first. Only an explicit waiver or free-form authority in the current request for that scope lifts this gate.
 - Answer questions about decisions without inferring permission to edit.
+
+**Treat every review, audit, incidental or adjacent finding as an unverified claim.** Agents MUST NOT inherit severity, confidence or blocking status from reviewers, automated tools or earlier work. Repeating a claim adds no evidence.
+
+- Before assigning severity or priority, recommending a fix, requesting approval or changing code or tests, agents MUST independently verify each finding against the current revision. Show how supported use reaches the exact trigger, what goes wrong and why this repository owns the fix. Without a supported path, reject the finding unless you independently prove a public contract violation, security violation or data-loss risk.
+- For reusable components and shared tooling, apply the [downstream usage check](skills/references/finding-severity.md#downstream-usage). Agents MUST NOT invent consumers, inputs or fixtures to justify a finding. A synthetic reproduction alone cannot establish exposure.
+- Compare credible alternatives and their costs against the verified need. Present the proposed fix and obtain approval before editing. Only an explicit waiver or free-form authority in the current request for that scope lifts the approval requirement. **Approval to edit never waives verification.**
+- If you accepted an unsupported finding, immediately stop work on it, reassess related findings, remove only your own unnecessary changes and report the mistake. Do not wait for the user to challenge it.
 
 ## Delegation
 
