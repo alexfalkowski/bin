@@ -176,7 +176,12 @@ observable repository contract
 ## Downstream repository defaults
 docs/agents/accepted-design.md
 unowned changes
+MUST NOT inherit severity, confidence or blocking status
+MUST independently verify each finding
+MUST NOT invent consumers, inputs or fixtures
 obtain approval before editing
+Approval to edit never waives verification
+reassess related findings
 explicit current-request authorization
 delegate whenever required
 only if delegation is optional
