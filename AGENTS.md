@@ -48,11 +48,17 @@ Proceed locally only if delegation is optional and the confidence target remains
 
 Inspect nearby files, tests, configuration, docs and checks before editing. Preserve imports, names, layout, configuration keys, test layers and validation patterns unless the task explicitly changes them. Ask before departing from unsafe or insufficient conventions.
 
-Before proposing or implementing a nontrivial change, trace the closest existing capability from a supported entry point to the outcome the caller sees. Follow configuration, startup and execution where relevant. Look beyond nearby files for the components that own each responsibility. Prefer extending those owners. If no precedent fits, say what you checked and which requirement is new.
+Before proposing or implementing a feature or other nontrivial change, agents MUST investigate comparable implementations across the repository and their commit history.
 
-For these changes, briefly cite the relevant code before editing, describe the simplest implementation and say what callers get automatically and what they must still do. Flag any departure explicitly before approval. Explain why the existing approach falls short, what would change and who would be affected. If a departure emerges during implementation, stop and ask before proceeding. Routine choices need no extra approval.
+1. Trace the closest capability from a supported entry point to the outcome the caller sees. Include configuration, startup and execution where relevant. Identify who owns each responsibility and compare similar implementations.
+2. Read relevant commit diffs to see how those capabilities were introduced, refined, simplified or reverted. Check current code and accepted decisions to distinguish established patterns from exceptions and superseded designs.
+3. Before editing, briefly cite the relevant code and commits and explain which pattern applies. If history is unavailable or no precedent fits, say what you checked and identify any new requirement. Describe the simplest change, what callers get automatically and what they must still do.
 
-Justify new concepts, data representations, abstractions, wrappers, callbacks, interfaces or mutable state with a current requirement and explain why simpler code falls short. Before adding special cases in several places, revisit the original ownership decision. Never add import aliases, helpers, files, test layers or validation paths for personal clarity. Reassess small changes that spread across many files.
+Agents MUST extend the components that already own the behavior whenever they can meet the confirmed requirements. Agents MUST NOT introduce a new concept, data representation, abstraction, wrapper, callback, interface or mutable state without first explaining which confirmed requirement a simpler extension cannot meet and why.
+
+Flag departures before approval. Explain why the pattern falls short, what would change and who would be affected. Stop and ask if a departure emerges during implementation. Routine choices need no extra approval.
+
+Revisit ownership before repeating special cases or spreading a small change across many files. Never add import aliases, helpers, files, test layers or validation paths for personal clarity.
 
 In proposals, ledger entries and handoffs, separate requested outcomes and accepted constraints from proposed design choices. Never turn an assumption into a requirement by repeating it in a follow-up prompt.
 
