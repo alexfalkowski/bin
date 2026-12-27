@@ -15,22 +15,17 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 | Confidence | Evidence-backed percentage and one-line reason. |
 | Scope | path/to/file-or-folder |
 
-**Summary.** Name the caller-facing behavior and the regression the coverage
-should detect.
+**Summary.** Name the caller-facing behavior and the regression the coverage should detect.
 
 ### Problem
 
-Describe what the existing test layer exercises and how a regression could
-escape detection or a valid change could cause a false failure.
+Describe what the existing test layer exercises and how a regression could escape detection or a valid change could cause a false failure.
 
 **Evidence**
 
-- **Observed.** Identify the missing assertion, misleading pass, flaky result
-  or mismatch between the harness and the supported workflow.
-- **Reproduction.** Smallest supported command, scenario, test run or caller
-  trace that demonstrates the coverage gap.
-- **Source.** `path/to/file` and the relevant test or scenario, plus evidence
-  for the caller's contract.
+- **Observed.** Identify the missing assertion, misleading pass, flaky result or mismatch between the harness and the supported workflow.
+- **Reproduction.** Smallest supported command, scenario, test run or caller trace that demonstrates the coverage gap.
+- **Source.** `path/to/file` and the relevant test or scenario, plus evidence for the caller's contract.
 
 ### Expected Behavior
 
@@ -39,24 +34,19 @@ escape detection or a valid change could cause a false failure.
 | Supported caller state | Operation returns the contracted result | Check passes on the observable outcome |
 | Same caller state | A specific regression changes that result | Check fails on the affected outcome |
 
-**Invariants.** Identify outcomes that must remain protected across fixtures
-or execution conditions.
+**Invariants.** Identify outcomes that must remain protected across fixtures or execution conditions.
 
 ### Design
 
-Identify the caller boundary and the narrowest established harness that
-exercises it. Explain why that layer can detect the regression.
+Identify the caller boundary and the narrowest established harness that exercises it. Explain why that layer can detect the regression.
 
-**Technical changes.** Name the scenario, fixture or assertion to change and
-how it reaches the behavior under review.
+**Technical changes.** Name the scenario, fixture or assertion to change and how it reaches the behavior under review.
 
-**Constraints.** Name the product behavior, unrelated layers and harness
-conventions that must remain unchanged.
+**Constraints.** Name the product behavior, unrelated layers and harness conventions that must remain unchanged.
 
 ### Verification
 
-Name the repository command and narrowest supported selector. Explain how
-to distinguish the regression signal from a setup or harness failure.
+Name the repository command and narrowest supported selector. Explain how to distinguish the regression signal from a setup or harness failure.
 ````
 
 ## Status And Lifecycle

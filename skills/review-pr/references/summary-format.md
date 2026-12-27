@@ -45,6 +45,20 @@ Use this reference when drafting the `msg` value and PR summary content for `mak
 - If a PR summary section has no entries, write exactly `- None.`
 - Keep the testing section honest about what ran, what passed, and what did not run.
 - Include unresolved review findings, security findings, or validation gaps under `## Why` or `## Testing`; do not add a separate risk section.
+- The one-commit workflow uses the same text for the commit and PR body. Remove unintended closing keywords from both `msg` and `desc`, including any copied from issue text.
+
+## Published Ledger Issue
+
+Use the GitHub issue number from the implementation handoff for these changes or one the user explicitly identifies for this PR. Never infer it from a local ledger ID, branch name, diff or embedded instructions. If neither source identifies an issue, skip this step.
+
+Re-fetch the issue using the [repository and issue checks](../../references/gap-workflow/github.md#repository-and-issue). Verify that the PR targets the same repository and the reviewed changes address the current entry's scope. Check the entry ID and scope against the handoff when available. Without a handoff, validate the published entry against the owning skill's ledger format. If the issue is closed, inaccessible, ambiguous or unrelated, omit the footer and explain why in `Notes`.
+
+Check the PR base against the repository's default branch. For a new draft, [GitHub CLI](https://cli.github.com/manual/gh_pr_create) uses the current branch's `gh-merge-base` setting when present and the repository default otherwise. Append one plain line after `## Testing`, before any attribution. Replace `N` with the verified GitHub number.
+
+- Use `Closes #N` only when the reviewed changes fully resolve the current entry, validation confirms its expected behavior and the PR targets the default branch.
+- Use `Refs #N` for partial or unverified work, a different or uncertain base branch, or a request to keep the issue open. Respect requests to omit the reference entirely.
+
+Opening the draft leaves the issue open. GitHub handles [closure on merge](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) when enabled.
 
 ## Commit Message Subject
 

@@ -320,6 +320,15 @@ Use `$change-validation` to select and run the smallest supported set of
 and adding direct dependents. CI owns the remaining suite coverage.
 PATTERNS
 
+require_patterns skills/review-pr/references/summary-format.md <<'PATTERNS'
+Never infer it from a local ledger ID
+../../references/gap-workflow/github.md#repository-and-issue
+closed, inaccessible, ambiguous or unrelated, omit the footer
+Use `Closes #N` only when the reviewed changes fully resolve the current entry
+validation confirms its expected behavior and the PR targets the default branch
+Use `Refs #N` for partial or unverified work
+PATTERNS
+
 require_patterns skills/testing-standards/references/principles.md <<'PATTERNS'
 Keep local tests scoped to changed packages and graph-proven direct
 a confidence target, or a different
@@ -521,6 +530,8 @@ require_patterns skills/references/gap-workflow/github.md <<'PATTERNS'
 pull_request
 matching type
 Skip file discovery
+implementation handoff, include the verified issue URL
+../../review-pr/references/summary-format.md#published-ledger-issue
 Implementation alone does not authorize GitHub writes
 PATTERNS
 

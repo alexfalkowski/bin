@@ -1,4 +1,4 @@
 interface:
   display_name: "Doc Standards"
   short_description: "Write and review clear, accessible documentation"
-  default_prompt: "Use $doc-standards to write or review documentation from the reader's starting point through a verified outcome. Check plain language, accessibility, README first use and downstream examples against supported behavior. Include existing docs directly affected by changes. Explain material obstacles and the smallest correction at the authoritative location. Keep optional suggestions separate and follow the caller's scope and permissions."
+  default_prompt: "Use $doc-standards to write or review documentation from the reader's starting point through a verified outcome. Check plain language, accessibility, README first use and downstream examples against supported behavior. Write each Markdown paragraph on one source line and let the renderer wrap it. Include existing docs directly affected by changes. Explain material obstacles and the smallest correction at the authoritative location. Keep optional suggestions separate and follow the caller's scope and permissions."

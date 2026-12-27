@@ -22,17 +22,13 @@ Use this format for review candidates and unresolved or audit-only entries. Foll
 
 ### Problem
 
-Explain what the reader can determine today, what is missing, misleading or
-misplaced and the concrete risk of acting on that information.
+Explain what the reader can determine today, what is missing, misleading or misplaced and the concrete risk of acting on that information.
 
 **Evidence**
 
-- **Observed.** Quote the relevant guidance or identify what a lookup misses
-  and how that differs from supported behavior.
-- **Reproduction.** Smallest reader action, command or API lookup, example
-  attempt or comparison that reveals the gap.
-- **Source.** `path/to/file` and the heading, example or public symbol, plus
-  the authoritative source for the actual behavior.
+- **Observed.** Quote the relevant guidance or identify what a lookup misses and how that differs from supported behavior.
+- **Reproduction.** Smallest reader action, command or API lookup, example attempt or comparison that reveals the gap.
+- **Source.** `path/to/file` and the heading, example or public symbol, plus the authoritative source for the actual behavior.
 
 ### Expected Behavior
 
@@ -45,20 +41,15 @@ misplaced and the concrete risk of acting on that information.
 
 ### Design
 
-Name the authoritative documentation location and explain how the audience
-reaches it.
+Name the authoritative documentation location and explain how the audience reaches it.
 
-**Technical changes.** Specify which heading, example, help text or public
-comment to change and the smallest successful usage path to document.
-Follow the existing documentation style.
+**Technical changes.** Specify which heading, example, help text or public comment to change and the smallest successful usage path to document. Follow the existing documentation style.
 
-**Constraints.** Preserve supported behavior and avoid duplicating guidance
-owned elsewhere.
+**Constraints.** Preserve supported behavior and avoid duplicating guidance owned elsewhere.
 
 ### Verification
 
-Trace the reader action from the revised surface. Name applicable repository
-checks and how to verify that commands or examples work as written.
+Trace the reader action from the revised surface. Name applicable repository checks and how to verify that commands or examples work as written.
 ````
 
 ## Status And Lifecycle
