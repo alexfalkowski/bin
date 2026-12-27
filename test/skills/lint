@@ -65,8 +65,7 @@ require_ledger_core() {
 **Reproduction.**
 **Source.**
 ### Expected Behavior
-| Given | When | Then |
-**Invariants.**
+- **What stays true.**
 ### Design
 **Technical changes.**
 **Constraints.**
@@ -516,6 +515,7 @@ do
 Before interpreting, creating, or updating an entry, read
 Use that contract for every entry.
 PATTERNS
+  require_pattern "${gap_skill%/*}/agents/openai.yaml" "acceptance rules"
 done
 
 # Publishing and issue lookup share repository and entry checks.
@@ -568,6 +568,7 @@ do
   require_pattern "$implement_skill/SKILL.md" "../references/gap-workflow/github.md"
   require_pattern "$implement_skill/agents/openai.yaml" "GitHub issue number (#N)"
   reject_patterns "$ledger_format" <<'PATTERNS'
+| Given | When | Then |
 ### Alternatives Considered
 ### Definition of Success
 PATTERNS
@@ -589,6 +590,7 @@ do not record the candidate as confirmed unless a
 separate supported reproduction path proves it
 supported-usage evidence, and a reproduction path
 without requiring migration
+`Given` / `When` / `Then` tables
 `Context` / `Evidence` / `Proposal`
 `What` / `Why` / `How`
 only convert an older entry when updating it
@@ -598,8 +600,8 @@ names the affected operation and what fails or is missing
 classification table below the summary
 Write short, direct sentences
 line number only when
-scenarios are the acceptance criteria
-observable postcondition
+Write acceptance rules in plain language
+One check can cover several rules
 Recommend one direction
 Prefer Mermaid
 90% for an individual finding or proposal and 95%
@@ -615,7 +617,8 @@ PATTERNS
 require_patterns skills/references/gap-workflow/implementation.md <<'PATTERNS'
 If the resolved ledger is missing, stop and
 current, confirmed finding
-account for each scenario and invariant
+what incorrect behavior could still pass
+account for each acceptance rule with observed validation evidence
 After each implemented and validated batch item
 Stop the batch before editing
 validated entries separately from the remaining entries

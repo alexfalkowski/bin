@@ -1,6 +1,6 @@
 # Ledger Format
 
-Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
+Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Adapt the sample rules to the failure and omit those that do not apply.
 
 ````markdown
 # Reliability
@@ -29,12 +29,9 @@ Explain the operational trigger, missing control, blast radius and effect on use
 
 ### Expected Behavior
 
-| Given | When | Then |
-| --- | --- | --- |
-| Normal operating state | Fault occurs | Bounded impact and observable failure signal |
-| Degraded state | Recovery condition occurs | Restored service or required operator action |
-
-**Invariants.** Name guarantees that survive the fault and recovery. Use measurable limits only when supported by evidence.
+- **Failure.** Describe the trigger, the limit on its impact and how users or operators recognize the fault. Use measurable limits only when supported by evidence.
+- **Recovery.** State what restores service, what operators need to do and how they can tell that service has recovered.
+- **What stays true.** Name the guarantees that hold throughout the fault and recovery.
 
 ### Design
 
@@ -51,26 +48,34 @@ Specify the supported fault and recovery checks, the signals to observe and how 
 
 ## Example Of A Recovery Path
 
-For a service that supports live reloads, the shared precondition is that configuration A is active. These illustrative scenarios describe what a caller can observe.
+### Expected Behavior
 
-| Given | When | Then |
-| --- | --- | --- |
-| Valid replacement B | Operator reloads | New requests use B |
-| Invalid replacement B | Operator reloads | Reload reports an error and new requests still use A |
-| A reload in progress | A request arrives | It uses one complete, validated configuration |
+Operators can reload configuration while the service handles requests.
 
-The design puts publication in the configuration manager. Load and validate the candidate before swapping it into use under the existing lock.
+- **Successful reload.** After a valid reload, new requests use the replacement configuration.
+- **Failed reload.** If the replacement is invalid, the operator sees an error and new requests continue using the last valid configuration.
+- **Concurrent requests.** Each request uses one complete, validated configuration, even during a reload.
+
+**Example.** The service starts with configuration A. An operator loads B successfully, then tries to load an invalid C. The service reports an error and continues serving requests with B.
+
+### Design
+
+The configuration manager loads and validates the replacement before activating it under the existing lock.
 
 ```mermaid
 flowchart LR
-    A[Load candidate] --> B{Loaded?}
-    B -->|Yes| C{Valid?}
-    B -->|No| D[Keep A and return error]
-    C -->|No| D
-    C -->|Yes| E[Publish B]
+    load[Load replacement] --> loaded{Loaded?}
+    loaded -->|Yes| valid{Valid?}
+    loaded -->|No| keep[Keep current configuration and report error]
+    valid -->|No| keep
+    valid -->|Yes| activate[Activate replacement]
 ```
 
-To verify the transition, use distinguishable responses for A and B. Check the reload result and responses before, during and after each attempt.
+### Verification
+
+Choose two settings that change together and are visible in the same response. Check that requests switch from A to B, then confirm that rejecting C reports an error and leaves B active. Starting with B alone would miss a service that always reverts to its startup configuration.
+
+Check requests during each reload separately. During the switch to B, each response must show both settings from A or both from B. While the service rejects C, both settings must come from B.
 
 ## Status And Lifecycle
 

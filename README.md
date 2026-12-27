@@ -181,7 +181,11 @@ Publishing removes each verified entry from the local ledger and deletes the fil
 
 [Ledger Publish](skills/ledger-publish/SKILL.md) works with the code, test, documentation, feature, project and reliability ledgers. The entry heading, including its ID, becomes the issue title. The Markdown below it becomes the body. No labels or new configuration are required.
 
-New entries describe the problem in the title, for example `ISSUE-1: Client retries requests after cancellation`. The body starts with a one-sentence summary followed by the classification table. Publishing preserves the layout of older entries.
+New entries describe the problem in the title, for example `ISSUE-1: Client retries requests after cancellation`. The body starts with a one-sentence summary followed by the classification table. Under **Expected Behavior**, write the rules in plain language. Under **Verification**, explain how to check each rule. See the [configuration reload example](skills/reliability-gaps-implement/references/ledger-format.md#example-of-a-recovery-path).
+
+**Migrating older entries.** No bulk migration is needed. Publishing preserves the original text, and existing GitHub issues can stay as written. When you next revise a local entry, follow the [writing guide](skills/references/gap-workflow.md#writing-entries). Keep the ID, scope, evidence, constraints and decisions.
+
+Read each Given/When/Then row with any conditions above the table. For example, `Caller cancelled the request | Retry becomes due | Client skips the retry` becomes “If the caller cancels a request before a retry is due, the client skips that retry.” Combine rows only when the rules and checks still cover every outcome, including failures and guarantees. Leave existing Cucumber scenarios in place.
 
 After an interruption, rerun the publish step on the remaining file. The skill reuses a single exact open match. Closed matches, changes to the title or body and multiple possible matches leave the entry local. Resolve reported conflicts before retrying. Use the linked issue as the source of truth only when the report confirms the transfer is complete.
 

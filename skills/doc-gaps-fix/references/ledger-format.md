@@ -1,6 +1,6 @@
 # Candidate And Ledger Format
 
-Use this format for review candidates and unresolved or audit-only entries. Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Replace the sample rows with concrete scenarios for this entry. Omit optional details that add no information.
+Use this format for review candidates and unresolved or audit-only entries. Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use all four sections. Adapt the sample rules to the reader's task and omit those that do not apply.
 
 ````markdown
 # Docs
@@ -32,12 +32,9 @@ Explain what the reader can determine today, what is missing, misleading or misp
 
 ### Expected Behavior
 
-| Given | When | Then |
-| --- | --- | --- |
-| Reader's starting knowledge and prerequisites | Reader follows the guidance | Reader completes the action and recognizes success |
-| Relevant limitation | Reader encounters it | Reader understands the constraint or recovery step |
-
-**Invariants.** Identify facts that must stay consistent across surfaces.
+- **Reader task.** State what the reader can do from their starting point, which prerequisites they need and how they recognize success.
+- **Limit or recovery.** Explain how the reader recognizes a limitation and what they can do next.
+- **What stays true.** Identify facts that must agree across the affected guides, examples and interfaces.
 
 ### Design
 
