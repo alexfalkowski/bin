@@ -39,12 +39,14 @@ Use these mechanics with the selected skill's `references/plan.md`. The plan nam
 - Before resolving a scoped ledger path or entry ID, read the selected skill's `ledger.yaml`. Before creating or updating a scoped ledger, ensure the consuming repository root `.gitignore` exists and contains its `ledger_filename` as a standalone pattern. Checking or reading an existing ledger must not modify `.gitignore`.
 - Use the exact path resolved from the selected skill's `ledger.yaml` and the requested scope.
 - In find or audit-only modes, stop when an existing scoped ledger blocks review unless the selected skill explicitly allows reading or refreshing it. In implement mode, read it first; if it does not exist, ask whether to run find mode first.
-- Read both `Context` / `Evidence` / `Proposal` and `What` / `Why` / `How` entries without requiring migration. Use the selected skill's current format for new entries and only convert an older entry when updating it. Preserve its ID, evidence, constraints and decisions. Re-check missing details against current sources and ask about unresolved requirements.
+- Read both `Context` / `Evidence` / `Proposal` and `What` / `Why` / `How` entries without requiring migration. Accept existing entries with the summary above or below the classification table. Use the selected skill's current format for new entries and only convert an older entry when updating it. Preserve its ID, evidence, constraints and decisions. Re-check missing details against current sources and ask about unresolved requirements.
 - Record durable findings or proposals only in the selected scoped ledger and assign IDs using the contract's `id_prefix`.
 
 ## Writing Entries
 
-Write one self-contained entry per independently reviewable change. Use the selected skill's template. Keep classification in the table and summarize the outcome in one sentence. Write short, direct sentences. State each fact once. Omit empty labels, including invariants or constraints that would only repeat the scenarios.
+Write one self-contained entry per independently reviewable change. Use the selected skill's template. Write short, direct sentences. State each fact once. Omit empty labels, including invariants or constraints that would only repeat the scenarios.
+
+After the ID, use a short title that names the affected operation and what fails or is missing. Make the problem clear in the GitHub issue list. Start the body with a one-sentence summary of who is affected and the outcome they need. Put the classification table below the summary.
 
 Write each paragraph on one source line, including prose in list items. Let the editor or Markdown renderer wrap the text. Keep headings, fields, table rows and list items on separate lines.
 

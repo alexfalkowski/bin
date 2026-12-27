@@ -5,7 +5,9 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 ````markdown
 # Issues
 
-## <ID>-1: Short concrete title
+## <ID>-1: Operation and observed failure
+
+**Summary.** Name the caller and the outcome the fix restores.
 
 | Field | Value |
 | --- | --- |
@@ -14,8 +16,6 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 | Severity | Critical \| High \| Medium \| Low |
 | Confidence | Evidence-backed percentage and one-line reason. |
 | Scope | path/to/file-or-folder |
-
-**Summary.** Name the caller and the outcome the fix restores.
 
 ### Problem
 

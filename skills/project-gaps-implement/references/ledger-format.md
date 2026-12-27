@@ -5,7 +5,9 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 ````markdown
 # Projects
 
-## <ID>-1: Short concrete title
+## <ID>-1: Workflow and obstacle
+
+**Summary.** Name the workflow improvement and who benefits.
 
 | Field | Value |
 | --- | --- |
@@ -17,8 +19,6 @@ Follow [Writing Entries](../../references/gap-workflow.md#writing-entries). Use 
 | Audience | Developer \| Maintainer \| Operator \| Package consumer \| Service author |
 | Implementation home | current repo \| shared bin \| external repo \| mixed |
 | Project surface | Make target \| CI job \| script \| setup flow \| validation flow \| release flow \| command discovery \| shared ./bin wiring. |
-
-**Summary.** Name the workflow improvement and who benefits.
 
 ### Problem
 
