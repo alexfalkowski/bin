@@ -83,7 +83,7 @@ Report an evidence-backed percentage before accepting any result, finding, valid
 - Always challenge the result before acceptance. Lower confidence for unresolved material questions, alternate owners, unsupported paths or counterexamples. Disregard objections already resolved by evidence.
 - Below target, gather evidence or report the blocker. Lower targets require disclosure of reduced assurance and residual risks. All evidence, approval, validation, security and compatibility requirements still apply. Never claim 100% certainty, even on request. Report residual uncertainty and investigate further where useful.
 - Prefer the smallest reproducible local evidence for findings and validation. Future CI runs are no substitute for observed, classified results.
-- For durable findings, verify supported usage and ownership under `skills/references/finding-severity.md`. Synthetic tests and fakes alone are insufficient. Without evidence, route or report the gap. Record only the current scope's owned response.
+- Verify supported usage and ownership under `skills/references/finding-severity.md`. For reusable components and shared tooling, apply its [downstream usage check](skills/references/finding-severity.md#downstream-usage) during review and discovery and repeat it before implementation. Synthetic tests and fakes alone are insufficient. Without evidence, route or report the gap. Record only the current scope's owned response.
 
 ## Command execution policy
 
@@ -102,4 +102,5 @@ Allow approved Make targets in trusted repositories to inherit credentials. Trea
 
 - Before editing or reviewing shared tooling, follow the local contracts in [Bin submodule workflow](skills/project-workflow/references/bin-submodule.md#local-contracts). Prefer the smallest compatible change. Update existing docs and examples for changes to public interfaces, formats, configuration or operator behavior.
 - Keep skills portable across Codex and Claude Code. Cover both where invocation or attribution differs. Update `skills/<name>/agents/openai.yaml` for changes to triggers, scope, workflow, metadata, prompts or user-facing behavior. Revisit skills when workflows, tooling, models or conventions change.
+- Review the full diff for shared skill changes and keep project names, technologies and versions only when they affect how the instructions apply.
 - Run `make skills-lint` for skills or agent policy, `make scripts-lint` for shell, `make docker-lint` for Dockerfiles, `make lint` for Ruby and `make sec` for security-sensitive changes.

@@ -1,12 +1,19 @@
 # Comparable Lead Generation
 
-Use this reference from `gap-lead-generation.md` when a ledger-style find, audit-only, or one-pass review would benefit from similar repositories, templates, or ecosystem frameworks. Comparable evidence improves recall only; it does not lower the selected skill's ownership, confidence, reproduction, validation, or implementation gates.
+Similar repositories suggest leads. Use the same inventory to find actual consumers for the [downstream usage check](finding-severity.md#downstream-usage).
 
 ## When To Use
 
 Use comparable lead generation for broad or ambiguous scopes, shared tooling, service templates, reusable libraries, project workflow reviews, reliability reviews, test-harness reviews, documentation audits, and feature discovery.
 
-Skip it when the requested scope is narrow, the relevant behavior is already fully explained by local evidence, the run is blocked by time or permissions, or comparable research would mainly add parity/taste ideas instead of repository-owned risks.
+You may skip optional comparisons for narrow or locally explained scopes, time or access limits, or parity alone. This never waives consumer discovery, even for a single finding or implementation.
+
+## Discover Consumers
+
+1. Use [GitHub inventory](#github-inventory-first) and [local checkout mapping](#local-checkout-mapping) below. Search manifests, lockfiles, imports, submodule pins, Make includes and CI commands across repository types. Follow indirect use through wrappers. Inspect consumers read-only within authorized access.
+2. For each relevant consumer, check how current the checkout is. Identify its revision and the dependency version actually selected, including replacements, vendoring and overrides. Inspect the implementation at that pin and compare it with the revision under review. Separate current exposure from what would change on upgrade.
+3. Trace the supported entry point through configuration, defaults, call sites and lifecycle. Inspect consumer tests, workarounds and relevant commit diffs. For each candidate, verify that all necessary conditions coincide on one path. Check inputs, ordering, failure, state reuse, retries and cleanup where relevant. Identify guards that prevent the trigger and the cost of any workaround.
+4. State the search scope, matches and exclusions. Distinguish no consumer found from a consumer that avoids the trigger. Limit both claims to inspected revisions. Report incomplete inventory, missing or stale checkouts, inaccessible pins and unavailable history as evidence gaps.
 
 ## GitHub Inventory First
 
@@ -15,7 +22,7 @@ Treat the GitHub owner as the canonical inventory and local checkouts as the evi
 Default owner selection:
 
 1. Use the owner explicitly named by the human.
-2. Otherwise derive the owner from the current repository's `origin` remote.
+2. Otherwise derive the owner from the current repository's `origin` using [local checkout mapping](#local-checkout-mapping).
 3. In this repository ecosystem, use `alexfalkowski` when the owner is still ambiguous.
 
 Use `gh repo list` when GitHub network/auth access is available and approved:
@@ -25,7 +32,7 @@ gh repo list <owner> --limit 1000 \
   --json nameWithOwner,sshUrl,url,isArchived,isFork,primaryLanguage,repositoryTopics,pushedAt
 ```
 
-If `gh` is unavailable, unauthenticated, blocked by sandbox/network policy, or not approved for the current request, record GitHub inventory as `blocked` and continue with local-only comparable evidence only when that still supports the selected skill's confidence threshold.
+If GitHub access is unavailable or unauthorized, record inventory as `blocked` and continue with identifiable local checkouts. Account for truncated lists and access limits before drawing conclusions about coverage.
 
 ## Local Checkout Mapping
 
@@ -35,13 +42,11 @@ Do not hard-code a machine-specific checkout path into a skill. Discover local c
 2. Otherwise search the current repository's parent directory and, when useful, its grandparent directory.
 3. If no plausible local checkout root exists and comparable evidence is needed for credible confidence, ask the human for a local checkout root.
 
-For each candidate local Git repository, read its origin and normalize SSH, HTTPS, and `ssh://` GitHub URLs to `owner/repo`:
+Remote URLs can contain credentials. For the current repository and each candidate, capture both standard output and standard error from the `origin` lookup inside the local process that parses the URL. Never send raw URLs or Git errors to tool output, logs or reports.
 
-```sh
-git -C <candidate> remote get-url origin
-```
+For SSH, HTTPS and `ssh://` remotes, verify the GitHub host and extract the owner and repository from the path. Emit only a validated `owner/repo`. If the lookup fails or the identity is ambiguous, leave the checkout unmatched and report the evidence gap.
 
-Use local checkouts only when their normalized `owner/repo` matches the GitHub inventory. Treat unmatched local directories, forks, mirrors, vendored submodules, generated repos, and archived repos as supporting context only unless the selected scope explicitly owns them.
+Match normalized origins against the GitHub inventory. When inventory is blocked, verify the owner and repository from the origin and mark coverage as local only. Treat unmatched local directories, forks, mirrors, vendored submodules, generated repos, and archived repos as supporting context only unless the selected scope explicitly owns them.
 
 ## Selecting Comparables
 
@@ -81,7 +86,7 @@ Do not record a finding merely because a comparable repository or framework has 
 
 Include comparable evidence in the selected skill's normal lead accounting:
 
-- `Confirmed`: comparable lead became a local finding after reproduction.
+- `Confirmed`: the lead passed the selected workflow's reproduction, usage and ownership checks.
 - `Rejected`: comparable pattern does not fit, is already covered, or is only parity/taste.
 - `Routed`: lead belongs to shared `bin`, another repository, an upstream library, a third-party tool, or another ledger skill.
 - `Deferred`: exact comparable repo or framework area not reviewed deeply.

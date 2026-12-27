@@ -26,6 +26,7 @@ Use this reference when drafting the `msg` value and PR summary content for `mak
 ## Why
 
 - Explain why the PR matters: the original problem, risk, workflow gap, maintenance benefit, or user value it addresses.
+- For reusable components and shared tooling, use [consumer evidence](../../references/finding-severity.md#downstream-usage) to explain which workflows benefit and how. Label defensive changes and justify their cost. If no affected workflow was verified, say so and explain the risk or guarantee addressed.
 - For a consequential trade-off, name the credible alternative and explain why the chosen approach fits the constraints. Omit this when the evidence shows no meaningful choice.
 - Make this the selling point of the PR.
 - Do not repeat the What section or rely on the diff to imply motivation.
