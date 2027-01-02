@@ -2,8 +2,6 @@ ARG runtime_image=gcr.io/distroless/static
 
 FROM golang:1.27.5-trixie AS build
 
-ARG name=service
-ARG version=latest
 ARG cgo_enabled=0
 ARG ldflags="-s -w -extldflags=-static"
 
