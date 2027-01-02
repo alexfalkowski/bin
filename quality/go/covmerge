@@ -2,26 +2,42 @@
 # frozen_string_literal: true
 
 require 'fileutils'
+require 'tmpdir'
+require_relative '../../lib/go_coverage'
 
-file = '.gocov'
-exclude = File.exist?(file) ? File.read(file).strip : 'test|\.pb|main\.go'
-path = 'test/reports/filter'
+reports = GoCoverage::REPORTS
+log_dir = File.join(reports, 'filter')
+log_file = File.join(log_dir, 'gocovmerge.log')
+final = File.join(reports, 'final.cov')
+abort 'unexpected coverage symlink' if ['test', reports, log_dir, log_file, final].any? { |path| File.symlink?(path) }
 
-FileUtils.rm_rf path
-FileUtils.mkdir_p path
+profiles = GoCoverage.raw_profiles(reports)
+abort 'no raw coverage profiles to merge' if profiles.empty?
 
-Dir['test/reports/*.cov'].reject { |f| File.basename(f) == 'final.cov' }.each do |f|
-  filter_file = File.join(path, File.basename(f))
+exclude = File.exist?('.gocov') ? File.read('.gocov').strip : 'test|\.pb|main\.go'
+pattern = /(#{exclude})/
+FileUtils.mkdir_p(log_dir)
 
-  File.open(filter_file, 'w') do |out_file|
-    File.foreach(f) do |line|
-      out_file.puts line unless line =~ /(#{exclude})/
-    end
+Dir.mktmpdir('.coverage-', reports) do |directory|
+  merged = File.join(directory, 'merged.cov')
+  filtered = File.join(directory, 'final.cov')
+
+  # Bound the argument list for large checkouts. gocovmerge reads all inputs before replacing its output.
+  profiles.each_slice(2048) do |batch|
+    batch.unshift(merged) if File.exist?(merged)
+    next if system('gocovmerge', '-o', merged, '--', *batch, %i[out err] => [log_file, 'a'])
+
+    exit(Process.last_status&.exitstatus || 1)
   end
+
+  File.open(filtered, 'w') do |output|
+    File.foreach(merged) { |line| output.write(line) unless pattern.match?(line) }
+  end
+  File.open(filtered) do |input|
+    abort 'no usable coverage after filtering' unless input.gets&.start_with?('mode: ') && input.gets
+  end
+
+  File.rename(filtered, final)
 end
 
-# https://github.com/alexfalkowski/gocovmerge
-log_file = File.join(path, 'gocovmerge.log')
-
-system('gocovmerge', '-d', path, '-o', 'test/reports/final.cov', out: [log_file, 'a'], err: [log_file, 'a'])
-exit(Process.last_status&.exitstatus || 1)
+File.delete(*profiles)

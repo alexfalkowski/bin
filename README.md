@@ -136,7 +136,13 @@ This default stores partitions under `staged/` in the checkout. To use a literal
 
 Run `make cov-stage partition=http` from the consumer root with raw profiles in `test/reports/`. To select one file, pass `coverage_profile=profile.cov`. The target stages nonempty regular `.cov` files, including hidden profiles and excluding `final.cov` and symlinks, under the selected partition. The same partition can be staged again with identical contents. Different contents require a fresh workspace.
 
-Persist each partition directory and attach the workspace in the CI merge job. Run `make cov-restore`, then `make coverage`. With `go.mak`, restore merges the staged profiles into `test/reports/profile.cov`. The HTTP, gRPC, and client fragments restore `profile.cov` from partition `http` as `test/reports/http.profile.cov`. Service restore keeps existing reports, and service coverage also merges any other raw profiles in that directory. For a staged-only service report in a reused checkout, keep the workspace outside `test/reports/`, save any report artifacts you need, and run the following commands in order.
+Persist each partition directory and attach the workspace in the CI merge job. With `go.mak`, `make cov-restore` merges the staged profiles into `test/reports/profile.cov`. The HTTP, gRPC, and client fragments restore `profile.cov` from partition `http` as `test/reports/http.profile.cov` and keep existing reports.
+
+For services, `make coverage` merges all visible, nonempty regular `.cov` files directly under `test/reports/`, excluding symlinks and `final.cov`. Use a Ruby regular expression in `.gocov` to exclude source paths from the merged profile. The default is `test|\.pb|main\.go`.
+
+Service targets that run `sanitize-coverage` remove the merged inputs once they publish `final.cov`, before generating HTML or function reports. Stage or save raw profiles first if you need them again. A merge or filtering failure keeps the inputs and the previous `final.cov`. Check `test/reports/filter/gocovmerge.log` for merge errors. After a successful merge, restore or regenerate the inputs before rerunning coverage.
+
+For a staged-only service report in a reused checkout, keep the workspace outside `test/reports/`, save any report artifacts you need, and run the following commands in order.
 
 ```sh
 make clean-reports
